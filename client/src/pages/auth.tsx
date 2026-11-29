@@ -215,6 +215,8 @@ export default function AuthPage() {
 
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Pencere giriş formunun React ağacı içindedir (portal olsa da olay üst forma kabarcıklanır); giriş denemesi tetiklenmesin.
+    e.stopPropagation();
     if (showDemoShowcase) {
       notifyDemoReadOnly(
         "Demo modundasınız: Şifre sıfırlama işlemi kapalıdır, kartlardaki hazır şifreleri (demo123456) kullanabilirsiniz.",
