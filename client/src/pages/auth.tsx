@@ -8,7 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useAuth } from "@/context/auth-context";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Mail, Lock, User, ArrowRight, Home, Eye, Sparkles, ShieldAlert } from "lucide-react";
+import { Loader2, Mail, Lock, User, ArrowRight, Home, Eye, Sparkles, ShieldAlert, CheckCircle2, BarChart3, Users, Trophy } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { authApi } from "@/lib/api";
 import {
   DEFAULT_DEMO_SHOWCASE_ACCOUNTS,
@@ -29,6 +30,7 @@ export default function AuthPage() {
   const [location, setLocation] = useLocation();
   const { login, demoLogin, register } = useAuth();
   const { toast } = useToast();
+  const reduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<"login" | "register">("login");
   const [isLoading, setIsLoading] = useState(false);
   const [demoLoadingRole, setDemoLoadingRole] = useState<DemoRoleKey | null>(null);
@@ -292,7 +294,7 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col lg:flex-row items-center justify-center gap-6 py-8 px-4 bg-background relative overflow-hidden">
+    <div className="min-h-screen w-full grid lg:grid-cols-[1.05fr_1fr] bg-background relative">
       {/* Navigation Controls */}
       <div className="absolute top-4 right-4 flex items-center gap-2 z-50">
         <ThemeToggle />
@@ -301,20 +303,94 @@ export default function AuthPage() {
         </Button>
       </div>
 
-      {/* Background Elements */}
-      <div className="absolute inset-0 bg-grid-slate-200/50 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] dark:bg-grid-slate-800/50 -z-10" />
-      <div className="absolute top-0 -left-4 w-72 h-72 bg-primary/30 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob" />
-      <div className="absolute top-0 -right-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000" />
-      <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000" />
+      {/* Marka paneli (yalnızca geniş ekranlarda) */}
+      <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden p-12 text-white bg-[radial-gradient(120%_90%_at_0%_0%,hsl(255_80%_52%)_0%,hsl(240_60%_22%)_55%,hsl(235_55%_10%)_100%)]">
+        <div
+          aria-hidden
+          className="absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(135deg,black,transparent_70%)]"
+        />
+        <div aria-hidden className="absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-fuchsia-500/30 blur-3xl" />
 
-      <Card className="w-full max-w-md mx-4 shadow-2xl border-border/50 backdrop-blur-sm bg-card/90">
-        <CardHeader className="text-center space-y-2">
-          <div className="mx-auto h-12 w-12 rounded-xl bg-primary flex items-center justify-center text-primary-foreground mb-2 shadow-lg shadow-primary/30">
-            <span className="font-heading font-bold text-2xl">Q</span>
+        <div className="relative flex items-center gap-3">
+          <div className="h-10 w-10 rounded-xl bg-white/15 ring-1 ring-white/30 backdrop-blur flex items-center justify-center">
+            <span className="font-heading font-bold text-xl">Q</span>
           </div>
-          <CardTitle className="text-2xl font-bold font-heading">QuizMaster</CardTitle>
+          <span className="font-heading text-xl font-semibold tracking-tight">QuizMaster</span>
+        </div>
+
+        <div className="relative max-w-lg space-y-8">
+          <div className="space-y-4">
+            <h1 className="font-heading text-5xl font-semibold leading-[1.05] tracking-tight">
+              Ölçmek değil,
+              <br />
+              <span className="bg-gradient-to-r from-amber-200 via-pink-200 to-indigo-200 bg-clip-text text-transparent">
+                öğrenmeyi görmek.
+              </span>
+            </h1>
+            <p className="text-base text-white/70 leading-relaxed">
+              Sınav hazırlayın, sonuçları sınıf ve öğrenci bazında izleyin, gelişimi tek ekrandan takip edin.
+            </p>
+          </div>
+
+          <ul className="space-y-3 text-sm text-white/85">
+            {[
+              { icon: BarChart3, text: "Sınıf ve öğrenci bazlı anlık analiz" },
+              { icon: Users, text: "Öğretmen, öğrenci ve veli için ayrı paneller" },
+              { icon: Trophy, text: "Başarıyı görünür kılan sonuç raporları" },
+            ].map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-3">
+                <span className="h-8 w-8 rounded-lg bg-white/10 ring-1 ring-white/20 flex items-center justify-center">
+                  <Icon className="h-4 w-4" />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Süs amaçlı örnek soru kartı */}
+        <motion.div
+          aria-hidden
+          animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="relative w-full max-w-sm rounded-2xl bg-white/10 ring-1 ring-white/25 backdrop-blur-md p-5 shadow-2xl"
+        >
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-white/60">
+            <span>Soru 4 / 10</span>
+            <span>00:42</span>
+          </div>
+          <div className="mt-2 h-1.5 rounded-full bg-white/15 overflow-hidden">
+            <div className="h-full w-[40%] rounded-full bg-gradient-to-r from-amber-300 to-pink-300" />
+          </div>
+          <p className="mt-4 font-medium">Işığın boşluktaki yaklaşık hızı kaçtır?</p>
+          <div className="mt-3 space-y-2 text-sm">
+            <div className="rounded-lg bg-white/5 ring-1 ring-white/10 px-3 py-2 text-white/75">3 × 10⁶ m/s</div>
+            <div className="flex items-center justify-between rounded-lg bg-emerald-400/20 ring-1 ring-emerald-300/50 px-3 py-2">
+              <span>3 × 10⁸ m/s</span>
+              <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+            </div>
+          </div>
+        </motion.div>
+      </aside>
+
+      {/* Form sütunu */}
+      <main className="relative flex flex-col items-center justify-center gap-6 px-4 py-16 overflow-hidden">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 [background-image:radial-gradient(hsl(var(--border))_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(60%_60%_at_50%_40%,black,transparent)]"
+        />
+      <Card className="w-full max-w-md border-border/60 shadow-xl shadow-primary/5 bg-card">
+        <CardHeader className="space-y-1.5 pb-2">
+          <div className="lg:hidden mb-2 h-11 w-11 rounded-xl bg-primary flex items-center justify-center text-primary-foreground shadow-lg shadow-primary/30">
+            <span className="font-heading font-bold text-xl">Q</span>
+          </div>
+          <CardTitle className="text-3xl font-semibold font-heading tracking-tight">
+            {activeTab === "register" ? "Hesap oluşturun" : "Tekrar hoş geldiniz"}
+          </CardTitle>
           <CardDescription>
-            Öğrenme ve değerlendirme platformuna hoş geldiniz.
+            {activeTab === "register"
+              ? "Birkaç adımda öğrenme platformuna katılın."
+              : "Devam etmek için hesabınızla giriş yapın."}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -635,6 +711,7 @@ export default function AuthPage() {
           </CardContent>
         </Card>
       )}
+      </main>
     </div>
   );
 }
