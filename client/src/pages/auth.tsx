@@ -405,7 +405,7 @@ export default function AuthPage() {
             </TabsList>
             
             <TabsContent value="login">
-              <form onSubmit={handleLogin} className="space-y-4">
+              <form onSubmit={(e) => void handleLogin(e)} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="email">E-posta</Label>
                   <div className="relative">
@@ -436,7 +436,7 @@ export default function AuthPage() {
                             E-posta adresinizi girin, size şifre sıfırlama bağlantısı gönderelim.
                           </DialogDescription>
                         </DialogHeader>
-                        <form onSubmit={handleForgotPassword} className="space-y-4">
+                        <form onSubmit={(e) => void handleForgotPassword(e)} className="space-y-4">
                           <div className="space-y-2">
                             <Label htmlFor="forgot-email">E-posta Adresi</Label>
                             <div className="relative">
@@ -508,7 +508,7 @@ export default function AuthPage() {
                 </form>
                 </TabsContent>            
             <TabsContent value="register">
-              <form onSubmit={handleRegister} className="space-y-4">
+              <form onSubmit={(e) => void handleRegister(e)} className="space-y-4">
                 {showDemoShowcase && (
                   <div
                     data-testid="demo-register-blocked-banner"
