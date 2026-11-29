@@ -27,7 +27,7 @@ export default function GuardianManagementPage() {
   const students = useMemo(() => (usersQuery.data?.users || []).filter((user) => user.role === "student" && `${user.name} ${user.email} ${user.class?.name || ""} ${user.studentNo || ""}`.toLocaleLowerCase("tr-TR").includes(search.toLocaleLowerCase("tr-TR"))), [usersQuery.data, search]);
   const linkedIds = new Set((linksQuery.data?.students || []).map((link) => link.studentId));
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["parent-students", guardianId] });
-  const linkMutation = useMutation({ mutationFn: () => parentApi.linkParent({ guardianId, studentId, relation }), onSuccess: () => { refresh(); toast({ title: "Veli-öğrenci bağı oluşturuldu" }); }, onError: (error: Error) => toast({ variant: "destructive", title: "Bağlantı kurulamadı", description: error.message }) });
+  const linkMutation = useMutation({ mutationFn: () => parentApi.linkParent({ guardianId, studentId, relation }), onSuccess: () => { void refresh(); toast({ title: "Veli-öğrenci bağı oluşturuldu" }); }, onError: (error: Error) => toast({ variant: "destructive", title: "Bağlantı kurulamadı", description: error.message }) });
   const unlinkMutation = useMutation({ mutationFn: (id: string) => parentApi.unlinkParent(guardianId, id), onSuccess: refresh, onError: (error: Error) => toast({ variant: "destructive", title: "Bağlantı kaldırılamadı", description: error.message || "İşlem başarısız. Tekrar deneyin." }) });
 
   const isLinkPending = linkMutation.isPending || unlinkMutation.isPending;

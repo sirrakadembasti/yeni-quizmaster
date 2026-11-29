@@ -164,7 +164,7 @@ export default function StudentQuiz() {
     };
 
     if (quizId) {
-      initQuiz();
+      void initQuiz();
     } else {
       setError('Quiz ID bulunamadı');
       setLoading(false);
@@ -303,9 +303,10 @@ export default function StudentQuiz() {
       }
     };
 
-    window.addEventListener('online', syncSubmission);
-    syncSubmission();
-    return () => window.removeEventListener('online', syncSubmission);
+    const onOnline = () => { void syncSubmission(); };
+    window.addEventListener('online', onOnline);
+    void syncSubmission();
+    return () => window.removeEventListener('online', onOnline);
   }, [submissionQueued, resultId, user, quizId, answers, isPreviewMode, setLocation]);
 
   if (loading) {
@@ -485,7 +486,7 @@ export default function StudentQuiz() {
                 Cevap bu cihazda saklandı; sunucuya henüz aktarılamadı.
               </p>
             </div>
-            <Button size="sm" variant="outline" onClick={retryLastSave} className="shrink-0 border-amber-400 text-amber-800 hover:bg-amber-100">
+            <Button size="sm" variant="outline" onClick={() => void retryLastSave()} className="shrink-0 border-amber-400 text-amber-800 hover:bg-amber-100">
               Yeniden Dene
             </Button>
           </div>
@@ -534,7 +535,7 @@ export default function StudentQuiz() {
                     key={idx}
                     aria-pressed={answers[currentQuestion.id] === option}
                     disabled={submissionQueued}
-                    onClick={() => handleAnswerChange(currentQuestion.id, option)}
+                    onClick={() => void handleAnswerChange(currentQuestion.id, option)}
                     className={`w-full p-4 text-left rounded-lg border-2 transition-all ${
                       answers[currentQuestion.id] === option
                         ? 'border-primary bg-primary/5'
@@ -639,7 +640,7 @@ export default function StudentQuiz() {
                 Hayır, Devam Et
               </AlertDialogCancel>
               <AlertDialogAction 
-                onClick={handleSubmit}
+                onClick={() => void handleSubmit()}
                 className="bg-emerald-600 hover:bg-emerald-700"
               >
                 Evet, Bitir

@@ -65,7 +65,7 @@ export default function StudentResultsPage() {
       return userApi.updateUser(student.id, data);
     },
     onSuccess: async () => {
-      queryClient.invalidateQueries({ queryKey: ['users'] });
+      void queryClient.invalidateQueries({ queryKey: ['users'] });
       if (studentId) {
         try {
           const fresh = await userApi.getUser(studentId);
@@ -127,7 +127,7 @@ export default function StudentResultsPage() {
       }
     };
 
-    fetchData();
+    void fetchData();
     return () => { active = false; };
   }, [studentId]);
 

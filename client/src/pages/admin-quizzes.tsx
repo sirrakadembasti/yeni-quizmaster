@@ -73,7 +73,7 @@ export default function AdminQuizzesPage() {
   const deleteMutation = useMutation({
     mutationFn: () => deleteQuizWithReason(selectedQuiz!.id, deleteReason),
     onSuccess: () => {
-      invalidateQuizData(queryClient);
+      void invalidateQuizData(queryClient);
       toast({ title: "Başarılı", description: "Sınav silindi." });
       setIsDeleteOpen(false);
       setDeleteReason("");
@@ -117,7 +117,7 @@ export default function AdminQuizzesPage() {
           </div>
         </div>
 
-        {usersError && <div role="alert" className="rounded-lg border p-3">Öğretmen bilgileri yüklenemedi. {usersData && 'Son yüklenen öğretmen bilgileri gösteriliyor.'} <Button variant="outline" onClick={() => retryUsers()}>Öğretmenleri yeniden yükle</Button></div>}
+        {usersError && <div role="alert" className="rounded-lg border p-3">Öğretmen bilgileri yüklenemedi. {usersData && 'Son yüklenen öğretmen bilgileri gösteriliyor.'} <Button variant="outline" onClick={() => void retryUsers()}>Öğretmenleri yeniden yükle</Button></div>}
 
         <div className="border rounded-lg bg-card overflow-hidden shadow-sm">
           <Table>
@@ -140,7 +140,7 @@ export default function AdminQuizzesPage() {
                   </TableCell>
                 </TableRow>
               ) : quizzesError ? (
-                <TableRow><TableCell colSpan={7}><div role="alert" className="space-y-2 py-6 text-center"><p>Sınavlar yüklenemedi.</p><Button variant="outline" onClick={() => retryQuizzes()}>Yeniden dene</Button></div></TableCell></TableRow>
+                <TableRow><TableCell colSpan={7}><div role="alert" className="space-y-2 py-6 text-center"><p>Sınavlar yüklenemedi.</p><Button variant="outline" onClick={() => void retryQuizzes()}>Yeniden dene</Button></div></TableCell></TableRow>
               ) : filteredQuizzes.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} className="h-32 text-center text-muted-foreground font-medium">

@@ -112,7 +112,7 @@ export function ImageUpload({
       <input
         type="file"
         ref={fileInputRef}
-        onChange={handleUpload}
+        onChange={(e) => void handleUpload(e)}
         accept="image/*"
         className="hidden"
         disabled={disabled || isUploading}

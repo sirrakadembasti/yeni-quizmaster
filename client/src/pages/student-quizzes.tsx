@@ -87,7 +87,7 @@ export default function StudentQuizzesPage() {
       }
     };
 
-    fetchData();
+    void fetchData();
   }, [user]);
 
   const prepareOffline = async (quizId: string) => {
@@ -274,7 +274,7 @@ export default function StudentQuizzesPage() {
                         <TableCell className="text-right">
                           <div className="flex flex-wrap justify-end gap-2">
                             {status !== "completed" ? <>
-                              {!quiz.timeLimit && <Button variant="outline" size="sm" disabled={preparingId === quiz.id || offlineView} onClick={() => prepareOffline(quiz.id)}>
+                              {!quiz.timeLimit && <Button variant="outline" size="sm" disabled={preparingId === quiz.id || offlineView} onClick={() => void prepareOffline(quiz.id)}>
                                 <Download className="mr-1 h-4 w-4" />{preparedIds.has(quiz.id) ? "Çevrimdışı Hazır" : preparingId === quiz.id ? "Hazırlanıyor" : "Çevrimdışı Hazırla"}
                               </Button>}
                               <Button size="sm" disabled={offlineView && !preparedIds.has(quiz.id)} onClick={() => setLocation(`/student/quiz/${quiz.id}`)}><Play className="mr-1 h-4 w-4" />{status === 'pendingSubmit' ? 'Teslim Durumu' : status === 'inProgress' ? 'Devam Et' : 'Başla'}</Button>

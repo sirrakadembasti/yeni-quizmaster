@@ -21,7 +21,7 @@ export default function TakeSurveyPage() {
   const mutation = useMutation({
     mutationFn: () => surveyApi.submitSurvey(id!, answers),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['student-surveys'] });
+      void queryClient.invalidateQueries({ queryKey: ['student-surveys'] });
       toast({ title: 'Anket gönderildi', description: 'Yanıtlarınız başarıyla kaydedildi.' });
       navigate('/student/surveys');
     },
@@ -33,7 +33,7 @@ export default function TakeSurveyPage() {
     const message = error instanceof ApiError && error.status === 403 ? 'Bu ankete erişim yetkiniz yok.'
       : !error || (error instanceof ApiError && error.status === 404) ? 'Anket bulunamadı.'
       : 'Anket yüklenemedi. Lütfen yeniden deneyin.';
-    return <DashboardLayout><div role="alert" className="space-y-4 p-8 text-center text-destructive"><p>{message}</p><Button variant="outline" onClick={() => refetch()}>Yeniden Dene</Button></div></DashboardLayout>;
+    return <DashboardLayout><div role="alert" className="space-y-4 p-8 text-center text-destructive"><p>{message}</p><Button variant="outline" onClick={() => void refetch()}>Yeniden Dene</Button></div></DashboardLayout>;
   }
 
   const setAnswer = (questionId: string, value: unknown) => setAnswers((current) => ({ ...current, [questionId]: value }));

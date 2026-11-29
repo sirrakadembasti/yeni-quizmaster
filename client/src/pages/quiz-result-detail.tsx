@@ -59,7 +59,7 @@ export default function QuizResultDetail() {
       }
     };
 
-    if (resultId) fetchResult();
+    if (resultId) void fetchResult();
   }, [resultId]);
 
   if (loading) {

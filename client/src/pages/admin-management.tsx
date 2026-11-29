@@ -234,7 +234,7 @@ export default function AdminManagementPage() {
   const retryEmailMutation = useMutation({
     mutationFn: (id: string) => adminApi.retryEmail(id),
     onSuccess: async () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/admin/logs/emails'] });
+      void queryClient.invalidateQueries({ queryKey: ['/api/admin/logs/emails'] });
       toast({ title: "Başarılı", description: "E-posta tekrar gönderim kuyruğuna alındı." });
     },
     onError: (err: any) => {
@@ -246,7 +246,7 @@ export default function AdminManagementPage() {
   const deleteEmailMutation = useMutation({
     mutationFn: (id: string) => adminApi.deleteEmailLog(id),
     onSuccess: async () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/admin/logs/emails'] });
+      void queryClient.invalidateQueries({ queryKey: ['/api/admin/logs/emails'] });
       toast({ title: "Başarılı", description: "E-posta log kaydı silindi." });
     },
     onError: (err: any) => {
@@ -265,13 +265,13 @@ export default function AdminManagementPage() {
   };
   const createResetMutation = useMutation({
     mutationFn: () => adminApi.createPasswordResetRequest(resetEmail),
-    onSuccess: async () => { refreshResetRequests(); setResetEmail(""); toast({ title: "Bağlantı hazırlandı", description: "Şifre sıfırlama e-postası Gmail kuyruğuna alındı." }); },
+    onSuccess: async () => { void refreshResetRequests(); setResetEmail(""); toast({ title: "Bağlantı hazırlandı", description: "Şifre sıfırlama e-postası Gmail kuyruğuna alındı." }); },
     onError: (err: any) => toast({ title: "Gönderilemedi", description: err.message, variant: "destructive" }),
   });
   const createOfflineLinkMutation = useMutation({
     mutationFn: () => adminApi.createOfflinePasswordResetLink(resetEmail),
     onSuccess: async (data) => {
-      refreshResetRequests();
+      void refreshResetRequests();
       const targetEmail = data?.request?.email || resetEmail;
       setGeneratedResetLink({ email: targetEmail, resetUrl: normalizeResetUrl(data.resetUrl), expiresAt: data.expiresAt });
       setResetEmail("");
@@ -282,7 +282,7 @@ export default function AdminManagementPage() {
   const regenerateOfflineLinkMutation = useMutation({
     mutationFn: (id: string) => adminApi.regenerateOfflinePasswordResetLink(id),
     onSuccess: async (data) => {
-      refreshResetRequests();
+      void refreshResetRequests();
       setGeneratedResetLink({ email: data?.request?.email || "", resetUrl: normalizeResetUrl(data.resetUrl), expiresAt: data.expiresAt });
       toast({ title: "Yeni tek kullanımlık bağlantı üretildi", description: "Bağlantıyı kopyalayarak kullanıcıya iletebilirsiniz." });
     },
@@ -290,12 +290,12 @@ export default function AdminManagementPage() {
   });
   const resendResetMutation = useMutation({
     mutationFn: (id: string) => adminApi.resendPasswordResetRequest(id),
-    onSuccess: async () => { refreshResetRequests(); toast({ title: "Yeni bağlantı gönderildi" }); },
+    onSuccess: async () => { void refreshResetRequests(); toast({ title: "Yeni bağlantı gönderildi" }); },
     onError: (err: any) => toast({ title: "Gönderilemedi", description: err.message, variant: "destructive" }),
   });
   const cancelResetMutation = useMutation({
     mutationFn: (id: string) => adminApi.cancelPasswordResetRequest(id),
-    onSuccess: async () => { refreshResetRequests(); toast({ title: "Talep iptal edildi" }); },
+    onSuccess: async () => { void refreshResetRequests(); toast({ title: "Talep iptal edildi" }); },
     onError: (err: any) => toast({ title: "İptal edilemedi", description: err.message, variant: "destructive" }),
   });
 
@@ -443,7 +443,7 @@ const deleteClassMutation = useMutation({
             >
               <Printer className="h-4 w-4" /> Yazdır
             </Button>
-            <Button variant="ghost" size="sm" className="rounded-xl font-bold gap-2 text-muted-foreground hover:text-primary hover:bg-accent" onClick={() => queryClient.invalidateQueries()}>
+            <Button variant="ghost" size="sm" className="rounded-xl font-bold gap-2 text-muted-foreground hover:text-primary hover:bg-accent" onClick={() => void queryClient.invalidateQueries()}>
               <Activity className="h-4 w-4" /> Verileri Yenile
             </Button>
           </div>
@@ -854,9 +854,11 @@ const deleteClassMutation = useMutation({
                       <Input aria-label="Üretilen sıfırlama bağlantısı" readOnly value={generatedResetLink.resetUrl} className="font-mono text-xs" />
                       <Button
                         variant="secondary"
-                        onClick={async () => {
-                          await navigator.clipboard?.writeText(generatedResetLink.resetUrl);
-                          toast({ title: "Kopyalandı", description: "Şifre sıfırlama bağlantısı panoya kopyalandı." });
+                        onClick={() => {
+                          void (async () => {
+                            await navigator.clipboard?.writeText(generatedResetLink.resetUrl);
+                            toast({ title: "Kopyalandı", description: "Şifre sıfırlama bağlantısı panoya kopyalandı." });
+                          })();
                         }}
                         className="gap-2 shrink-0"
                       >
@@ -952,7 +954,7 @@ const deleteClassMutation = useMutation({
                       variant="outline" 
                       size="sm" 
                       className="rounded-xl gap-1 text-xs"
-                      onClick={() => queryClient.invalidateQueries({ queryKey: ['/api/admin/logs/emails'] })}
+                      onClick={() => void queryClient.invalidateQueries({ queryKey: ['/api/admin/logs/emails'] })}
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       Yenile

@@ -69,7 +69,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    checkAuth();
+    void checkAuth();
   }, []);
 
   const login = async (email: string, password: string): Promise<boolean> => {

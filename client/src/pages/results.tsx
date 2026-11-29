@@ -109,7 +109,7 @@ export default function StatisticsPage() {
     if (tab === "reports" && role === "teacher") {
       setActiveTab("reports");
     }
-    loadAllData();
+    void loadAllData();
   }, [role]);
 
   const loadAllData = async () => {

@@ -46,7 +46,7 @@ function CodeBlock({ title, value }: { title: string; value: string }) {
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-3">
         <Label>{title}</Label>
-        <Button type="button" variant="outline" size="sm" onClick={copy}><Clipboard className="mr-2 h-4 w-4" />Kopyala</Button>
+        <Button type="button" variant="outline" size="sm" onClick={() => void copy()}><Clipboard className="mr-2 h-4 w-4" />Kopyala</Button>
       </div>
       <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border bg-slate-950 p-4 text-xs leading-5 text-slate-100">{value}</pre>
     </div>
@@ -82,7 +82,7 @@ export default function ServerSetupPage() {
       setForm(data.config);
       setOriginsText(data.config.allowedOrigins.join("\n"));
       toast.success(data.message);
-      queryClient.invalidateQueries({ queryKey: ["deployment-status"] });
+      void queryClient.invalidateQueries({ queryKey: ["deployment-status"] });
     },
     onError: (error: Error) => toast.error(error.message || "Yapılandırma kaydedilemedi."),
   });
@@ -130,7 +130,7 @@ export default function ServerSetupPage() {
             <h1 className="flex items-center gap-3 text-3xl font-black"><ServerCog className="h-8 w-8 text-primary" />Sunucu Durumu</h1>
             <p className="mt-1 text-muted-foreground">Domain, reverse proxy, alt yol ve veri saklama yapılandırmasını denetleyin.</p>
           </div>
-          <Button variant="outline" onClick={() => statusQuery.refetch()} disabled={statusQuery.isFetching}>
+          <Button variant="outline" onClick={() => void statusQuery.refetch()} disabled={statusQuery.isFetching}>
             <RefreshCw className={`mr-2 h-4 w-4 ${statusQuery.isFetching ? "animate-spin" : ""}`} />Sunucuyu Yeniden Algıla
           </Button>
         </div>
