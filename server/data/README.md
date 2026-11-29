@@ -7,6 +7,7 @@ Bu dizin uygulamanın yerel çalışma verilerini barındırır ve veritabanı d
 - `deployment-config.json`: Kurulum sihirbazı veya açıkça yetkilendirilmiş **Sunucu Durumu** ekranınca kaydedilen, gizli olmayan dağıtım profilidir.
 - `installation.lock`: Tek kullanımlık ilk kurulumun tamamlandığını gösterir; çalışan sistemi yeniden kurulum saldırılarından korur.
 - `setup-artifacts/`: Sihirbazın ürettiği gizli bilgi içermeyen reverse proxy ve ortam örnekleridir.
+- `logs/`: `app:start` ile başlatılan uygulamanın günlüğü; `app.pid`: çalışan sürecin kimliği (`app:stop` kullanır, Git'e eklenmez). Süreç kapandıktan sonra eski `app.pid` kalabilir, güvenle silinebilir.
 
 Yedekleri bu dizinde biriktirmeyin. Yedekler `server/backups` veya tercihen uygulama sunucusu dışındaki şifreli/yetkili bir yedek deposunda tutulmalıdır.
 

@@ -22,8 +22,9 @@
     "maintenance": "node scripts/maintenance.mjs",
     "upgrade": "node scripts/upgrade.mjs",
     "test:upgrade": "node --test scripts/upgrade.test.mjs scripts/upgrade-process.test.mjs scripts/setup-bootstrap-runtime.test.mjs",
-    "test:maintenance": "node --test scripts/maintenance-backup.test.mjs scripts/maintenance-native.test.mjs scripts/maintenance-cli.test.mjs scripts/maintenance-offsite-restore.test.mjs scripts/maintenance-auto-restore.test.mjs",
-    "test:build-startup": "node --test scripts/server-build-startup.test.mjs scripts/server-graceful-shutdown.test.mjs scripts/seed-guard.test.mjs",
+    "test:maintenance": "node --test scripts/maintenance-backup.test.mjs scripts/maintenance-native.test.mjs scripts/maintenance-cli.test.mjs scripts/maintenance-offsite-restore.test.mjs scripts/maintenance-auto-restore.test.mjs scripts/maintenance-ai-key.test.mjs scripts/maintenance-sqlite-runtime.test.mjs",
+    "test:build-startup": "node --test scripts/server-build-startup.test.mjs scripts/server-graceful-shutdown.test.mjs scripts/seed-guard.test.mjs scripts/server-bundle.test.mjs scripts/server-startup-child-cleanup.test.mjs",
+    "test:tools": "node --test scripts/vite-proxy-config.test.mjs scripts/academic-fixture-email.test.mjs scripts/academic-owned-process.test.mjs scripts/audit-server-readiness.test.mjs scripts/linux-owned-process-cleanup.test.mjs scripts/setup-harness-metadata.test.mjs scripts/setup-harness-redaction.test.mjs scripts/production-performance-browser-api.test.mjs scripts/production-performance-guard.test.mjs scripts/production-performance-http.test.mjs scripts/production-performance-safety.test.mjs scripts/production-performance-shell.test.mjs scripts/production-performance-sw.test.mjs",
     "lint": "eslint .",
     "test:e2e": "playwright test"
   },

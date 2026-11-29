@@ -152,6 +152,10 @@ jobs:
       - name: Üretim derleme ve başlatma testi
         run: npm run test:build-startup
 
+      # Vite proxy yapılandırması, servis çalışanı/kabuk, sınav provası ve süreç temizliği araçlarının testleri.
+      - name: Araç ve prova betikleri testleri
+        run: npm run test:tools
+
       # Kapı: kritik (critical) açık olmamalı. Yüksek açıklar bilinen durumdur, kapıyı kırmaz.
       - name: Güvenlik denetimi (kritik açık olmamalı)
         run: npm audit --omit=dev --audit-level=critical
