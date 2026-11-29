@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { requireAuth, requireRole, AuthRequest } from '../../middleware/auth';
+import { requireAuth, authenticate, requireRole, AuthRequest } from '../../middleware/auth';
 import { storage } from '../../storage';
 import { Response, NextFunction } from 'express';
 
@@ -29,7 +29,7 @@ describe('Auth Middleware', () => {
 
   describe('requireAuth', () => {
     it('should return 401 if session.userId is not present', async () => {
-      await requireAuth(mockReq as AuthRequest, mockRes as Response, mockNext);
+      await authenticate(mockReq as AuthRequest, mockRes as Response, mockNext);
       
       expect(mockRes.status).toHaveBeenCalledWith(401);
       expect(mockRes.json).toHaveBeenCalledWith({ message: "Oturum açmanız gerekiyor." });
@@ -40,7 +40,7 @@ describe('Auth Middleware', () => {
       mockReq.session!.userId = 'non-existent-id';
       vi.mocked(storage.getUser).mockResolvedValue(undefined);
 
-      await requireAuth(mockReq as AuthRequest, mockRes as Response, mockNext);
+      await authenticate(mockReq as AuthRequest, mockRes as Response, mockNext);
 
       expect(storage.getUser).toHaveBeenCalledWith('non-existent-id', { relations: false });
       expect(mockRes.status).toHaveBeenCalledWith(401);
@@ -53,7 +53,7 @@ describe('Auth Middleware', () => {
       const mockUser = { id: 'existing-id', username: 'testuser' };
       vi.mocked(storage.getUser).mockResolvedValue(mockUser as any);
 
-      await requireAuth(mockReq as AuthRequest, mockRes as Response, mockNext);
+      await authenticate(mockReq as AuthRequest, mockRes as Response, mockNext);
 
       expect(mockReq.user).toEqual(mockUser);
       expect(mockNext).toHaveBeenCalled();
@@ -64,7 +64,7 @@ describe('Auth Middleware', () => {
       mockReq.session!.userId = 'error-id';
       vi.mocked(storage.getUser).mockRejectedValue(new Error('Database error'));
 
-      await requireAuth(mockReq as AuthRequest, mockRes as Response, mockNext);
+      await authenticate(mockReq as AuthRequest, mockRes as Response, mockNext);
 
       expect(mockRes.status).toHaveBeenCalledWith(500);
       expect(mockRes.json).toHaveBeenCalledWith({ message: "Dahili sunucu hatası." });
@@ -75,8 +75,18 @@ describe('Auth Middleware', () => {
   it('rejects sessions issued before password change', async () => {
     mockReq.session!.userId = 'user';
     vi.mocked(storage.getUser).mockResolvedValue({id:'user',sessionVersion:1} as any);
-    await requireAuth(mockReq as AuthRequest,mockRes as Response,mockNext);
+    await authenticate(mockReq as AuthRequest,mockRes as Response,mockNext);
     expect(mockRes.status).toHaveBeenCalledWith(401);expect(mockNext).not.toHaveBeenCalled();
+  });
+
+  describe('requireAuth (Express sarmalayıcısı)', () => {
+    it('söz döndürmez (void) ve yine de aynı yanıtı verir', async () => {
+      const result: unknown = requireAuth(mockReq as AuthRequest, mockRes as Response, mockNext);
+      expect(result).toBeUndefined();
+      await vi.waitFor(() => expect(mockRes.status).toHaveBeenCalledWith(401));
+      expect(mockRes.json).toHaveBeenCalledWith({ message: 'Oturum açmanız gerekiyor.' });
+      expect(mockNext).not.toHaveBeenCalled();
+    });
   });
 
   describe('requireRole', () => {
