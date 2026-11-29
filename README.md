@@ -31,8 +31,8 @@ Veli panelinin sayfa/sekme kapsamı, bağlı öğrenci erişimi, sınıf bildiri
 - [Gmail e-posta ve parola sıfırlama yapılandırması](docs/e-posta-yapilandirma.md)
 - [Güvenlik ve bakım sözleşmeleri](docs/guvenlik-ve-bakim.md)
 - [SQLite'tan PostgreSQL'e geçiş kılavuzu](docs/postgresql-gecis-rehberi.md)
-- [Graphify mimari haritası ve geliştirici kılavuzu](docs/graphify-mimari-haritasi.md)
-- [Belge güncellik ve temizlik kaydı](docs/dokumantasyon-inceleme.md)
+- [Geliştirme geçmişi ve alınan kararlar](docs/gelistirme-gecmisi.md)
+- [Devir notu: güncel durum ve açık işler](docs/devir-notu.md)
 
 ## Dokümantasyon ve kanıt dizinleri
 
@@ -40,20 +40,20 @@ Veli panelinin sayfa/sekme kapsamı, bağlı öğrenci erişimi, sınıf bildiri
 
 | Dizin / Belge Grubu | Amaç | İçerik ve kullanım |
 |---|---|---|
-| [`docs/`](docs) | Ana kullanım ve işletim kılavuzları | Yönetici, öğretmen, öğrenci, veli, kurulum, bakım, e-posta, yapay zeka, arşiv, güvenlik, performans, PostgreSQL ve Graphify kılavuzları. |
+| [`docs/`](docs) | Ana kullanım ve işletim kılavuzları | Yönetici, öğretmen, öğrenci, veli, kurulum, bakım, e-posta, yapay zeka, arşiv, güvenlik, performans ve PostgreSQL kılavuzları, geliştirme geçmişi ve devir notu. |
 | [`docs/denetim-raporlari/`](docs/denetim-raporlari) | Rol ve sistem kabul/denetim raporları | Yönetici, öğretmen, öğrenci, veli, entegrasyon ve akademik arşiv kabul raporları. |
-| [`demo/`](demo) | Demo okul simülasyonu ve vitrin hesapları | 10 branş öğretmeni, 160 öğrenci, 40 veli, 40 sınav ve `domain/demo` 4 hazır vitrin rolü belgeleri. |
 | [`tests/`](tests) | Test süiti, E2E ve denetim kanıtları | Uçtan uca Playwright testleri (`tests/e2e/`), denetim yapılandırmaları (`tests/yapilandirma/`) ve otomatik test/kanıt çıktıları (`tests/denetim-kanitlari/`). |
 
 ### Kurulum ve işletim
 
 - [Sunucu kurulumu](docs/sunucu-kurulum-kilavuzu.md): localhost, domain, `domain/demo`, TLS/proxy ve servis.
+- [Canlı demo vitrin hesapları](docs/demo-vitrin-hesaplari.md): `domain/demo` salt okunur ikinci kopyanın 4 hazır rolü, kurulumu ve Nginx örneği.
 - [Bakım, tam yedek/restore, yükseltme ve geri dönüş](docs/uretim-ve-bakim-kilavuzu.md).
 - [Gmail ve parola sıfırlama](docs/e-posta-yapilandirma.md).
 - [Güvenlik ve bakım sözleşmeleri](docs/guvenlik-ve-bakim.md).
 - [Akademik paket içeriği ve sınırları](docs/denetim-raporlari/akademik-arsiv-kabul-raporu.md): dönem dışa aktarımı; tam sunucu yedeği değildir.
 - [PostgreSQL geçiş hazırlığı](docs/postgresql-gecis-rehberi.md): ayrı geliştirme/prova gerektirir; mevcut sürüm SQLite kullanır.
-- [Graphify kaynak haritası ve sınırları](docs/graphify-mimari-haritasi.md).
+- [Geliştirme geçmişi](docs/gelistirme-gecmisi.md): kurulum yenileme, npm geçişi, Prisma 7 tuzakları ve depo temizliği.
 
 ### Kabul sonuçları ve kapasite raporları
 
@@ -72,7 +72,7 @@ Veli panelinin sayfa/sekme kapsamı, bağlı öğrenci erişimi, sınıf bildiri
 
 Aynı bilgiyi birden fazla kılavuza kopyalamak yerine ana belgeye bağlantı verin. İşlem değiştiğinde ilgili kılavuzu, kabul durumu değiştiğinde `docs/denetim-raporlari/` altındaki ilgili raporu güncelleyin.
 
-[Dosya bazında güncellik ve temizlik kaydı](docs/dokumantasyon-inceleme.md), birleştirilen dosyaları, Türkçe adlandırma yapısını ve kontrol kapsamını listeler.
+Alınan kararlar, silinen eski belgeler ve geri alma komutları [Geliştirme geçmişi](docs/gelistirme-gecmisi.md) belgesindedir; güncel durum ve açık işler [Devir notundadır](docs/devir-notu.md).
 
 ## Güncel özellikler
 
@@ -89,7 +89,7 @@ Aynı bilgiyi birden fazla kılavuza kopyalamak yerine ana belgeye bağlantı ve
 - **Kayıt bilgilendirme ve parola sıfırlama:** Yeni kullanıcı kaydında veritabanı tabanlı `EmailQueue` Outbox kuyruğuna kayıt başarı bilgilendirme e-postası (`registration_welcome`), tek kullanımlık parola sıfırlama bağlantısı, SHA-256 token özeti, `PasswordResetRequest` takibi, yönetici panelinde SMTP'siz tek kullanımlık bağlantı üretme (**Bağlantı Üret (SMTP'siz)**) ve terminal üzerinden yerel yönetici kurtarma (`db:reset-admin`).
 - **Kayıt denetimi ve parola kuralı:** Öğrencilerin kendi kendine kaydı `ALLOW_SELF_REGISTRATION` ile kapatılabilir (varsayılan açık; kurulum sihirbazı ve CLI de sorar). Kapalıyken kayıt 403 döner ve giriş ekranı kayıt sekmesini gizler. Açıkken kayıt IP başına 15 dakikada 10 deneme ile sınırlıdır. Yeni parolalar en az 8 karakter olmalıdır; mevcut parolalar etkilenmez.
 - **Otomatik günlük yedek:** Uygulama çalışırken günde bir kez `server/backups/auto/quiz-YYYYMMDD.db` yedeği alır (varsayılan açık, son 7 kopya, yüklenen dosyalar `auto/uploads/` altına yansıtılır). Geri yükleme: `node scripts/maintenance.mjs restore-auto --auto-backup <dizin> --project <boş hedef>`. Yedek aynı diskte durur; `server/.env` içinde `BACKUP_OFFSITE_DIR` ile ağ paylaşımına/harici diske otomatik kopyalanabilir (son 14). Ayrıntılar [üretim ve bakım kılavuzunda](docs/uretim-ve-bakim-kilavuzu.md).
-- **Canlı Demo Vitrin (`domain/demo`) ve 4 hazır rol hesabı:** Ayrı bir `server/data/demo.db` veritabanı ve `APP_DEMO_MODE=true` (`APP_BASE_PATH=/demo`) ile çalışan ikinci kopya desteği; `demo-admin`, `demo-ogretmen`, `demo-ogrenci` ve `demo-veli` hesaplarıyla tek tıkla (**Hemen İncele**) veya **Forma Doldur** (`demo123456`) ile giriş, üst bardan anında rol değiştirme, tüm alt sayfalarda `/demo/...` tarayıcı URL önekinin korunması (`DemoAwareRouter`), `/demo` modunda yeni kullanıcı kaydı/şifre sıfırlama/demo dışı girişlerin engellenmesi ve veri değiştiren işlemlerde salt-okunur simülasyon koruması (`DEMO_MODE_READ_ONLY`). Ayrıntılar [`demo/demo-vitrin-hesaplari.md`](demo/demo-vitrin-hesaplari.md) belgesindedir.
+- **Canlı Demo Vitrin (`domain/demo`) ve 4 hazır rol hesabı:** Ayrı bir `server/data/demo.db` veritabanı ve `APP_DEMO_MODE=true` (`APP_BASE_PATH=/demo`) ile çalışan ikinci kopya desteği; `demo-admin`, `demo-ogretmen`, `demo-ogrenci` ve `demo-veli` hesaplarıyla tek tıkla (**Hemen İncele**) veya **Forma Doldur** (`demo123456`) ile giriş, üst bardan anında rol değiştirme, tüm alt sayfalarda `/demo/...` tarayıcı URL önekinin korunması (`DemoAwareRouter`), `/demo` modunda yeni kullanıcı kaydı/şifre sıfırlama/demo dışı girişlerin engellenmesi ve veri değiştiren işlemlerde salt-okunur simülasyon koruması (`DEMO_MODE_READ_ONLY`). Ayrıntılar [`docs/demo-vitrin-hesaplari.md`](docs/demo-vitrin-hesaplari.md) belgesindedir.
 - **Çevrimdışı sınav:** Süresiz sınavı önceden cihaza hazırlama, cevapları yerelde tutma ve bağlantı geldiğinde sunucuya gönderme.
 - **Güvenlik:** Oturum yenileme, CSRF koruması, hız sınırı, rol tabanlı API denetimi, parola/token alanlarının yanıtlardan temizlenmesi ve sunucu taraflı sınav süresi doğrulaması.
 
@@ -128,8 +128,6 @@ Quiz-Master/
 │   └── yapilandirma/             # Rol ve denetim test yapılandırmaları
 ├── docs/                         # Kullanıcı ve işletim belgeleri
 │   └── denetim-raporlari/        # Rol ve sistem kabul raporları
-├── demo/                         # Demo okul simülasyonu ve vitrin hesapları
-├── graphify-out/                 # Paylaşılan mimari harita, rapor ve sorgu grafiği
 └── package.json                  # workspace komutları
 ```
 
@@ -477,6 +475,7 @@ npm run test:setup
 npm run test:upgrade
 npm run test:maintenance   # tam yedek/geri yükleme, dizin dışı yedekten ve otomatik yedekten geri yükleme
 npm run test:build-startup
+npm run test:tools         # Vite proxy, servis çalışanı/kabuk, sınav provası ve süreç temizliği araçları
 
 # ESLint (yalnız uyarı düzeyinde; hata yoksa çıkış kodu 0)
 npm run lint
@@ -496,7 +495,7 @@ npm run test:e2e
 |---|---|
 | Kurulum testleri (ubuntu Node 22, ubuntu Node 24, windows Node 22) | `npm ci`, gerçek npm ağacında bağımlılık algısı, `test:setup`, `test:upgrade`, `test:maintenance` (yedek ve geri yükleme), arayüzsüz `setup:cli --yes` kurulumu, durum dosyası denetimi ve kurulu sistemde ikinci kurulumun reddedilmesi |
 | Tip denetimi | Sunucu ve istemci `tsc --noEmit`, ardından `npm run lint` (ESLint, `no-floating-promises` ve `no-misused-promises` uyarı düzeyinde; uyarılar CI'yı düşürmez, yalnız hata düşürür) |
-| Birim testleri | Chromium kurulumu, backend ve frontend testleri, `test:build-startup` (yalıtılmış üretim derlemesi + gerçek migration + başlatma + CSRF) ve `npm audit --omit=dev --audit-level=critical` (kritik açık varsa kırılır) |
+| Birim testleri | Chromium kurulumu, backend ve frontend testleri, `test:build-startup` (yalıtılmış üretim derlemesi + gerçek migration + başlatma + CSRF), `test:tools` (araç ve prova betikleri testleri) ve `npm audit --omit=dev --audit-level=critical` (kritik açık varsa kırılır) |
 | Bun kurulum testi | Bun 1.3.14 ile `setup:cli`, bağımlılık algısı ve yükseltme akışı |
 
 CI'nın gerçekten koştuğundan emin olun: birleştirme commit'inin mesajında `[skip ci]` ifadesi **geçmemelidir**; bu ifade (squash gövdesinde bile) CI'yı atlatır. Yerelde ağır testleri (özellikle Chromium gerektirenleri) koşturamıyorsanız CI'ya güvenin; yerel makinede Playwright'ın beklediği Chromium sürümü kurulu değilse arşiv PDF testleri düşer (`npm run archive:prepare --workspace=server`).

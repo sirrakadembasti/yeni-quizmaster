@@ -33,6 +33,7 @@ client/.env
 /server/data/installation.state.json.*.tmp
 /server/data/setup-artifacts/
 /server/data/demo-sessions/
+/server/data/app.pid
 /server/backups/*
 !/server/backups/README.md
 
@@ -62,11 +63,8 @@ server/public/
 vite.config.ts.*
 *.tar.gz
 *.bak
-# Graphify: paylaşılabilir üç ana çıktı sürümlenir; yerel/cache dosyaları dışarıda kalır.
-graphify-out/*
-!graphify-out/graph.html
-!graphify-out/graph.json
-!graphify-out/GRAPH_REPORT.md
+# Graphify çıktıları sürümlenmez; gerekirse yerelde yeniden üretilir.
+graphify-out/
 .npmrc
 .pnpm-store/
 .superpowers/

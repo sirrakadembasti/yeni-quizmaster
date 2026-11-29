@@ -24,7 +24,7 @@ React/Vite, Express, Prisma/SQLite, Socket.IO ve e-posta outbox mimarisi korunmu
 
 ## Yol haritası düzeltmeleri — 21 Kasım 2026
 
-17 Kasım 2026 mimari incelemesinin (`docs/yol-haritasi.md`, depoya eklenmemiş yerel belge) bütün görevleri uygulandı; her biri ayrı PR'dır, önce başarısız test yazılıp sonra düzeltme yapıldı.
+17 Kasım 2026 mimari incelemesinin bütün görevleri uygulandı (inceleme belgesi depoda tutulmaz; kararlar ve sonrası için bkz. [gelistirme-gecmisi.md](gelistirme-gecmisi.md)); her biri ayrı PR'dır, önce başarısız test yazılıp sonra düzeltme yapıldı.
 
 | Görev | Düzeltme | PR |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Yerel veritabanı migration öncesi SQLite backup API'siyle server/backups/secur
 
 Mevcut kurulumlarda yedek sonrası `npm ci`, `npm run db:deploy --workspace=server` ve `npm run build` çalıştırılır (uygulama durmuşken; Prisma 7 şema motoru açık bağlantı varken migration uygulayamaz). Sunucu yeni derlemeyle yeniden başlatılır. Bu bakım uzak sunucuya dağıtım yapmaz.
 
-## Doğrulama ve Graphify
+## Doğrulama
 
 Backend testleri canlı veritabanından bağımsız geçici SQLite üzerinde migration uygular; SMTP gönderimi taklit edilir. Test klasörü yalnız doğrulanan server/data sınırları içinde temizlenir. Kontroller:
 
@@ -74,13 +74,16 @@ Backend testleri canlı veritabanından bağımsız geçici SQLite üzerinde mig
     npm run test --workspace=client -- --run
     npm run type-check --workspaces --if-present
     npm run test:setup
+    npm run test:upgrade
+    npm run test:maintenance
+    npm run test:build-startup
+    npm run test:tools
+    npm run lint
     npm run db:validate --workspace=server
     npm run build
     npm audit --omit=dev
 
-Canlı Gmail teslimi ve uzak üretim dağıtımı bu kontrollerde denenmez. Tam test turunda 128 backend, 39 frontend ve 14 kurulum testi geçti. Metadata/görsel ve anket şeması regresyonları bu son backend turuna dahildir. TypeScript, frontend/backend build ve Prisma schema kontrolü geçti; pnpm audit sıfır uyarı bildirdi. Migration sonrasında bütünlük, yabancı anahtarlar ve bütün iş verisi kayıt sayıları değişmeden doğrulandı.
-
-Graphify gerçek CLI ile yerel AST üzerinden üretilir. Paylaşılan çıktılar graphify-out/graph.json, graph.html ve GRAPH_REPORT.md'dir. Manifest dosya özetleri ve HTML/JSON düğüm/kenar eşleşmesi denetlenir. built_at_commit üretim anındaki HEAD olduğundan yeni kodu tek başına kanıtlamaz. Markdown LLM semantiği ve Prisma/lockfile güvenlik analizi AST güncellemesinin kapsamı değildir. Bu ortamda SQL parser eklentisi bulunmadığından migration SQL içeriği de kod/test incelemesiyle ayrıca doğrulandı. Grafik güvenlik kanıtı değildir; kaynak ve regresyon testleri birlikte kullanılır.
+Canlı Gmail teslimi ve uzak üretim dağıtımı bu kontrollerde denenmez. Güncel test sayıları için son CI koşusuna bakın; bu belgenin Eylül 2026 bölümlerindeki sayılar (128 backend, 39 frontend, 14 kurulum testi) tarihsel ölçümdür. Migration sonrasında bütünlük, yabancı anahtarlar ve bütün iş verisi kayıt sayıları değişmeden doğrulandı.
 
 ## İşletim sınırları ve sonraki çalışmalar
 
