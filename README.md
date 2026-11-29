@@ -33,6 +33,7 @@ Veli panelinin sayfa/sekme kapsamı, bağlı öğrenci erişimi, sınıf bildiri
 - [SQLite'tan PostgreSQL'e geçiş kılavuzu](docs/postgresql-gecis-rehberi.md)
 - [Geliştirme geçmişi ve alınan kararlar](docs/gelistirme-gecmisi.md)
 - [Devir notu: güncel durum ve açık işler](docs/devir-notu.md)
+- [`CLAUDE.md`](CLAUDE.md): yapay zekâ ajanı için proje yönergeleri (komutlar, kod kuralları, git/PR akışı, dokunulmayanlar)
 
 ## Dokümantasyon ve kanıt dizinleri
 

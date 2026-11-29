@@ -1,12 +1,12 @@
 # QuizMaster — Devir Notu (29 Kasım 2026)
 
-Bu not, projede sonradan çalışacak kişi ya da yapay zekâ ajanı içindir. Okuma sırası: **bu not** (güncel durum ve açık işler) → [`gelistirme-gecmisi.md`](gelistirme-gecmisi.md) (alınan kararlar, tuzaklar, silinen belgeler) → [`guvenlik-ve-bakim.md`](guvenlik-ve-bakim.md) (güvenlik düzeltmeleri ve görev/PR tablosu).
+Bu not, projede sonradan çalışacak kişi ya da yapay zekâ ajanı içindir. Ajan için proje düzeyi yönergeler (komutlar, kod kuralları, git/PR akışı, dokunulmayanlar) kökteki [`CLAUDE.md`](../CLAUDE.md) dosyasındadır; her oturum önce onu ve bu notu okumalıdır. Okuma sırası: **bu not** (güncel durum ve açık işler) → [`gelistirme-gecmisi.md`](gelistirme-gecmisi.md) (alınan kararlar, tuzaklar, silinen belgeler) → [`guvenlik-ve-bakim.md`](guvenlik-ve-bakim.md) (güvenlik düzeltmeleri ve görev/PR tablosu).
 
 > Doğrulama notu: Bilgiler kod okunarak, testlerle ve gerçek çalıştırmalarla doğrulandı. Arşiv/akademik yıl, AI yönetimi ve istemci sayfalarının çoğu ayrıntılı incelenmedi; oralar için kodu ve ilgili kılavuzu okuyun.
 
 ## 1. Durum
 
-- Depoda **tek dal (`main`)** vardır; yerel ve uzak aynıdır. Açık PR yok. Yol haritasındaki bütün görevler (G, S, P, T) ve sonrasındaki işler (#67–#85) birleşiktir.
+- Depoda **tek dal (`main`)** vardır; yerel ve uzak aynıdır. Açık PR yok. Yol haritasındaki bütün görevler (G, S, P, T) ve sonrasındaki işler (#67–#86) birleşiktir.
 - 29 Kasım'da depo temizlendi: eski dallar, graphify çıktıları, tarihsel tasarım belgeleri, 37 ölü betik ve `demo/` kaldırıldı (neden ve geri alma komutları için [gelistirme-gecmisi.md](gelistirme-gecmisi.md) bölüm 5).
 - Uygulama yalnız geliştirici makinesinden erişilebilir (`mode: localhost`, `HOST=127.0.0.1`); okul ağına/internete açılmadı.
 
