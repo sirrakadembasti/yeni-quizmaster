@@ -289,8 +289,8 @@ export default function SurveyResultsPage() {
           <QuizBuilder key={editingSurveyId || 'new-survey'} contentTypeMode="survey" embedded editIdOverride={editingSurveyId} onSaved={() => {
             setActiveTab('results');
             setEditingSurveyId(null);
-            listQuery.refetch();
-            resultsQuery.refetch();
+            void listQuery.refetch();
+            void resultsQuery.refetch();
           }} />
         ) : <>
         <PrintMeta title="Anket Sonuçları" filters={[
@@ -332,7 +332,7 @@ export default function SurveyResultsPage() {
           <Card className="border-destructive/40"><CardContent className="flex flex-col items-center gap-3 p-8 text-center">
             <AlertCircle className="h-8 w-8 text-destructive" />
             <div><p className="font-semibold">Anket sonuçları alınamadı</p><p className="text-sm text-muted-foreground">Bağlantıyı kontrol edip tekrar deneyin.</p></div>
-            <Button variant="outline" onClick={() => resultsQuery.refetch()}>Tekrar Dene</Button>
+            <Button variant="outline" onClick={() => void resultsQuery.refetch()}>Tekrar Dene</Button>
           </CardContent></Card>
         ) : !results.length ? (
           <Card className="border-dashed"><CardContent className="flex flex-col items-center gap-2 p-10 text-center text-muted-foreground">

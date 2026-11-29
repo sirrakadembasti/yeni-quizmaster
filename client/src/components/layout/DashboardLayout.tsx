@@ -169,7 +169,7 @@ export function DashboardLayout({ children, hideNavigation = false }: DashboardL
   const markAllReadMutation = useMutation({
     mutationFn: () => notificationApi.markAllAsRead(),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      void queryClient.invalidateQueries({ queryKey: ["notifications"] });
     },
     onError: () => toast.error("Bildirimler okundu olarak işaretlenemedi. Lütfen tekrar deneyin.")
   });
@@ -190,8 +190,8 @@ export function DashboardLayout({ children, hideNavigation = false }: DashboardL
       toast.error("Bildirim silinemedi. Lütfen tekrar deneyin.");
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-      queryClient.refetchQueries({ queryKey: ["notifications"], type: "active" });
+      void queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      void queryClient.refetchQueries({ queryKey: ["notifications"], type: "active" });
     }
   });
 
@@ -204,7 +204,7 @@ export function DashboardLayout({ children, hideNavigation = false }: DashboardL
     onSuccess: ({ preferences, saved }, command) => {
       const key = ["notifications", "preferences", "versioned", command.userId];
       if (preferenceOwner.current.userId !== command.userId || preferenceOwner.current.epoch !== command.epoch) {
-        queryClient.invalidateQueries({ queryKey: key, exact: true });
+        void queryClient.invalidateQueries({ queryKey: key, exact: true });
         return;
       }
       const current = queryClient.getQueryData<VersionedNotificationPreferences>(key);
@@ -213,9 +213,9 @@ export function DashboardLayout({ children, hideNavigation = false }: DashboardL
       if (!saved) toast.error("Bildirim tercihi doğrulanamadı. Güncel tercihiniz gösteriliyor; lütfen tekrar deneyin.");
     },
     onError: (_error, command) => {
-      queryClient.invalidateQueries({ queryKey: ["notifications", "preferences", "versioned", command.userId], exact: true });
+      void queryClient.invalidateQueries({ queryKey: ["notifications", "preferences", "versioned", command.userId], exact: true });
       if (preferenceOwner.current.userId !== command.userId || preferenceOwner.current.epoch !== command.epoch) return;
-      queryClient.invalidateQueries({ queryKey: ["notifications", "preferences", "versioned", command.userId], exact: true });
+      void queryClient.invalidateQueries({ queryKey: ["notifications", "preferences", "versioned", command.userId], exact: true });
       toast.error("Bildirim tercihleri güncellenemedi. Lütfen tekrar deneyin.");
     },
     onSettled: (_result, _error, command) => {
@@ -427,7 +427,7 @@ export function DashboardLayout({ children, hideNavigation = false }: DashboardL
                 ) : notificationsError ? (
                   <div role="alert" className="flex flex-col items-center gap-3 py-16 text-center text-xs">
                     <p>Bildirimler yüklenemedi.</p>
-                    <Button variant="outline" size="sm" disabled={notificationsFetching} onClick={() => retryNotifications()}>Yeniden dene</Button>
+                    <Button variant="outline" size="sm" disabled={notificationsFetching} onClick={() => void retryNotifications()}>Yeniden dene</Button>
                   </div>
                 ) : notifications.length > 0 ? (
                   <div className="divide-y divide-border/40">
@@ -526,7 +526,7 @@ export function DashboardLayout({ children, hideNavigation = false }: DashboardL
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                onClick={() => logout()}
+                onClick={() => void logout()}
                 className="rounded-xl cursor-pointer gap-2 font-semibold text-red-600 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-900/20"
               >
                 <LogOut className="h-4 w-4" />

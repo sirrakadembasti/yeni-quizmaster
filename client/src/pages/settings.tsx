@@ -99,7 +99,7 @@ export default function SettingsPage() {
   const markAllReadMutation = useMutation({
     mutationFn: () => notificationApi.markAllAsRead(),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      void queryClient.invalidateQueries({ queryKey: ["notifications"] });
       toast({ title: "Başarılı", description: "Tüm bildirimler okundu işaretlendi." });
     }
   });
@@ -126,8 +126,8 @@ export default function SettingsPage() {
       toast({ title: "Hata", description: "Bildirim silinemedi.", variant: "destructive" });
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
-      queryClient.refetchQueries({ queryKey: ["notifications"], type: "active" });
+      void queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      void queryClient.refetchQueries({ queryKey: ["notifications"], type: "active" });
     }
   });
 
@@ -143,22 +143,22 @@ export default function SettingsPage() {
       if (preferenceOwner.current.userId !== command.userId || preferenceOwner.current.epoch !== command.epoch) {
         // A mounted listener for the same user re-reads with its current session.
         // Never cache an ambiguous reconciliation obtained after account change.
-        queryClient.invalidateQueries({ queryKey: capturedKey, exact: true });
+        void queryClient.invalidateQueries({ queryKey: capturedKey, exact: true });
         return;
       }
       const current = queryClient.getQueryData<VersionedNotificationPreferences>(capturedKey);
       if (current && current.revision > preferences.revision) return;
       queryClient.setQueryData<VersionedNotificationPreferences>(capturedKey, previous => newerNotificationPreferences(previous, preferences));
-      queryClient.invalidateQueries({ queryKey: ["notifications", "preferences"], exact: true });
+      void queryClient.invalidateQueries({ queryKey: ["notifications", "preferences"], exact: true });
       toast({
         title: saved ? (preferences.muted ? "Bildirimler sessize alındı" : "Bildirimlerin sesi açıldı") : "Hata",
         ...(saved ? {} : { description: "Bildirim tercihi doğrulanamadı. Güncel tercihiniz gösteriliyor; lütfen tekrar deneyin.", variant: "destructive" as const })
       });
     },
     onError: (_error, command) => {
-      queryClient.invalidateQueries({ queryKey: ["notifications", "preferences", "versioned", command.userId], exact: true });
+      void queryClient.invalidateQueries({ queryKey: ["notifications", "preferences", "versioned", command.userId], exact: true });
       if (preferenceOwner.current.userId !== command.userId || preferenceOwner.current.epoch !== command.epoch) return;
-      queryClient.invalidateQueries({ queryKey: preferenceQueryKey, exact: true });
+      void queryClient.invalidateQueries({ queryKey: preferenceQueryKey, exact: true });
       toast({ title: "Hata", description: "Bildirim tercihleri güncellenemedi. Lütfen tekrar deneyin.", variant: "destructive" });
     },
     onSettled: (_result, _error, command) => {
@@ -204,7 +204,7 @@ export default function SettingsPage() {
     try {
       const { user: updatedUser } = await authApi.updateProfile(formData);
       updateUser(updatedUser);
-      queryClient.invalidateQueries({ queryKey: ['/api/auth/me'] });
+      void queryClient.invalidateQueries({ queryKey: ['/api/auth/me'] });
       toast({ title: "Başarılı", description: "Profil bilgileriniz güncellendi." });
     } catch (error: any) {
       toast({ title: "Hata", description: error.message, variant: "destructive" });
@@ -288,7 +288,7 @@ export default function SettingsPage() {
                     </div>
                   ))}
                 </dl>
-                <form onSubmit={handleProfileUpdate} className="print:hidden">
+                <form onSubmit={(e) => void handleProfileUpdate(e)} className="print:hidden">
                   <CardContent className="space-y-4 pt-6">
                     {user?.role === 'student' && (
                       <div className="mb-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-3 text-amber-900 dark:text-amber-200">
@@ -500,7 +500,7 @@ export default function SettingsPage() {
                   ) : notificationsError ? (
                     <div role="alert" className="space-y-3 p-6 text-center">
                       <p>Bildirimler yüklenemedi. {notificationError instanceof Error ? notificationError.message : "Lütfen tekrar deneyin."}</p>
-                      <Button variant="outline" onClick={() => retryNotifications()}>Tekrar dene</Button>
+                      <Button variant="outline" onClick={() => void retryNotifications()}>Tekrar dene</Button>
                     </div>
                   ) : notifications.length > 0 ? (
                     <div className="divide-y divide-border/50">
@@ -597,7 +597,7 @@ export default function SettingsPage() {
                 ) : logsError ? (
                   <div role="alert" className="space-y-3 p-6 text-center">
                     <p>İşlem geçmişi yüklenemedi. {logError instanceof Error ? logError.message : "Lütfen tekrar deneyin."}</p>
-                    <Button variant="outline" onClick={() => retryLogs()}>Tekrar dene</Button>
+                    <Button variant="outline" onClick={() => void retryLogs()}>Tekrar dene</Button>
                   </div>
                 ) : logs.length > 0 ? (
                   <div className="overflow-x-auto">
@@ -671,7 +671,7 @@ export default function SettingsPage() {
                 <CardTitle className="text-xl font-black">Şifre Değiştir</CardTitle>
                 <CardDescription>Hesabınızı güvende tutmak için şifrenizi düzenli olarak güncelleyin.</CardDescription>
               </CardHeader>
-              <form onSubmit={handlePasswordChange}>
+              <form onSubmit={(e) => void handlePasswordChange(e)}>
                 <CardContent className="space-y-4 pt-6">
                   <div className="space-y-2">
                     <Label htmlFor="security-current-password" className="text-xs font-bold text-muted-foreground uppercase ml-1">Mevcut Şifre</Label>

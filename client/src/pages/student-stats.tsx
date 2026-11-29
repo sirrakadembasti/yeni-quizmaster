@@ -42,7 +42,7 @@ export default function StudentStats() {
       }
     };
 
-    fetchResults();
+    void fetchResults();
   }, []);
 
   // Calculate statistics

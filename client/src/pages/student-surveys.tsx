@@ -21,7 +21,7 @@ export default function StudentSurveysPage() {
         {isLoading ? <Card><CardContent className="p-6 text-center text-muted-foreground">Anketler yükleniyor...</CardContent></Card> :
           isError ? <Card role="alert"><CardContent className="space-y-3 p-6 text-center">
             <p className="text-destructive">Anketler yüklenemedi. {error instanceof Error ? error.message : 'Lütfen tekrar deneyin.'}</p>
-            <Button variant="outline" disabled={isFetching} onClick={() => refetch()}>Tekrar dene</Button>
+            <Button variant="outline" disabled={isFetching} onClick={() => void refetch()}>Tekrar dene</Button>
           </CardContent></Card> :
           surveys.length === 0 ? <Card className="border-dashed"><CardContent className="p-8 text-center text-muted-foreground">Yanıtlamanız gereken anket bulunmuyor.</CardContent></Card> :
           <div className="grid gap-3 md:grid-cols-2">

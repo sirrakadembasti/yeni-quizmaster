@@ -138,7 +138,7 @@ export default function ClassStatisticsPage() {
           </CardContent>
         </Card>
 
-        {classesQuery.isError && <div role="alert" className="rounded-lg border p-3">Sınıflar yüklenemedi. {classesQuery.data && 'Son yüklenen sınıf seçenekleri gösteriliyor.'} <Button variant="outline" onClick={() => classesQuery.refetch()}>Sınıfları yeniden yükle</Button></div>}
+        {classesQuery.isError && <div role="alert" className="rounded-lg border p-3">Sınıflar yüklenemedi. {classesQuery.data && 'Son yüklenen sınıf seçenekleri gösteriliyor.'} <Button variant="outline" onClick={() => void classesQuery.refetch()}>Sınıfları yeniden yükle</Button></div>}
 
         {/* KPI Cards */}
         {!analyticsQuery.isLoading && !analyticsQuery.isError && <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -199,7 +199,7 @@ export default function ClassStatisticsPage() {
             {analyticsQuery.isLoading ? (
               <div className="flex h-full items-center justify-center text-muted-foreground text-sm">Veriler yükleniyor...</div>
             ) : analyticsQuery.isError ? (
-              <div role="alert" className="flex h-full flex-col items-center justify-center gap-3"><p>İstatistikler yüklenemedi.</p><Button variant="outline" onClick={() => analyticsQuery.refetch()}>Yeniden dene</Button></div>
+              <div role="alert" className="flex h-full flex-col items-center justify-center gap-3"><p>İstatistikler yüklenemedi.</p><Button variant="outline" onClick={() => void analyticsQuery.refetch()}>Yeniden dene</Button></div>
             ) : data.length === 0 ? (
               <div className="flex h-full items-center justify-center rounded-xl border border-dashed text-center text-muted-foreground text-sm">
                 Seçilen kriterlerde gösterilecek veri bulunamadı.

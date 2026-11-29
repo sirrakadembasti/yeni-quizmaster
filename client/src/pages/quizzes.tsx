@@ -96,7 +96,7 @@ export default function QuizzesPage() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => deleteQuizWithReason(id, deleteReason),
     onSuccess: () => {
-      invalidateQuizData(queryClient);
+      void invalidateQuizData(queryClient);
       toast({ title: "Başarılı", description: "Sınav silindi" });
       setDeleteModalOpen(false);
       setDeleteReason("");
@@ -246,11 +246,11 @@ export default function QuizzesPage() {
           </CardContent>
         </Card>
 
-        {(categoriesError || classesError) && <div role="alert" className="rounded-lg border p-3">Filtre seçenekleri yüklenemedi. {(categoriesData || classesData) && 'Son yüklenen seçenekler gösteriliyor.'} <Button variant="outline" onClick={() => { if (categoriesError) retryCategories(); if (classesError) retryClasses(); }}>Filtreleri yeniden yükle</Button></div>}
+        {(categoriesError || classesError) && <div role="alert" className="rounded-lg border p-3">Filtre seçenekleri yüklenemedi. {(categoriesData || classesData) && 'Son yüklenen seçenekler gösteriliyor.'} <Button variant="outline" onClick={() => { if (categoriesError) void retryCategories(); if (classesError) void retryClasses(); }}>Filtreleri yeniden yükle</Button></div>}
         {quizzesLoading ? (
           <div className="flex items-center justify-center py-24"><Loader2 className="h-10 w-10 animate-spin text-primary" /></div>
         ) : quizzesError ? (
-          <div role="alert" className="rounded-lg border p-6 text-center space-y-2"><p>Sınavlar yüklenemedi.</p><Button variant="outline" onClick={() => retryQuizzes()}>Yeniden dene</Button></div>
+          <div role="alert" className="rounded-lg border p-6 text-center space-y-2"><p>Sınavlar yüklenemedi.</p><Button variant="outline" onClick={() => void retryQuizzes()}>Yeniden dene</Button></div>
         ) : filteredQuizzes.length === 0 ? (
           <Card className="border-dashed border-2 py-24 bg-muted/20">
             <CardContent className="flex flex-col items-center justify-center text-center">

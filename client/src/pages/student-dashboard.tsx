@@ -56,7 +56,7 @@ export default function StudentDashboard() {
       }
     };
 
-    fetchDashboardData();
+    void fetchDashboardData();
   }, [loadAttempt]);
 
   const pendingQuizzes = quizzes.filter(q => 

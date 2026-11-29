@@ -137,7 +137,7 @@ export function QuizBuilder({ contentTypeMode = 'exam', embedded = false, onSave
           setIsLoadingQuiz(false);
         }
       };
-      loadQuiz();
+      void loadQuiz();
     }
   }, [editId, toast, contentTypeMode]);
   const toggleClass = (classId: string) => {
@@ -209,7 +209,7 @@ export function QuizBuilder({ contentTypeMode = 'exam', embedded = false, onSave
     },
     onSuccess: (_quizId, status) => {
       setSavedAIQuizId(_quizId);
-      queryClient.invalidateQueries({ queryKey: ['quizzes'] });
+      void queryClient.invalidateQueries({ queryKey: ['quizzes'] });
       toast({
         title: status === 'published'
           ? (contentType === 'survey' ? 'Anket yayınlandı!' : 'Sınav yayınlandı!')

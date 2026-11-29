@@ -44,7 +44,7 @@ export function NotificationListener() {
 
     socket.on("connect", () => {
       socket.emit("joinUserRoom", user.id);
-      queryClient.refetchQueries({ queryKey: ["notifications"], type: "active" });
+      void queryClient.refetchQueries({ queryKey: ["notifications"], type: "active" });
     });
 
     socket.on("notification", (notification) => {
@@ -56,7 +56,7 @@ export function NotificationListener() {
         ["notifications", "all", 1],
         current => prependNotification(current, notification, 20)
       );
-      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      void queryClient.invalidateQueries({ queryKey: ["notifications"] });
       if (mutedRef.current || historicalRef.current) return;
 
       if (notification.type === "success") {

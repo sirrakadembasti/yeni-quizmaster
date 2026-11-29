@@ -61,11 +61,11 @@ export default function ParentDashboardPage() {
         {studentsQuery.isLoading ? (
           <Card><CardContent role="status" className="p-6 text-center text-muted-foreground">Öğrenciler yükleniyor...</CardContent></Card>
         ) : studentsQuery.isError ? (
-          <Card role="alert"><CardContent className="space-y-3 p-6 text-center"><p>Öğrenci listesi getirilemedi. {studentsQuery.error instanceof Error ? studentsQuery.error.message : "Lütfen tekrar deneyin."}</p><Button variant="outline" disabled={studentsQuery.isFetching} onClick={() => studentsQuery.refetch()}>Tekrar dene</Button></CardContent></Card>
+          <Card role="alert"><CardContent className="space-y-3 p-6 text-center"><p>Öğrenci listesi getirilemedi. {studentsQuery.error instanceof Error ? studentsQuery.error.message : "Lütfen tekrar deneyin."}</p><Button variant="outline" disabled={studentsQuery.isFetching} onClick={() => void studentsQuery.refetch()}>Tekrar dene</Button></CardContent></Card>
         ) : students.length === 0 ? (
           <Card><CardContent className="flex flex-col items-center gap-3 py-14 text-center"><Users className="h-10 w-10 text-muted-foreground" /><h2 className="font-bold">Hesabınıza bağlı öğrenci bulunmuyor</h2><p className="text-sm text-muted-foreground">Okul yöneticinizden veli hesabınızı öğrenciyle ilişkilendirmesini isteyin.</p></CardContent></Card>
         ) : overviewQuery.isError ? (
-          <Card role="alert"><CardContent className="space-y-3 p-6 text-center"><p>Öğrenci bilgileri getirilemedi. {overviewQuery.error instanceof Error ? overviewQuery.error.message : "Lütfen tekrar deneyin."}</p><Button variant="outline" disabled={overviewQuery.isFetching} onClick={() => overviewQuery.refetch()}>Tekrar dene</Button></CardContent></Card>
+          <Card role="alert"><CardContent className="space-y-3 p-6 text-center"><p>Öğrenci bilgileri getirilemedi. {overviewQuery.error instanceof Error ? overviewQuery.error.message : "Lütfen tekrar deneyin."}</p><Button variant="outline" disabled={overviewQuery.isFetching} onClick={() => void overviewQuery.refetch()}>Tekrar dene</Button></CardContent></Card>
         ) : !overview || overview.student.id !== studentId ? (
           <Card><CardContent role="status" className="p-6 text-center text-muted-foreground">Öğrenci bilgileri yükleniyor...</CardContent></Card>
         ) : (

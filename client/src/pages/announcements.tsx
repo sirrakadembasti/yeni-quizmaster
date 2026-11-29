@@ -83,7 +83,7 @@ export default function AnnouncementsPage() {
   const createMutation = useMutation({
     mutationFn: (data: any) => announcementApi.createAnnouncement(data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['announcements'] });
+      void queryClient.invalidateQueries({ queryKey: ['announcements'] });
       setIsCreateOpen(false);
       setTitle("");
       setContent("");
@@ -99,7 +99,7 @@ export default function AnnouncementsPage() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => announcementApi.deleteAnnouncement(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['announcements'] });
+      void queryClient.invalidateQueries({ queryKey: ['announcements'] });
       setAnnouncementToDelete(null);
       toast({ title: "Başarılı", description: "Duyuru silindi." });
     },
@@ -149,7 +149,7 @@ export default function AnnouncementsPage() {
           ) : isError ? (
             <Card role="alert" className="space-y-3 p-6 text-center">
               <p>Duyurular yüklenemedi. {error instanceof Error ? error.message : "Lütfen tekrar deneyin."}</p>
-              <Button variant="outline" onClick={() => refetch()}>Tekrar dene</Button>
+              <Button variant="outline" onClick={() => void refetch()}>Tekrar dene</Button>
             </Card>
           ) : announcements.length === 0 ? (
             <Card className="border-dashed bg-card py-16 text-center">

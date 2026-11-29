@@ -26,8 +26,8 @@ export function GuardianAccounts({ studentId }: { studentId: string }) {
   const linksQuery = useQuery({ queryKey: ["student-guardians", studentId], queryFn: () => parentApi.getStudentGuardians(studentId) });
   const parentsQuery = useQuery({ queryKey: ["parents"], queryFn: parentApi.getParents });
   const refresh = () => {
-    queryClient.invalidateQueries({ queryKey: ["student-guardians", studentId] });
-    queryClient.invalidateQueries({ queryKey: ["parents"] });
+    void queryClient.invalidateQueries({ queryKey: ["student-guardians", studentId] });
+    void queryClient.invalidateQueries({ queryKey: ["parents"] });
   };
   const notifyError = (error: Error) => toast({ variant: "destructive", title: "İşlem başarısız", description: error.message });
   const createMutation = useMutation({
