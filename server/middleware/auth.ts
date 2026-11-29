@@ -16,8 +16,8 @@ export interface AuthRequest extends Request {
   user?: User;
 }
 
-// Auth middleware
-export const requireAuth = async (req: AuthRequest, res: Response, next: NextFunction) => {
+// Auth mantığı: beklenebilir (testler ve içeriden çağıranlar için). Hataları kendi içinde yakalar.
+export const authenticate = async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     if (!req.session.userId) {
       return res.status(401).json({ message: "Oturum açmanız gerekiyor." });
@@ -38,6 +38,11 @@ export const requireAuth = async (req: AuthRequest, res: Response, next: NextFun
     logger.error({ err: error }, "[Auth] requireAuth middleware hatası.");
     res.status(500).json({ message: "Dahili sunucu hatası." });
   }
+};
+
+// Express'e verilen ara katman: söz döndürmez (void). authenticate hatalarını kendisi yanıtlar.
+export const requireAuth = (req: AuthRequest, res: Response, next: NextFunction): void => {
+  void authenticate(req, res, next);
 };
 
 export const requireRole = (roles: string[]) => {
