@@ -75,4 +75,4 @@ Yavaş makine: uzun komutları arka planda çalıştır, vitest çıktısını `
 
 ## Açık işler (kısa özet; güncel ve ayrıntılı liste devir notunda)
 
-NAS gelince `.env`'deki `BACKUP_OFFSITE_DIR` satırını değiştirme (geçici hedef `C:\quizmaster-yedek`) · uygulamayı okul ağına açarken açık kayıt kararı · yük provasını hedef donanımda tekrarlama · otomatik yedek temizliğini 8. günde doğrulama · sekme başlığı (`client/index.html`) · sunucu ESLint uyarıları (bırakılması önerilen). Bunlar kullanıcı kararı, donanım ya da zaman bekleyen işlerdir; kullanıcı istemeden başlatma, önce sor.
+NAS gelince `.env`'deki `BACKUP_OFFSITE_DIR` satırını değiştirme (geçici hedef `C:\quizmaster-yedek`) · uygulamayı okul ağına açarken açık kayıt kararı · yük provasını hedef donanımda tekrarlama · otomatik yedek temizliğini 8. günde doğrulama · sunucu ESLint uyarıları (bırakılması önerilen). Bunlar kullanıcı kararı, donanım ya da zaman bekleyen işlerdir; kullanıcı istemeden başlatma, önce sor.
