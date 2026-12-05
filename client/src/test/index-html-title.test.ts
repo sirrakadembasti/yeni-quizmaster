@@ -10,6 +10,11 @@ describe("client/index.html sekme başlığı", () => {
     const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
     expect(title).toBe("QuizMaster");
   });
+
+  // Arayüz Türkçe; ekran okuyucu ve tarayıcı çevirisi doğru dili kullansın.
+  it("<html lang> Türkçedir", () => {
+    expect(html.match(/<html[^>]*\blang="([^"]*)"/)?.[1]).toBe("tr");
+  });
 });
 
 // Bağlantı paylaşım önizlemesi (Open Graph / Twitter kartı): Türkçe, QuizMaster'a özgü ve üçüncü tarafa ait varlık içermez.
