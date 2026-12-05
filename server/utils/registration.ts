@@ -1,6 +1,25 @@
-// Açık (kendi kendine) kayıt varsayılan olarak açıktır; yalnız ALLOW_SELF_REGISTRATION=false ile kapanır.
+// Kayıt modu: REGISTRATION_MODE=open|closed. Tanımlıysa ALLOW_SELF_REGISTRATION'a üstün gelir; tanınmayan değer
+// (örn. yazım hatası) güvenli tarafta kalır ve kaydı kapatır. Tanımsızken açıktır; yalnız ALLOW_SELF_REGISTRATION=false kapatır.
 export function isSelfRegistrationEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  const mode = String(env.REGISTRATION_MODE ?? '').trim().toLowerCase();
+  if (mode) return mode === 'open';
   return String(env.ALLOW_SELF_REGISTRATION ?? '').trim().toLowerCase() !== 'false';
+}
+
+// REGISTRATION_ALLOWED_DOMAINS: virgülle ayrılmış e-posta alan adları (örn. okul.k12.tr). Boşsa kısıt yoktur.
+export function getAllowedRegistrationDomains(env: NodeJS.ProcessEnv = process.env): string[] {
+  const domains = String(env.REGISTRATION_ALLOWED_DOMAINS ?? '')
+    .split(',')
+    .map((domain) => domain.trim().replace(/^@/, '').toLowerCase())
+    .filter(Boolean);
+  return [...new Set(domains)];
+}
+
+// Tam eşleşme: alt alan adları (alt.okul.k12.tr) ayrıca listelenmedikçe kabul edilmez. Alan adı e-postanın sahipliğini doğrulamaz.
+export function isEmailDomainAllowed(email: string, domains: string[]): boolean {
+  if (domains.length === 0) return true;
+  const parts = email.trim().toLowerCase().split('@');
+  return parts.length === 2 && domains.includes(parts[1]);
 }
 
 // Herkese açık adreste açık kayıt ve IP sınırının doğru çalışması için yöneticiye gösterilecek uyarılar.
