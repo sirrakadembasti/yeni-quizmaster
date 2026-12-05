@@ -21,7 +21,7 @@ import { isRequestInDemoContext } from "../middleware/demo-guard";
 import { getEffectiveDeploymentConfig } from "../utils/deployment-config";
 import { asyncRoute } from "../utils/async-route";
 import { normalizeEmail } from "../utils/normalize-email";
-import { isSelfRegistrationEnabled } from "../utils/registration";
+import { getAllowedRegistrationDomains, isEmailDomainAllowed, isSelfRegistrationEnabled } from "../utils/registration";
 import { passwordSchema } from "../utils/password-policy";
 
 const router: Router = Router();
@@ -132,6 +132,12 @@ router.post("/register", async (req: Request, res: Response) => {
     }
 
     const { name, password, email } = validation.data;
+    const allowedDomains = getAllowedRegistrationDomains();
+    if (!isEmailDomainAllowed(email, allowedDomains)) {
+      return res.status(403).json({
+        message: `Kayıt yalnızca şu e-posta uzantılarıyla yapılabilir: ${allowedDomains.map((domain) => `@${domain}`).join(", ")}`,
+      });
+    }
     const existingUser = await storage.getUserByEmail(normalizeEmail(email));
     if (existingUser) return res.status(400).json({ message: "Bu e-posta adresi zaten kayıtlı." });
     
