@@ -78,3 +78,38 @@ describe('kayıt modu: REGISTRATION_ALLOWED_DOMAINS', () => {
     expect(res.status).toBe(200);
   });
 });
+
+describe('kayıt modu: REGISTRATION_MODE=approval', () => {
+  beforeEach(() => {
+    process.env.REGISTRATION_MODE = 'approval';
+    s.getAllUsers.mockResolvedValue([{ id: 'adm', role: 'admin' }]);
+    s.createNotification.mockImplementation(async (n: any) => ({ id: 'n1', ...n }));
+  });
+
+  it('hesap pasif oluşturulur; oturum açılmaz, günlük ve e-posta yazılmaz', async () => {
+    const res = await request(app()).post('/api/auth/register').send(body('ali@example.com')).timeout(5000);
+    expect(res.status).toBe(202);
+    expect(res.body.pending).toBe(true);
+    expect(res.body).not.toHaveProperty('user');
+    expect(res.headers['set-cookie']).toBeUndefined();
+    expect(s.createUser).toHaveBeenCalledWith(expect.objectContaining({ role: 'student', isActive: false }));
+    expect(s.createLog).not.toHaveBeenCalled();
+  });
+
+  it('yöneticiye onay bekleyen kayıt bildirimi gider', async () => {
+    await request(app()).post('/api/auth/register').send(body('ali@example.com')).timeout(5000);
+    expect(s.createNotification).toHaveBeenCalledWith(expect.objectContaining({ userId: 'adm', type: 'registration' }));
+    expect(s.createNotification.mock.calls[0][0].message).toContain('onay');
+  });
+
+  it('alan adı kısıtı onaylı modda da uygulanır', async () => {
+    process.env.REGISTRATION_ALLOWED_DOMAINS = 'okul.k12.tr';
+    const res = await request(app()).post('/api/auth/register').send(body('ali@example.com')).timeout(5000);
+    expect(res.status).toBe(403);
+    expect(s.createUser).not.toHaveBeenCalled();
+  });
+
+  it('registration-info onay gerektiğini bildirir', async () => {
+    expect((await request(app()).get('/api/auth/registration-info').timeout(5000)).body).toEqual({ enabled: true, approvalRequired: true });
+  });
+});

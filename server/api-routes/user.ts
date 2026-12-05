@@ -85,6 +85,36 @@ router.get("/", requireAuth, requireRole(["admin", "teacher"]), async (req: Auth
   }
 });
 
+// Onaylı kayıt modu: yönetici bekleyen (pasif doğmuş) öğrenci kayıtlarını görür, onaylar ya da reddeder.
+// ":id" rotasından önce tanımlanmalıdır.
+router.get("/pending-registrations", requireAuth, requireRole(["admin"]), asyncRoute(async (_req: AuthRequest, res: Response) => {
+  const pending = await storage.getPendingRegistrations();
+  res.json({ users: pending.map(({ id, name, email, createdAt }) => ({ id, name, email, createdAt })) });
+}));
+
+router.post("/pending-registrations/:id/approve", requireAuth, requireRole(["admin"]), asyncRoute(async (req: AuthRequest, res: Response) => {
+  const target = await storage.getUser(req.params.id, { relations: false });
+  if (!target || !await storage.approveRegistration(req.params.id)) {
+    return res.status(404).json({ message: "Onay bekleyen kayıt bulunamadı." });
+  }
+  await storage.createLog(req.user!.id, "APPROVE_REGISTRATION", `Kayıt onaylandı: ${target.id}`);
+  try {
+    await sendRegistrationSuccessEmail(target.email, target.name);
+  } catch (emailError) {
+    logger.warn({ err: emailError, userId: target.id }, "[Users] Kayıt onay e-postası kuyruğa alınamadı.");
+  }
+  res.json({ message: "Kayıt onaylandı; öğrenci artık giriş yapabilir." });
+}));
+
+router.post("/pending-registrations/:id/reject", requireAuth, requireRole(["admin"]), asyncRoute(async (req: AuthRequest, res: Response) => {
+  const target = await storage.getUser(req.params.id, { relations: false });
+  if (!target || !await storage.rejectRegistration(req.params.id)) {
+    return res.status(404).json({ message: "Onay bekleyen kayıt bulunamadı." });
+  }
+  await storage.createLog(req.user!.id, "REJECT_REGISTRATION", `Kayıt reddedildi: ${target.email}`);
+  res.json({ message: "Kayıt reddedildi ve silindi." });
+}));
+
 router.get("/:id", requireAuth, async (req: AuthRequest, res: Response) => {
   try {
     const targetUserId = req.params.id;

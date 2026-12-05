@@ -383,7 +383,7 @@ export const authApi = {
       body: JSON.stringify({ name, email, password, classNo, classId }),
       credentials: 'include',
     });
-    return handleResponse<{ user: User }>(response);
+    return handleResponse<{ user?: User; pending?: boolean; message?: string }>(response);
   },
 
   async login(email: string, password: string) {
@@ -412,7 +412,7 @@ export const authApi = {
     const response = await apiFetch(`${API_BASE}/auth/registration-info`, {
       credentials: 'include',
     });
-    return handleResponse<{ enabled: boolean }>(response);
+    return handleResponse<{ enabled: boolean; approvalRequired?: boolean }>(response);
   },
 
   async demoLogin(roleKey: DemoRoleKey) {
@@ -514,6 +514,21 @@ export const userApi = {
       credentials: 'include',
     });
     return handleResponse<{ user: User }>(response);
+  },
+
+  async getPendingRegistrations() {
+    const response = await apiFetch(`${API_BASE}/users/pending-registrations`, { credentials: 'include' });
+    return handleResponse<{ users: Array<{ id: string; name: string; email: string; createdAt: string }> }>(response);
+  },
+
+  async approvePendingRegistration(userId: string) {
+    const response = await apiFetch(`${API_BASE}/users/pending-registrations/${userId}/approve`, { method: 'POST', credentials: 'include' });
+    return handleResponse<{ message: string }>(response);
+  },
+
+  async rejectPendingRegistration(userId: string) {
+    const response = await apiFetch(`${API_BASE}/users/pending-registrations/${userId}/reject`, { method: 'POST', credentials: 'include' });
+    return handleResponse<{ message: string }>(response);
   },
 
   async deleteUser(userId: string) {

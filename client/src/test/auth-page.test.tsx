@@ -152,3 +152,12 @@ it('şifremi unuttum: hata iletisini gösterir ve pencere açık kalır', async 
   await waitFor(() => expect(lastToast()).toMatchObject({ variant: 'destructive', description: 'Çok fazla deneme.' }));
   expect(screen.getByRole('dialog')).toBeInTheDocument();
 });
+
+it('kayıt: onaylı modda "kaydınız alındı" gösterir, yönlendirmez ve giriş sekmesine döner', async () => {
+  mocks.register.mockResolvedValue('pending');
+  const user = await openRegister();
+  await fillRegister(user, 'Parola1234', 'Parola1234');
+  await waitFor(() => expect(lastToast()).toMatchObject({ title: 'Kaydınız Alındı' }));
+  expect(mocks.navigate).not.toHaveBeenCalled();
+  expect(await screen.findByRole('button', { name: 'Giriş Yap' })).toBeTruthy();
+});

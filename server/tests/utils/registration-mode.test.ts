@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   getAllowedRegistrationDomains,
+  isRegistrationApprovalRequired,
   isEmailDomainAllowed,
   isSelfRegistrationEnabled,
 } from '../../utils/registration';
@@ -44,5 +45,18 @@ describe('REGISTRATION_ALLOWED_DOMAINS', () => {
     expect(isEmailDomainAllowed('ali@okul.k12.tr.example.com', domains)).toBe(false);
     expect(isEmailDomainAllowed('ali@alt.okul.k12.tr', domains)).toBe(false);
     expect(isEmailDomainAllowed('ali@okul.k12.tr@example.com', domains)).toBe(false);
+  });
+});
+
+describe('REGISTRATION_MODE=approval', () => {
+  it('kayıt açıktır ama yönetici onayı gerekir', () => {
+    expect(isSelfRegistrationEnabled({ REGISTRATION_MODE: 'approval' })).toBe(true);
+    expect(isRegistrationApprovalRequired({ REGISTRATION_MODE: ' Approval ' })).toBe(true);
+  });
+
+  it('open, closed ve tanımsız modda onay gerekmez', () => {
+    expect(isRegistrationApprovalRequired({ REGISTRATION_MODE: 'open' })).toBe(false);
+    expect(isRegistrationApprovalRequired({ REGISTRATION_MODE: 'closed' })).toBe(false);
+    expect(isRegistrationApprovalRequired({})).toBe(false);
   });
 });
