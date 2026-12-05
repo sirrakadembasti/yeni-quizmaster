@@ -19,7 +19,7 @@ interface AuthContextType {
   loading: boolean;
   login: (email: string, password: string) => Promise<boolean>;
   demoLogin: (roleKey: DemoRoleKey) => Promise<User | null>;
-  register: (name: string, email: string, password: string) => Promise<boolean>;
+  register: (name: string, email: string, password: string) => Promise<boolean | 'pending'>;
   logout: () => Promise<void>;
   updateUser: (user: User) => void;
 }
@@ -103,9 +103,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const register = async (name: string, email: string, password: string): Promise<boolean> => {
+  const register = async (name: string, email: string, password: string): Promise<boolean | 'pending'> => {
     try {
-      const { user } = await authApi.register(name, email, password);
+      const { user, pending } = await authApi.register(name, email, password);
+      // Onaylı kayıt modunda hesap yönetici onayına kadar pasiftir; oturum açılmaz.
+      if (pending || !user) return 'pending';
       await refreshCsrfToken().catch(() => { /* refreshed on the next mutation */ });
       queryClient.clear();
       setUser(user);

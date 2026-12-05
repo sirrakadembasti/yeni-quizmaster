@@ -86,6 +86,9 @@ export interface IStorage {
   deleteUser(id: string): Promise<void>;
   deactivateStudent(id: string): Promise<User>;
   deactivateUser(id: string): Promise<User>;
+  getPendingRegistrations(): Promise<User[]>;
+  approveRegistration(id: string): Promise<boolean>;
+  rejectRegistration(id: string): Promise<boolean>;
   getGuardianStudents(guardianId: string): Promise<any[]>;
   getStudentGuardians(studentId: string): Promise<any[]>;
   replaceGuardianStudents(guardianId: string, studentIds: string[]): Promise<any[]>;
@@ -565,6 +568,30 @@ export class PrismaStorage implements IStorage {
 
   async deleteUser(id: string): Promise<void> {
     await prisma.user.delete({ where: { id } });
+  }
+
+  // Onaylı kayıt modunda (REGISTRATION_MODE=approval) açılan hesaplar pasif doğar: isActive=false ve deactivatedAt boş.
+  // Pasife alınan ya da mezun olan öğrencilerde deactivatedAt dolu olduğu için bu iki durum karışmaz.
+  async getPendingRegistrations(): Promise<User[]> {
+    return readPrisma.user.findMany({
+      where: { role: 'student', isActive: false, deactivatedAt: null },
+      orderBy: { createdAt: 'asc' },
+    });
+  }
+
+  async approveRegistration(id: string): Promise<boolean> {
+    const result = await prisma.user.updateMany({
+      where: { id, role: 'student', isActive: false, deactivatedAt: null },
+      data: { isActive: true },
+    });
+    return result.count === 1;
+  }
+
+  async rejectRegistration(id: string): Promise<boolean> {
+    const result = await prisma.user.deleteMany({
+      where: { id, role: 'student', isActive: false, deactivatedAt: null },
+    });
+    return result.count === 1;
   }
 
   async deactivateStudent(id: string): Promise<User> {

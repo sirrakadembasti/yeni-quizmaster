@@ -21,7 +21,7 @@ import { isRequestInDemoContext } from "../middleware/demo-guard";
 import { getEffectiveDeploymentConfig } from "../utils/deployment-config";
 import { asyncRoute } from "../utils/async-route";
 import { normalizeEmail } from "../utils/normalize-email";
-import { getAllowedRegistrationDomains, isEmailDomainAllowed, isSelfRegistrationEnabled } from "../utils/registration";
+import { getAllowedRegistrationDomains, isEmailDomainAllowed, isRegistrationApprovalRequired, isSelfRegistrationEnabled } from "../utils/registration";
 import { passwordSchema } from "../utils/password-policy";
 
 const router: Router = Router();
@@ -79,7 +79,7 @@ router.get("/demo-info", (_req: Request, res: Response) => {
 });
 
 router.get("/registration-info", (_req: Request, res: Response) => {
-  res.json({ enabled: isSelfRegistrationEnabled() });
+  res.json({ enabled: isSelfRegistrationEnabled(), ...(isRegistrationApprovalRequired() ? { approvalRequired: true } : {}) });
 });
 
 router.post("/demo-login", async (req: Request, res: Response) => {
@@ -142,28 +142,35 @@ router.post("/register", async (req: Request, res: Response) => {
     if (existingUser) return res.status(400).json({ message: "Bu e-posta adresi zaten kayıtlı." });
     
     const hashedPassword = await bcrypt.hash(password, 10);
-    await regenerateSession(req);
-    const user = await storage.createUser({ 
-      name, 
-      email: normalizeEmail(email), 
-      password: hashedPassword, 
-      role: 'student'
+    const approvalRequired = isRegistrationApprovalRequired();
+    if (!approvalRequired) await regenerateSession(req);
+    // Onaylı modda hesap pasif doğar (isActive=false, deactivatedAt boş = bekleyen kayıt); oturum, günlük ve e-posta yönetici onayına kalır.
+    const user = await storage.createUser({
+      name,
+      email: normalizeEmail(email),
+      password: hashedPassword,
+      role: 'student',
+      ...(approvalRequired ? { isActive: false } : {}),
     });
-    
-    req.session.userId = user.id;
-    req.session.sessionVersion = user.sessionVersion ?? 0;
-    await storage.createLog(user.id, "REGISTER", `User registered as student`);
-    try {
-      await sendRegistrationSuccessEmail(user.email, user.name);
-    } catch (emailError) {
-      logger.warn({ err: emailError, userId: user.id }, "[Auth] Kayıt bilgilendirme e-postası kuyruğa alınamadı.");
+
+    if (!approvalRequired) {
+      req.session.userId = user.id;
+      req.session.sessionVersion = user.sessionVersion ?? 0;
+      await storage.createLog(user.id, "REGISTER", `User registered as student`);
+      try {
+        await sendRegistrationSuccessEmail(user.email, user.name);
+      } catch (emailError) {
+        logger.warn({ err: emailError, userId: user.id }, "[Auth] Kayıt bilgilendirme e-postası kuyruğa alınamadı.");
+      }
     }
     try {
       const admins = (await storage.getAllUsers()).filter((candidate) => candidate.role === "admin");
       const notifications = await Promise.all(admins.map((admin) => storage.createNotification({
         userId: admin.id,
-        title: "Yeni Üye Kaydı",
-        message: `${user.name} (${user.email}) öğrenci hesabı ile kayıt oldu.`,
+        title: approvalRequired ? "Onay Bekleyen Kayıt" : "Yeni Üye Kaydı",
+        message: approvalRequired
+          ? `${user.name} (${user.email}) kayıt oldu; hesabı onayınızı bekliyor.`
+          : `${user.name} (${user.email}) öğrenci hesabı ile kayıt oldu.`,
         type: "registration",
       })));
       try {
@@ -174,6 +181,12 @@ router.post("/register", async (req: Request, res: Response) => {
       }
     } catch (notificationError) {
       logger.error({ err: notificationError }, "[Auth] Yeni kayıt admin bildirimi oluşturulamadı.");
+    }
+    if (approvalRequired) {
+      return res.status(202).json({
+        pending: true,
+        message: "Kaydınız alındı. Hesabınız yönetici onayından sonra kullanılabilir.",
+      });
     }
     const { password: _, ...userWithoutPassword } = user;
     res.json({ user: userWithoutPassword });

@@ -1,9 +1,14 @@
-// Kayıt modu: REGISTRATION_MODE=open|closed. Tanımlıysa ALLOW_SELF_REGISTRATION'a üstün gelir; tanınmayan değer
-// (örn. yazım hatası) güvenli tarafta kalır ve kaydı kapatır. Tanımsızken açıktır; yalnız ALLOW_SELF_REGISTRATION=false kapatır.
+// Kayıt modu: REGISTRATION_MODE=open|closed|approval. Tanımlıysa ALLOW_SELF_REGISTRATION'a üstün gelir; tanınmayan
+// değer (örn. yazım hatası) güvenli tarafta kalır ve kaydı kapatır. Tanımsızken açıktır; yalnız ALLOW_SELF_REGISTRATION=false kapatır.
+// approval: kayıt açıktır ama hesap pasif doğar ve yönetici onaylayana kadar giriş yapılamaz.
 export function isSelfRegistrationEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
   const mode = String(env.REGISTRATION_MODE ?? '').trim().toLowerCase();
-  if (mode) return mode === 'open';
+  if (mode) return mode === 'open' || mode === 'approval';
   return String(env.ALLOW_SELF_REGISTRATION ?? '').trim().toLowerCase() !== 'false';
+}
+
+export function isRegistrationApprovalRequired(env: NodeJS.ProcessEnv = process.env): boolean {
+  return String(env.REGISTRATION_MODE ?? '').trim().toLowerCase() === 'approval';
 }
 
 // REGISTRATION_ALLOWED_DOMAINS: virgülle ayrılmış e-posta alan adları (örn. okul.k12.tr). Boşsa kısıt yoktur.

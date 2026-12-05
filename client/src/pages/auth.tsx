@@ -186,7 +186,16 @@ export default function AuthPage() {
     try {
       const result = await register(regName, regEmail, regPassword);
 
-      if (result === true) {
+      if (result === 'pending') {
+        toast({
+          title: "Kaydınız Alındı",
+          description: "Hesabınız yönetici onayından sonra kullanılabilir. Onaylandığında bu e-posta ve şifrenizle giriş yapabilirsiniz.",
+          className: "bg-emerald-50 border-emerald-200 text-emerald-800"
+        });
+        setRegPassword("");
+        setRegConfirmPassword("");
+        setActiveTab("login");
+      } else if (result === true) {
         toast({
           title: "Kayıt Başarılı",
           description: "Hesabınız oluşturuldu, yönlendiriliyorsunuz...",

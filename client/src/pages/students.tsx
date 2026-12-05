@@ -10,6 +10,7 @@ import { useAuth } from "@/context/auth-context";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { UserManagementTable, type User } from "@/components/management/UserManagementTable";
 import { UserFormModal } from "@/components/management/UserFormModal";
+import { PendingRegistrationsCard } from "@/components/management/PendingRegistrationsCard";
 import { DeleteConfirmModal } from "@/components/management/DeleteConfirmModal";
 import { useUserManagement } from "@/hooks/use-user-management";
 import { useLocation } from "wouter";
@@ -126,6 +127,8 @@ export default function StudentsPage() {
             <PrintButton className="rounded-xl" />
           </div>
         </div>
+
+        {role === 'admin' && <PendingRegistrationsCard />}
 
         <div className="flex flex-col md:flex-row gap-4 print:hidden no-print">
           <div className="flex-1 relative">
