@@ -82,6 +82,23 @@ Gözlemler:
 - Betikte tekrarlanabilirlik için düzeltmeler yapıldı: silinen `/live` rotasına yapılan gözlemci isteği `/api/quizzes` ile değiştirildi (T-01), artık cevap kaydında yazılmayan `correctAnswersCount` koşulu kaldırıldı (puan teslimde hesaplanır), korunan dosyaların sabit SHA-256 özetleri yerine koşu öncesi/sonrası özet karşılaştırması kullanılıyor (gerçek `quiz.db` yoksa oluşturulmadığı da denetlenir).
 - Anlamlı bir önce/sonra karşılaştırması için hedef (okul sunucusu) donanımında, başka iş çalışmazken, P-01/P-02/P-03 öncesi ve sonrası commit'ler art arda en az üçer tur koşturulmalıdır; bu yapılmadı.
 
+### 3.3 Geliştirme dizüstünde yeniden deneme: başarısız (11 Aralık 2026)
+
+`scripts/school-exam-rehearsal.mjs` (argümansız; önce `npm run build --workspace=client` ile `client/dist` gerekir) güncel `main` ile (`47acd99`) 3.2'deki aynı dizüstünde bir kez koşturuldu. Makine boş değildi: koşu başlarken CPU yükü yaklaşık %56, 7,9 GB RAM'in 3,3 GB'ı boştu, Windows Defender çalışıyordu.
+
+**Koşu tamamlanamadı (çıkış kodu 1).** 80 öğrencinin aynı anda teslimi sırasında 80 isteğin **17'si** istek başına 30 sn sınırını aşıp yanıtsız kaldı (63'ü 200), betik bu aşamada durdu. Önceki aşamaların hepsi hatasızdı:
+
+| Aşama | İstek | p50 (sn) | p95 (sn) | En uzun (sn) | Hata |
+|---|---:|---:|---:|---:|---:|
+| Aynı anda sınava başlama | 80 | 3,06 | 5,39 | 5,79 | 0 |
+| Cevap kaydı (20 tur; tur başına p95) | 84–88 | 2,3–13,0 | 5,5–22,2 | 5,9–22,2 | 0 |
+| Soru görseli indirme (20 tur; tur başına p95) | 80 | 0,59–8,87 | 0,60–8,95 | 0,60–8,95 | 0 |
+| Aynı anda sınav teslimi | 80 | 14,92 | 30,03 | 30,03 | **17** |
+
+Cevap kaydında en yavaş tur 19. sorudur (p95 22,2 sn), 3.2'deki en uzun 27,6 sn ile aynı türden bir tek tur sıçraması. 3.2'de teslim aşaması hatasızdı (p95 16,26 sn, en uzun 17,39 sn); burada yaklaşık iki katına çıkıp sınırı aştı.
+
+**Sonuç yorumlanamaz:** 3.2'den bu yana teslim yoluna dokunan bir değişiklik görülmedi (sonraki PR'lar kayıt modu, bağımlılık kilidi, `index.html` etiketleri ve belge işleridir), bu yüzden yükün nedeni olması en olası açıklamadır, ama bu makinede kanıtlanamadı. Kapasite yorumu için hâlâ gereken: okul sunucusu donanımında, başka iş çalışmazken, art arda en az üç tur. Teslim aşamasının 30 sn sınırını boşta bir makinede de aşıp aşmadığı **bilinmiyor**; aşıyorsa bu gerçek bir kapasite sorunudur ve araştırılmalıdır. Koşunun korunan dosya özetleri (gerçek `quiz.db` dahil) değişmedi, fixture portu serbest bırakıldı.
+
 ## 4. İşletim Sınırları ve Saha Notları
 
 - SQLite WAL aynı anda çoklu okumaya izin verir ancak tek dosyada aynı anda tek yazıcı çalıştırır. 80 öğrencinin aynı saniyede yazma yapması birkaç saniyelik kuyruk oluşturur; çok sunuculu veya yüzlerce eşzamanlı yazıcılı kurulumlar için [PostgreSQL Geçiş Rehberi](postgresql-gecis-rehberi.md) izlenmelidir.
