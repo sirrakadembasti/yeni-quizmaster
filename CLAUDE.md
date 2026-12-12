@@ -42,7 +42,9 @@ npm run lint                                 # ESLint, yalnız uyarı; hata yok,
 npm run test:setup; npm run test:upgrade; npm run test:maintenance; npm run test:build-startup; npm run test:tools
 ```
 
-Yavaş makine: uzun komutları arka planda çalıştır, vitest çıktısını `head` ile kesme (süreç ölür, özet satırı kaybolur). `client/src/test/admin-results.test.tsx` ve `academic-archive-remount.test.tsx` yerelde zaman aşımıyla aralıklı düşer; `main`'de de aynı, CI'da geçer.
+Yavaş makine: uzun komutları arka planda çalıştır, vitest çıktısını `head` ile kesme (süreç ölür, özet satırı kaybolur). `client/src/test/admin-results.test.tsx` ve `academic-archive-remount.test.tsx` yerelde zaman aşımıyla aralıklı düşer; `main`'de de aynı, CI'da geçer. GitHub (`gh`) zaman zaman `TLS handshake timeout` verir: birleştirme/CI sorgusunu yeniden dene, sonucu `gh pr view <no> --json state` ile doğrula.
+
+Yük provası (yalnız kullanıcı isterse; makineyi yükler): `npm run build --workspace=client`, sonra argümansız `node scripts/school-exam-rehearsal.mjs` (arka planda). Bıraktığı `server/data/quizmaster-test-academic-performance-*` klasörünü (yalnız onu, kullanıcıya sorarak) sil. Anlamlı sonuç yalnız hedef donanımda, makine boşken alınır.
 
 ## Kod kuralları ve tuzaklar (ayrıntı: devir notu bölüm 3)
 
@@ -53,6 +55,7 @@ Yavaş makine: uzun komutları arka planda çalıştır, vitest çıktısını `
 - Soru yazan yeni bir yol eklersen `invalidateAnswerKey` çağır. Doğru sayısı yalnız teslimde (`completeResult`) hesaplanır.
 - Form içine gömülü diyalogda olay üst forma kabarcıklanır (`e.stopPropagation()`; bkz. `auth.tsx`).
 - Prisma 7: SQLite yolu `prisma.config.ts` dizinine göreli çözülür; `DATABASE_URL` yoksa `migrate` açık hatayla durur (`gelistirme-gecmisi.md` bölüm 3).
+- Kayıt modu: `server/utils/registration.ts`. `REGISTRATION_MODE=open|closed|approval` tanımlıysa `ALLOW_SELF_REGISTRATION`'a üstün gelir, tanınmayan değer kaydı kapatır; `REGISTRATION_ALLOWED_DOMAINS` tam eşleşmeli alan adı kısıtıdır (e-posta sahipliğini doğrulamaz). Onaylı modda "bekleyen kayıt" = `isActive=false` ve `deactivatedAt` boş öğrenci (şema değişmedi); bekleyen hesap `getAllUsers`'ta görünmez, onay/ret `/api/users/pending-registrations` uçlarından.
 - Yedekleyici yalnız sunucu çalışırken çalışır. Birleştirme commit'ine `[skip ci]` yazma.
 
 ## Çalışma biçimi
@@ -75,4 +78,10 @@ Yavaş makine: uzun komutları arka planda çalıştır, vitest çıktısını `
 
 ## Açık işler (kısa özet; güncel ve ayrıntılı liste devir notunda)
 
-NAS gelince `.env`'deki `BACKUP_OFFSITE_DIR` satırını değiştirme (geçici hedef `C:\quizmaster-yedek`) · uygulamayı okul ağına açarken açık kayıt kararı · yük provasını hedef donanımda tekrarlama · otomatik yedek temizliğini 8. günde doğrulama · sunucu ESLint uyarıları (bırakılması önerilen). Bunlar kullanıcı kararı, donanım ya da zaman bekleyen işlerdir; kullanıcı istemeden başlatma, önce sor.
+**Kod gerektiren açık iş kalmadı** (12 Aralık). Kalanlar kullanıcı kararı, donanım ya da zaman bekler; kullanıcı istemeden başlatma, önce sor:
+
+1. **NAS:** gelince `.env`'deki `BACKUP_OFFSITE_DIR` satırını değiştir (geçici hedef `C:\quizmaster-yedek` **kalıyor**; `E:` projeyle aynı fiziksel diskte, bu yüzden reddedildi). Yolu kullanıcı verir, tahmin etme.
+2. **Kayıt modu kararı:** okul ağı dışına açmadan önce kullanıcı `server/.env`'e `REGISTRATION_MODE=closed` ya da `approval` yazar ve bir test hesabıyla dener (kod hazır, #91/#92; canlıda uçtan uca denenmedi).
+3. **Yük provası:** dizüstündeki 11 Aralık koşusu başarısız ve yorumlanamaz (teslim aşamasında 17/80 istek 30 sn sınırını aştı). Hedef donanımda, boşken, art arda üç tur gerekir.
+4. **Yedek temizliği doğrulaması:** `server/backups/auto` içinde şu an 2 günlük yedek var; sunucu 6 farklı gün daha açık kalınca 7 dosya kaldığı görülmeli.
+5. Bilinçli bırakılanlar: sunucu ESLint uyarıları, `npm audit` kalan 7 yüksek uyarı (izleme), `AGENTS.md` (Codex için kullanıcının kendi dosyası, izlenmiyor, dokunma).
