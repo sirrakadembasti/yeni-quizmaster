@@ -13,7 +13,7 @@ Depo: QuizMaster (F:\projeler\new-quiz-master), Türkçe okul sınav platformu. 
    - NAS yedeği: yolu ben vereceğim, tahmin etme. Geçici hedef C:\quizmaster-yedek kalıyor (E: projeyle aynı fiziksel diskte, reddedildi).
    - Kayıt modu: kod hazır (#91 alan adı kısıtı ve open/closed, #92 yönetici onaylı kayıt). Okul dışına açmadan önce server/.env'e REGISTRATION_MODE=closed ya da approval yazıp test hesabıyla denemek bende. Canlıda uçtan uca denenmedi.
    - Yük provası: dizüstünde 11 Aralık koşusu başarısız ve yorumlanamaz; hedef donanımda, boşken, art arda üç tur gerekiyor.
-   - Yedek temizliği doğrulaması: server/backups/auto içinde 2 günlük yedek var; sunucu 6 farklı gün daha açık kalınca 7 dosya kalmalı.
+   - Yedek temizliği doğrulaması: server/backups/auto içinde 3 günlük yedek var (2 Ocak); sunucu 5 farklı gün daha açık kalınca 7 dosya kalmalı.
    - Bilinçli bırakılanlar: sunucu ESLint uyarıları, npm audit kalan 7 yüksek uyarı (yalnız izleme).
    Bu listede olmayan yeni bir geliştirme isteyeceksem ben söylerim; sen kendiliğinden yeni özellik önerme, yalnız fark ettiğin hatayı ve riski bildir.
 
