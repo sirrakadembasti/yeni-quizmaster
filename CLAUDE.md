@@ -83,5 +83,5 @@ Yük provası (yalnız kullanıcı isterse; makineyi yükler): `npm run build --
 1. **NAS:** gelince `.env`'deki `BACKUP_OFFSITE_DIR` satırını değiştir (geçici hedef `C:\quizmaster-yedek` **kalıyor**; `E:` projeyle aynı fiziksel diskte, bu yüzden reddedildi). Yolu kullanıcı verir, tahmin etme.
 2. **Kayıt modu kararı:** okul ağı dışına açmadan önce kullanıcı `server/.env`'e `REGISTRATION_MODE=closed` ya da `approval` yazar ve bir test hesabıyla dener (kod hazır, #91/#92; canlıda uçtan uca denenmedi).
 3. **Yük provası:** dizüstündeki 11 Aralık koşusu başarısız ve yorumlanamaz (teslim aşamasında 17/80 istek 30 sn sınırını aştı). Hedef donanımda, boşken, art arda üç tur gerekir.
-4. **Yedek temizliği doğrulaması:** `server/backups/auto` içinde şu an 2 günlük yedek var; sunucu 6 farklı gün daha açık kalınca 7 dosya kaldığı görülmeli.
+4. **Yedek temizliği doğrulaması:** `server/backups/auto` içinde şu an 3 günlük yedek var (2 Ocak); sunucu 5 farklı gün daha açık kalınca 7 dosya kaldığı görülmeli.
 5. Bilinçli bırakılanlar: sunucu ESLint uyarıları, `npm audit` kalan 7 yüksek uyarı (izleme), `AGENTS.md` (Codex için kullanıcının kendi dosyası, izlenmiyor, dokunma).
