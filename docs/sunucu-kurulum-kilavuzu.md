@@ -407,6 +407,7 @@ Bu gizli değerler yalnız `.env` veya kurum secret manager'ında tutulur.
 Mevcut log sınıfları:
 
 - Pino HTTP/uygulama logları stdout/stderr'e gider; saklama süresini systemd journal, Docker veya Windows servis log politikası belirler.
+- İstek günlüğünde çerezler, `Authorization` ve CSRF başlıkları ile adresteki `token` değeri `[gizli]` olarak yazılır (`server/utils/logger.ts`). Bu sürümden önce oluşmuş günlükler bu değerleri açık içerebilir: yükseltmeden sonra eski günlükleri silin ya da erişimini sınırlayın.
 - `ActionLog`, `Notification`, `EmailQueue` ve `PasswordResetRequest` veritabanındadır.
 - Sınav sonuçları ve anket cevapları operasyon logu değildir; otomatik bakım bunları silmez.
 
