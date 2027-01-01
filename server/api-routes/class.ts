@@ -19,6 +19,27 @@ const classSchema = z.object({
   teacherId: z.string().uuid().optional().nullable(), // Legacy support
 });
 
+// ==================== RESPONSE FIELDS ====================
+
+const nameOnly = ({ id, name }: { id: string; name: string }) => ({ id, name });
+
+// Öğrenciye izin listesiyle dönülür: iletişim bilgisi hiçbir iç içe kayıtta yer almaz.
+function classForStudent(cls: any) {
+  return {
+    id: cls.id,
+    name: cls.name,
+    description: cls.description,
+    classTeacher: cls.classTeacher ? nameOnly(cls.classTeacher) : null,
+    assignedCategories: (cls.assignedCategories ?? []).map(nameOnly),
+  };
+}
+
+function studentsForRole(role: string, students: any[]) {
+  if (role === "admin") return students;
+  if (role === "student") return students.map(nameOnly);
+  return students.map(({ parentName, parentRelation, parentPhone, parentEmail, parentAddress, ...student }) => student);
+}
+
 // ==================== CLASS ROUTES ====================
 
 router.get("/", requireAuth, requireRole(["student", "teacher", "admin"]), async (req: AuthRequest, res: Response) => {
@@ -29,7 +50,8 @@ router.get("/", requireAuth, requireRole(["student", "teacher", "admin"]), async
     } else if (req.user!.role === "teacher") {
       classes = await storage.getClassesByTeacher(req.user!.id);
     } else {
-      classes = req.user!.classId ? [await storage.getClass(req.user!.classId)] : [];
+      const cls = req.user!.classId ? await storage.getClass(req.user!.classId) : undefined;
+      classes = cls ? [classForStudent(cls)] : [];
     }
     res.json({ classes });
   } catch (error) {
@@ -53,13 +75,8 @@ router.get("/:id", requireAuth, requireRole(["student", "teacher", "admin"]), as
     }
 
     const students = await storage.getStudentsByClass(req.params.id);
-    const sanitizedStudents = req.user!.role === "admin" 
-      ? students 
-      : students.map(s => {
-          const { parentName, parentRelation, parentPhone, parentEmail, parentAddress, ...safeStudent } = s as any;
-          return safeStudent;
-        });
-    res.json({ class: cls, students: sanitizedStudents });
+    const sanitizedStudents = studentsForRole(req.user!.role, students);
+    res.json({ class: req.user!.role === "student" ? classForStudent(cls) : cls, students: sanitizedStudents });
   } catch (error) {
     res.status(500).json({ message: "Sınıf detayları getirilemedi." });
   }
@@ -81,12 +98,7 @@ router.get("/:id/students", requireAuth, requireRole(["student", "teacher", "adm
     }
 
     const students = await storage.getStudentsByClass(req.params.id);
-    const sanitizedStudents = req.user!.role === "admin" 
-      ? students 
-      : students.map(s => {
-          const { parentName, parentRelation, parentPhone, parentEmail, parentAddress, ...safeStudent } = s as any;
-          return safeStudent;
-        });
+    const sanitizedStudents = studentsForRole(req.user!.role, students);
     res.json({ students: sanitizedStudents });
   } catch (error) {
     res.status(500).json({ message: "Sınıf öğrencileri getirilemedi." });
