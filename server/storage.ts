@@ -219,6 +219,9 @@ export interface IStorage {
   deleteAnnouncement(id: string): Promise<void>;
 }
 
+// Sınıf yanıtlarına gömülen öğretmen kaydı: telefon, adres gibi kişisel alanlar taşınmaz.
+const TEACHER_SUMMARY = { id: true, name: true, email: true, role: true, isActive: true } as const;
+
 export class PrismaStorage implements IStorage {
   // P-01: cevap kaydı her seferinde sınavın sorularını okumasın diye quizId -> soru kimlikleri önbelleği.
   // Katılım başladıktan sonra sorular değişmez; yine de soru yazan her yol ilgili anahtarı geçersiz kılar.
@@ -671,12 +674,12 @@ export class PrismaStorage implements IStorage {
   async getAllClasses(): Promise<Class[]> {
     const classes = await readPrisma.class.findMany({
       include: {
-        teachers: true,
-        classTeacher: true,
+        teachers: { select: TEACHER_SUMMARY },
+        classTeacher: { select: TEACHER_SUMMARY },
         assignedCategories: true,
         teacherAssignments: {
           include: {
-            teacher: true,
+            teacher: { select: TEACHER_SUMMARY },
             category: true
           }
         },
@@ -697,12 +700,12 @@ export class PrismaStorage implements IStorage {
     const cls = await readPrisma.class.findUnique({
       where: { id },
       include: { 
-        teachers: true, 
-        classTeacher: true, 
+        teachers: { select: TEACHER_SUMMARY }, 
+        classTeacher: { select: TEACHER_SUMMARY }, 
         assignedCategories: true,
         teacherAssignments: {
           include: {
-            teacher: true,
+            teacher: { select: TEACHER_SUMMARY },
             category: true
           }
         }
@@ -833,12 +836,12 @@ export class PrismaStorage implements IStorage {
         ]
       },
       include: {
-        teachers: true,
-        classTeacher: true,
+        teachers: { select: TEACHER_SUMMARY },
+        classTeacher: { select: TEACHER_SUMMARY },
         assignedCategories: true,
         teacherAssignments: {
           include: {
-            teacher: true,
+            teacher: { select: TEACHER_SUMMARY },
             category: true
           }
         }
