@@ -96,6 +96,9 @@ export const queueEmail = async (params: {
 
 let isProcessing = false;
 
+// SMTP sunucuları hata metnine alıcı adresini yazar; günlüğe adres düşmesin.
+const maskAddresses = (text: string) => text.replace(/[^\s<>"'(),;:]+@[^\s<>"'(),;:]+/g, "[adres]");
+
 /**
  * Process pending emails in the queue
  */
@@ -117,7 +120,7 @@ export const processEmailQueue = async () => {
         });
 
         await storage.updateEmailStatus(email.id, "sent", null, email.processingUntil || undefined, email.type === "password_reset");
-        logger.info({ emailId: email.id, to: email.to }, "[EmailQueue] Successfully sent email");
+        logger.info({ emailId: email.id }, "[EmailQueue] Successfully sent email");
       } catch (err: any) {
         const errorMsg = err?.message || String(err);
         const newAttempts = email.attempts + 1;
@@ -125,7 +128,7 @@ export const processEmailQueue = async () => {
 
         await storage.updateEmailStatus(email.id, newStatus, errorMsg, email.processingUntil || undefined, email.type === "password_reset" && newStatus === "failed");
         logger.warn(
-          { emailId: email.id, to: email.to, attempt: newAttempts, error: errorMsg },
+          { emailId: email.id, attempt: newAttempts, error: maskAddresses(errorMsg) },
           `[EmailQueue] Failed to send email (attempt ${newAttempts}/${email.maxAttempts})`
         );
       }

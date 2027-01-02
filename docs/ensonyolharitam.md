@@ -1,6 +1,6 @@
 # Son yol haritam (2 Ocak 2027 incelemesi)
 
-Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir bulgu listesidir, onay değildir:** kullanıcı "başla" demeden başlanmaz. Biten maddeler "bitti (#PR)" diye işaretlenir; şimdiye kadar G-1 ve G-2 bitti. İncelenen sürüm: `main` `331f428`.
+Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir bulgu listesidir, onay değildir:** kullanıcı "başla" demeden başlanmaz. Biten maddeler "bitti (#PR)" diye işaretlenir; şimdiye kadar G-1, G-2 ve G-3 bitti. İncelenen sürüm: `main` `331f428`.
 
 **Kanıt etiketleri:** **[D]** yalıtılmış kopyada denendi ya da ölçüldü · **[K]** kod okundu, çalıştırılmadı · **[H]** hipotez, önce doğrulanmalı.
 
@@ -11,7 +11,7 @@ Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir b
 ## 1. Kısa sonuç
 
 - Temel sağlam: sınav kaydı ve teslimi tek işlemde, süre ve sahiplik sunucuda denetleniyor; okuma/yazma bağlantıları ayrı; CSRF, rol denetimi ve sayfa bazlı tembel yükleme var. **Yeniden yazma gerekmez.**
-- En önemli iki kişisel veri/güvenlik sorunu kapatıldı (G-1, G-2); G-3 ve G-4 düşük önemde, açık.
+- En önemli iki kişisel veri/güvenlik sorunu kapatıldı (G-1, G-2); düşük önemdeki G-3 de bitti, G-4 açık.
 - En büyük performans kazancı koddan çok **diskten** gelir: veritabanının durduğu HDD'de her kayıt yaklaşık 109 ms sürüyor, SSD'de 0,8 ms (V-1).
 - Testler **azaltılmamalı**; süreyi bir tek dosya uzatıyor (bölüm 6).
 
@@ -21,7 +21,7 @@ Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir b
 |---|---|---|---|---|
 | G-1 | **Bitti (#99).** Sınıf yanıtları role göre sınırlandı; öğrenciye izin listesiyle yalnız gereken alanlar dönüyor | [D] | Yeni uçlarda da izin listesi kullan | `class-response-fields.test.ts` |
 | G-2 | **Bitti (#100).** İstek günlüğünde çerez, yetki başlıkları ve tek kullanımlık anahtarlar maskeleniyor | [D] | Yükseltmeden önceki günlükleri temizle (kullanıcı) | `logger-redaction.test.ts` |
-| G-3 | Uygulama iletilerindeki kişisel veriyi en aza indir | [K] `server/utils/email.ts` | Adres yerine kayıt kimliği yaz ya da maskele | Günlükte tam adres yok |
+| G-3 | **Bitti (#102).** E-posta kuyruğu günlüğe alıcı adresi yerine kayıt kimliği yazıyor; SMTP hata metnindeki adres maskeleniyor | [D] | Yeni günlük satırlarında da kimlik kullan | `email-log-privacy.test.ts` |
 | G-4 | Giriş ucunu sıkılaştır (düşük önem) | [D] | Ayrıntıyı düzeltmeye başlarken yerelde yeniden doğrula | Düzeltmeyle gelen test |
 
 ## 3. P1: görünür hatalar
@@ -104,7 +104,7 @@ Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir b
 Her satır ayrı dal ve PR; önce kırmızı test.
 
 1. ~~G-1 ve G-2~~ bitti (#99, #100)
-2. G-3 ve G-4: küçük güvenlik düzeltmeleri
+2. ~~G-3~~ bitti (#102); G-4: küçük güvenlik düzeltmesi
 3. H-1 ve H-2: CSP, yazı tipi, demo adresi
 4. H-5, H-6, H-7, H-9: küçük metin ve mobil düzeltmeleri
 5. V-2: toplu duyuru bildirimi
