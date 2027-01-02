@@ -68,7 +68,7 @@ describe('Student answer atomic delegation and response contracts', () => {
   it.each([
     ['RESULT_NOT_FOUND', 404, 'Sınav oturumu bulunamadı.'],
     ['RESULT_FORBIDDEN', 403, 'Bu sınav oturumu size ait değil.'],
-    ['QUIZ_NOT_FOUND', 404, 'Quiz bulunamadı.'],
+    ['QUIZ_NOT_FOUND', 404, 'Sınav bulunamadı.'],
     ['RESULT_COMPLETED', 400, 'Bu sınav zaten tamamlanmış.'],
     ['RESULT_EXPIRED', 409, 'Sınav süresi dolduğu için cevap kaydedilemedi.'],
     ['INVALID_QUESTION_ID', 404, 'Soru bulunamadı.'],

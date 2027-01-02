@@ -43,7 +43,6 @@ import { quizApi, userApi } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { format } from "date-fns";
 
 export default function AdminQuizzesPage() {
   const { toast } = useToast();
@@ -179,7 +178,7 @@ export default function AdminQuizzesPage() {
                           {quiz.status === 'published' ? 'Yayınlandı' : quiz.status === 'archived' ? 'Arşivlenmiş' : 'Taslak'}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{format(new Date(quiz.createdAt), "dd MMM yyyy")}</TableCell>
+                      <TableCell className="text-xs text-muted-foreground">{new Date(quiz.createdAt).toLocaleDateString('tr-TR')}</TableCell>
                       <TableCell className="text-right print:hidden">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>

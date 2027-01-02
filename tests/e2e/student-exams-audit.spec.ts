@@ -74,10 +74,10 @@ test.describe('Student exam real-server audit', () => {
     expect(await resume.json()).toMatchObject({ resultId, existingAnswers: { [questions[0].id]: 'A', [questions[1].id]: 'B' } });
     await shot(page, 'resumed');
     await page.getByRole('button', { name: '2', exact: true }).click();
-    await page.getByRole('button', { name: 'Quizi Bitir', exact: true }).click();
+    await page.getByRole('button', { name: 'Sınavı Bitir', exact: true }).click();
     await page.getByRole('button', { name: 'Hayır, Devam Et', exact: true }).click();
     await expect(page.getByRole('alertdialog')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Quizi Bitir', exact: true }).click();
+    await page.getByRole('button', { name: 'Sınavı Bitir', exact: true }).click();
     const submitted = page.waitForResponse(r => r.url().endsWith(`/student/quiz/${resultId}/submit`) && r.request().method() === 'POST');
     await page.getByRole('button', { name: 'Evet, Bitir', exact: true }).click();
     expect((await submitted).status()).toBe(200);
@@ -168,7 +168,7 @@ test.describe('Student exam real-server audit', () => {
       await page.getByRole('button', { name: 'A) A', exact: true }).click();
       await page.getByRole('button', { name: 'Sonraki', exact: true }).click();
       await page.getByRole('button', { name: 'A) A', exact: true }).click();
-      await page.getByRole('button', { name: 'Quizi Bitir', exact: true }).click();
+      await page.getByRole('button', { name: 'Sınavı Bitir', exact: true }).click();
       await page.getByRole('button', { name: 'Evet, Bitir', exact: true }).click();
       await expect(page.getByText('Teslim yerel olarak kaydedildi. İnternet gelince otomatik gönderilecek.', { exact: true })).toBeVisible();
       await expect(page.getByRole('button', { name: 'A) A', exact: true })).toBeDisabled();
@@ -249,7 +249,7 @@ test.describe('Student exam real-server audit', () => {
       await expect.poll(async () => JSON.parse((await db.studentResult.findUniqueOrThrow({ where: { id: resultId } })).answers as string)[questions[0].id]).toBe('B');
     } finally { await db.$disconnect(); }
     await page.getByRole('button', { name: 'Sonraki', exact: true }).click();
-    await page.getByRole('button', { name: 'Quizi Bitir', exact: true }).click();
+    await page.getByRole('button', { name: 'Sınavı Bitir', exact: true }).click();
     await page.getByRole('button', { name: 'Evet, Bitir', exact: true }).click();
     await expect(page).toHaveURL(`/student/result/${resultId}`, { timeout: 20000 });
     const result = (await (await api(page, 'GET', `/student/results/${resultId}`)).json()).result;

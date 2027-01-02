@@ -629,7 +629,7 @@ export default function SettingsPage() {
                             <td className="py-4 px-6 text-right">
                               <div className="flex flex-col items-end">
                                 <span className="text-sm font-bold text-foreground">
-                                  {format(new Date(log.createdAt ?? log.timestamp), "d MMM yyyy", { locale: tr })}
+                                  {new Date(log.createdAt ?? log.timestamp).toLocaleDateString('tr-TR')}
                                 </span>
                                 <span className="text-[10px] text-muted-foreground font-medium">
                                   {format(new Date(log.createdAt ?? log.timestamp), "HH:mm:ss")}

@@ -31,7 +31,6 @@ import { dashboardApi, classApi, adminApi } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { format } from "date-fns";
-import { tr } from "date-fns/locale";
 import { Skeleton } from "@/components/ui/skeleton";
 
 
@@ -248,7 +247,7 @@ export default function DashboardPage() {
             />
             <StatCard 
               title={isAdmin ? "Öğretmen Sayısı" : "Başarı Oranı"}
-              value={isAdmin ? stats?.totalTeachers : `${stats?.averageStudentScore || 0}%`} 
+              value={isAdmin ? stats?.totalTeachers : `%${stats?.averageStudentScore || 0}`}
               loading={statsLoading}
               icon={isAdmin ? <ShieldAlert className="h-6 w-6 text-orange-600" /> : <TrendingUp className="h-6 w-6 text-rose-600" />}
               color={isAdmin ? "bg-orange-50" : "bg-rose-50"}
@@ -367,7 +366,7 @@ export default function DashboardPage() {
                   </div>
                   <div className="text-right">
                     <div className="text-[11px] font-bold text-slate-900 dark:text-slate-50">{format(new Date(log.createdAt), "HH:mm")}</div>
-                    <div className="text-[9px] font-medium text-slate-400 uppercase">{format(new Date(log.createdAt), "dd MMM yyyy", { locale: tr })}</div>
+                    <div className="text-[9px] font-medium text-slate-400 uppercase">{new Date(log.createdAt).toLocaleDateString('tr-TR')}</div>
                   </div>
                 </div>
               ))

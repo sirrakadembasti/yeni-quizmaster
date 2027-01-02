@@ -14,7 +14,7 @@ Yeni hesap oluştururken adınızı, geçerli e-posta adresinizi ve şifrenizi g
 
 ## 2. Öğrenci menüsü
 
-- **Dashboard:** Yaklaşan sınavlar ve son sonuç özeti.
+- **Ana Sayfa:** Yaklaşan sınavlar ve son sonuç özeti.
 - **Sınavlarım:** Yapılacak/tamamlanan sınavlar ve çevrimdışı hazırlama.
 - **Anketlerim:** Yayınlanmış ve sınıfınıza atanmış anketler.
 - **Sonuçlarım:** Tamamlanan sınavların ayrıntıları.
@@ -109,7 +109,7 @@ Aynı süresiz sınavı yeniden çevrimdışı hazırlamak, gönderilmemiş yere
 - **Sınav/anket görünmüyor:** Sınıf atamasını ve yayın durumunu öğretmeninizle kontrol edin.
 - **Çevrimdışı sınav açılmıyor:** Aynı cihaz/tarayıcıda önceden hazırladığınızdan emin olun.
 - **Cevap aktarılmıyor:** Bağlantınızı ve aynı açık sınavdaki kayıt/teslim durumunu kontrol edin; kayıt hatasında yeniden dene işlemini kullanın. Bağlantı dönünce tamamlanmış sonucu görmeden tarayıcı verisini temizlemeyin.
-- **Dashboard/anket verisi yüklenemiyor:** Hata kartındaki **Tekrar dene** düğmesiyle yeniden yükleyin; veri hatası artık tamamlanmış sınav veya boş anket listesi olarak gösterilmez.
+- **Ana sayfa/anket verisi yüklenemiyor:** Hata kartındaki **Tekrar dene** düğmesiyle yeniden yükleyin; veri hatası artık tamamlanmış sınav veya boş anket listesi olarak gösterilmez.
 - **Süre az görünüyor:** Süre ilk sunucu başlangıcından beri devam eder; yenileme sıfırlamaz.
 - **Profil bilgisi yanlış:** Kendiniz değiştiremezsiniz; okul yönetimine başvurun.
 - **E-posta gelmedi:** Spam klasörünü kontrol edin ve yöneticiden Şifre Talepleri/E-posta Loglarını incelemesini isteyin.

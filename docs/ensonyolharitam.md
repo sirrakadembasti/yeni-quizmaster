@@ -64,7 +64,7 @@ Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir b
 | T-2 | P2 | Yeşil metinler 2,5; koyu temada "Master" logosu 2,5 ve "Tümünü Gör" 2,8 [D] | Açıkta `emerald-700`, koyuda `primary` değişkeni |
 | T-3 | P2 | Başlıksız kartlarda içerik üst kenara yapışık [D]. `index.css:213` `!important` ile üst boşluğu sıfırlıyor | Üst boşluğu yalnız başlıktan sonra gelen içerikte sıfırla |
 | T-4 | P2 | Yakınlaştırma kısıtlı (`index.html:5`, `maximum-scale=1`); sınav oluşturmadaki sınıf kutularının erişilebilir adı yok [D] | Kısıtı kaldır; kutuları `label`/`aria-label` ile bağla |
-| T-5 | P2 | Dil ve biçim karışık: "Dashboard", "Quiz" ve "Sınav"; `80%` ve `%80`; `02 Jan 2027` ve `02.01.2027` [D] | "Ana Sayfa", "Sınav", `%80`; tek tarih/yüzde yardımcısı |
+| T-5 | P2 | **Bitti (#113).** Dil ve biçim karışık: "Dashboard", "Quiz" ve "Sınav"; `80%` ve `%80`; `02 Jan 2027` ve `02.01.2027` [D] | "Ana Sayfa", "Sınav", `%80`; tek tarih/yüzde yardımcısı |
 | T-6 | P3 | 15 renk ailesi, 147 yerde 8-11 px yazı [D] | Renkleri anlamlı değişkenlere topla, en küçük yazı 12 px; dokunulan sayfada yap |
 | T-7 | P3 | Yönetici menüsü 768 px yükseklikte sığmıyor [D] | "Sınav", "Kişiler", "Sistem" diye grupla (ürün kararı) |
 

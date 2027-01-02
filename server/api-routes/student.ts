@@ -137,7 +137,7 @@ router.get("/results/:id", requireAuth, requireRole(["student", "teacher", "admi
 router.post("/quiz/:quizId/prepare-offline", requireAuth, requireRole(["student"]), quizActionLimiter, async (req: AuthRequest, res: Response) => {
   try {
     const quiz = await storage.getQuiz(req.params.quizId);
-    if (!quiz) return res.status(404).json({ message: "Quiz bulunamadı." });
+    if (!quiz) return res.status(404).json({ message: "Sınav bulunamadı." });
     if (quiz.contentType === "survey") return res.status(409).json({ message: "Anketler sınav akışıyla başlatılamaz." });
     if (quiz.status !== "published") return res.status(403).json({ message: "Bu sınav henüz yayında değil." });
     if (quiz.timeLimit) {
@@ -147,10 +147,10 @@ router.post("/quiz/:quizId/prepare-offline", requireAuth, requireRole(["student"
     const studentClassId = req.user!.classId;
     const assignedClasses = (quiz as any).assignedClasses || [];
     if (assignedClasses.length === 0 && studentClassId) {
-      return res.status(403).json({ message: "Bu quize erişim yetkiniz yok." });
+      return res.status(403).json({ message: "Bu sınava erişim yetkiniz yok." });
     }
     if (assignedClasses.length > 0 && !assignedClasses.some((c: any) => c.id === studentClassId)) {
-      return res.status(403).json({ message: "Bu quize erişim yetkiniz yok." });
+      return res.status(403).json({ message: "Bu sınava erişim yetkiniz yok." });
     }
 
     const questions = await storage.getQuestionsByQuiz(quiz.id);
@@ -186,7 +186,7 @@ router.post("/quiz/:quizId/prepare-offline", requireAuth, requireRole(["student"
 router.post("/quiz/:quizId/start", requireAuth, requireRole(["student", "teacher", "admin"]), quizActionLimiter, async (req: AuthRequest, res: Response) => {
   try {
     const quiz = await storage.getQuiz(req.params.quizId);
-    if (!quiz) return res.status(404).json({ message: "Quiz bulunamadı." });
+    if (!quiz) return res.status(404).json({ message: "Sınav bulunamadı." });
     if (quiz.contentType === "survey") return res.status(409).json({ message: "Anketler sınav akışıyla başlatılamaz." });
     
     if (req.user!.role === "student" && quiz.status !== "published") {
@@ -203,11 +203,11 @@ router.post("/quiz/:quizId/start", requireAuth, requireRole(["student", "teacher
     if (req.user!.role === "student") {
       if (assignedClasses.length === 0 && studentClassId) {
         // Hiçbir sınıfa atanmamış sınav — sınıflı öğrenci erişemez
-        return res.status(403).json({ message: "Bu quize erişim yetkiniz yok." });
+        return res.status(403).json({ message: "Bu sınava erişim yetkiniz yok." });
       }
       if (assignedClasses.length > 0 && !assignedClasses.some((c: any) => c.id === studentClassId)) {
         // Farklı sınıfa atanmış sınav
-        return res.status(403).json({ message: "Bu quize erişim yetkiniz yok." });
+        return res.status(403).json({ message: "Bu sınava erişim yetkiniz yok." });
       }
     }
 
@@ -246,7 +246,7 @@ router.post("/quiz/:quizId/start", requireAuth, requireRole(["student", "teacher
     });
   } catch (e) {
     logger.error({ err: e }, "Start quiz error");
-    res.status(500).json({ message: "Quiz başlatılamadı." });
+    res.status(500).json({ message: "Sınav başlatılamadı." });
   }
 });
 
@@ -265,7 +265,7 @@ router.post("/quiz/:resultId/answer", requireAuth, requireRole(["student"]), asy
     const code = (e as Error & { code?: string }).code;
     if (code === "RESULT_NOT_FOUND") return res.status(404).json({ message: "Sınav oturumu bulunamadı." });
     if (code === "RESULT_FORBIDDEN") return res.status(403).json({ message: "Bu sınav oturumu size ait değil." });
-    if (code === "QUIZ_NOT_FOUND") return res.status(404).json({ message: "Quiz bulunamadı." });
+    if (code === "QUIZ_NOT_FOUND") return res.status(404).json({ message: "Sınav bulunamadı." });
     if (code === "RESULT_EXPIRED") return res.status(409).json({ message: "Sınav süresi dolduğu için cevap kaydedilemedi." });
     if (code === "RESULT_COMPLETED") return res.status(400).json({ message: "Bu sınav zaten tamamlanmış." });
     if (code === "INVALID_QUESTION_ID") return res.status(404).json({ message: "Soru bulunamadı." });
@@ -294,7 +294,7 @@ router.post("/quiz/:resultId/submit", requireAuth, requireRole(["student", "teac
     }
 
     const quiz = await storage.getQuiz(result.quizId);
-    if (!quiz) return res.status(404).json({ message: "Quiz bulunamadı." });
+    if (!quiz) return res.status(404).json({ message: "Sınav bulunamadı." });
 
     const outcome = await storage.completeResult(result.id, req.user!.id, validation.data.answers || {}, getTrustedRequestReceipt(req));
     const { score } = outcome;

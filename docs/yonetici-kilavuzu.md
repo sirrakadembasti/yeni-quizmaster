@@ -16,7 +16,7 @@ Parola sıfırlama bağlantısı tek kullanımlıktır ve bir saat geçerlidir. 
 
 ## 2. Yönetici menüsü
 
-- **Dashboard:** Sistem özeti, sınav katılımı, son sınavlar ve son hareketler.
+- **Ana Sayfa:** Sistem özeti, sınav katılımı, son sınavlar ve son hareketler.
 - **Sınav Yönetimi:** Sistemdeki sınavların yönetim görünümü.
 - **Sınavlar:** Tablo ve sayfalama ile sınav listesi; yeni sınav oluşturma/düzenleme.
 - **Sınıf İstatistikleri:** Tarih ve sınıf bazlı katılım/başarı analizi.
@@ -158,7 +158,7 @@ Dört log bölümünde toplam kayıt ve sayfa bilgisi gösterilir; **Önceki / S
 - Rapor başlığı, aktif filtreler, başlık biçimi, kenarlıklar, otomatik genişlik ve sabit başlık satırı çalışma kitabına eklenir.
 - **Yazdır** menüleri, düğmeleri ve filtre kontrollerini gizler; tarih, başlık, filtre özeti ve tabloyu A4'e sığdırır.
 - Tablo eylemlerinin **İşlemler / Eylem** başlıkları ve hücreleri baskıda gizlenir. Loglardaki işlem türü ve işlem detayları rapor verisi olarak korunur.
-- Dashboard sayfalarında yazdırma bulunmaz; anlamlı rapor/listelerde kullanılır.
+- Ana sayfalarda yazdırma bulunmaz; anlamlı rapor/listelerde kullanılır.
 
 ## 13. Çevrimdışı sınav
 

@@ -44,7 +44,7 @@ test('profile state after save and navigation',async({page},info)=>{
     await page.goto('/settings');await page.getByPlaceholder('Ad Soyad',{exact:true}).fill(updatedName);
     await page.getByRole('button',{name:'Değişiklikleri Kaydet'}).click();
     await expect.poll(async()=>(await api(page,'/auth/me')).body.user?.name).toBe(updatedName);
-    await page.getByRole('link',{name:'Dashboard',exact:true}).click();await page.getByRole('link',{name:'Ayarlar',exact:true}).click();
+    await page.getByRole('link',{name:'Ana Sayfa',exact:true}).click();await page.getByRole('link',{name:'Ayarlar',exact:true}).click();
     const stale=await page.getByPlaceholder('Ad Soyad',{exact:true}).inputValue();
     await page.screenshot({path:out+'/profile-stale.png'});await page.reload({waitUntil:'domcontentloaded'});
     await expect(page.getByPlaceholder('Ad Soyad',{exact:true})).toHaveValue(updatedName);
