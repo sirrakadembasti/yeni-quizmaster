@@ -274,6 +274,8 @@ server {
 
 `client_max_body_size` değerini düşürmeyin: uygulama görsel yüklemede dosya başına 5 MB, sınav/anket kaydında 1 MB, diğer JSON isteklerinde 100 KB kabul eder.
 
+Arayüzün JS/CSS dosyaları için Nginx'e `gzip` ya da önbellek ayarı eklemeniz gerekmez: uygulama `/assets` altını gzip'le ve bir yıllık kalıcı önbellekle, `index.html` ile `sw.js`'yi `no-cache` ile gönderir. `/api` yanıtları bilerek sıkıştırılmaz.
+
 ```bash
 sudo nginx -t
 sudo systemctl reload nginx
