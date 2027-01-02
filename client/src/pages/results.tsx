@@ -103,7 +103,7 @@ export default function StatisticsPage() {
   useEffect(() => setExamPage(1), [tableSearch]);
 
   useEffect(() => {
-    document.title = "Sınav Sonuçları | Quiz Master";
+    document.title = "Sınav Sonuçları | QuizMaster";
     const params = new URLSearchParams(window.location.search);
     const tab = params.get("tab");
     if (tab === "reports" && role === "teacher") {
@@ -626,7 +626,7 @@ export default function StatisticsPage() {
                                 res.score >= 55 ? "bg-amber-500" : 
                                 res.score >= 45 ? "bg-orange-500" : "bg-rose-500"
                               )}>
-                                {res.score}%
+                                %{res.score}
                               </Badge>
                             </TableCell>
                           </TableRow>

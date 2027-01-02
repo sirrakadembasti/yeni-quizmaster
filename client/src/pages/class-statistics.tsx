@@ -30,7 +30,7 @@ function printClassLabel(name: string) {
 export default function ClassStatisticsPage() {
   const { user, role } = useAuth();
   useEffect(() => {
-    document.title = "Sınıf İstatistikleri | Quiz Master";
+    document.title = "Sınıf İstatistikleri | QuizMaster";
   }, []);
   const initialStart = useMemo(() => {
     const date = new Date();
@@ -228,7 +228,7 @@ export default function ClassStatisticsPage() {
                 {[0, 25, 50, 75, 100].map(value => (
                   <g key={value}>
                     <line x1="42" x2="588" y1={180 - value * 1.6} y2={180 - value * 1.6} stroke="#cbd5e1" />
-                    <text x="36" y={184 - value * 1.6} textAnchor="end" fontSize="10" fill="#334155">{value}%</text>
+                    <text x="36" y={184 - value * 1.6} textAnchor="end" fontSize="10" fill="#334155">%{value}</text>
                   </g>
                 ))}
                 {group.map((item, index) => {

@@ -72,7 +72,7 @@ export default function StudentDashboard() {
       <DashboardLayout>
         <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
           <Loader2 className="h-10 w-10 animate-spin text-primary" />
-          <p className="text-muted-foreground font-medium">Dashboard yükleniyor...</p>
+          <p className="text-muted-foreground font-medium">Ana sayfa yükleniyor...</p>
         </div>
       </DashboardLayout>
     );
@@ -83,7 +83,7 @@ export default function StudentDashboard() {
       <DashboardLayout>
         <Card role="alert" className="border-destructive/50 bg-destructive/10">
           <CardHeader>
-            <CardTitle>Dashboard yüklenemedi</CardTitle>
+            <CardTitle>Ana sayfa yüklenemedi</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-destructive">{error}</p>
@@ -148,7 +148,7 @@ export default function StudentDashboard() {
               <div className="flex justify-between items-start">
                 <div className="space-y-2">
                   <p className="text-muted-foreground text-sm font-medium">Ortalama Başarı</p>
-                  <p className="text-4xl font-bold tracking-tight text-foreground">{averageScore}%</p>
+                  <p className="text-4xl font-bold tracking-tight text-foreground">%{averageScore}</p>
                 </div>
                 <div className="p-3 bg-blue-500/10 rounded-xl group-hover:scale-110 group-hover:bg-blue-500/20 transition-all duration-300">
                   <Trophy className="h-6 w-6 text-blue-500" />

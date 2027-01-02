@@ -40,7 +40,7 @@ export default function NotFound() {
             onClick={() => navigate(isAuthenticated ? '/' : '/auth')}
           >
             <Home className="h-4 w-4" />
-            {isAuthenticated ? 'Dashboard\'a Git' : 'Giriş Sayfası'}
+            {isAuthenticated ? 'Ana Sayfaya Git' : 'Giriş Sayfası'}
           </Button>
         </div>
       </div>

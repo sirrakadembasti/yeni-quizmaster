@@ -60,7 +60,7 @@ export default function StudentStats() {
     .sort((a, b) => new Date(a.submittedAt).getTime() - new Date(b.submittedAt).getTime())
     .slice(-10)
     .map((r, i) => ({
-      name: r.quizTitle || r.quiz?.title || `Quiz ${i + 1}`,
+      name: r.quizTitle || r.quiz?.title || `Sınav ${i + 1}`,
       score: r.score || 0,
       lesson: r.quiz?.category || 'Genel'
     }));
@@ -86,8 +86,8 @@ export default function StudentStats() {
     title: "Öğrenci Sınav İstatistikleri",
     filters: [
       { label: "Tamamlanan sınav", value: totalQuizzes },
-      { label: "Ortalama puan", value: `${averageScore}%` },
-      { label: "Başarı oranı", value: `${passRate}%` },
+      { label: "Ortalama puan", value: `%${averageScore}` },
+      { label: "Başarı oranı", value: `%${passRate}` },
       { label: "Toplam süre", value: `${Math.round(totalTime / 60)} dakika` },
     ],
     rows: completedResults,
@@ -123,7 +123,7 @@ export default function StudentStats() {
               <BarChart2 className="w-8 h-8 text-primary" />
               İstatistikler
             </h1>
-            <p className="text-muted-foreground mt-2">Quiz performansınızın detaylı analizi</p>
+            <p className="text-muted-foreground mt-2">Sınav performansınızın detaylı analizi</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button 
@@ -157,7 +157,7 @@ export default function StudentStats() {
         <div className="grid gap-4 md:grid-cols-4">
           <Card className="bg-card shadow-sm dark:shadow-none hover:shadow-md transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Tamamlanan Quiz</CardTitle>
+              <CardTitle className="text-sm font-medium text-muted-foreground">Tamamlanan Sınav</CardTitle>
               <BookOpen className="h-5 w-5 text-blue-500" />
             </CardHeader>
             <CardContent>
@@ -172,7 +172,7 @@ export default function StudentStats() {
               <Trophy className="h-5 w-5 text-amber-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold">{averageScore}%</div>
+              <div className="text-3xl font-bold">%{averageScore}</div>
               <p className="text-xs text-muted-foreground mt-1">genel başarı ortalaması</p>
             </CardContent>
           </Card>
@@ -183,7 +183,7 @@ export default function StudentStats() {
               <TrendingUp className="h-5 w-5 text-emerald-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold">{passRate}%</div>
+              <div className="text-3xl font-bold">%{passRate}</div>
               <p className="text-xs text-muted-foreground mt-1">{passCount} başarılı sonuç</p>
             </CardContent>
           </Card>
@@ -204,8 +204,8 @@ export default function StudentStats() {
           {/* Quiz Based Bar Chart */}
           <Card className="col-span-1 shadow-sm dark:shadow-none">
             <CardHeader>
-              <CardTitle>Quiz Bazlı Başarı</CardTitle>
-              <CardDescription>Son katıldığınız quizlerin puanları</CardDescription>
+              <CardTitle>Sınav Bazlı Başarı</CardTitle>
+              <CardDescription>Son katıldığınız sınavların puanları</CardDescription>
             </CardHeader>
             <CardContent>
               {quizBasedData.length > 0 ? (
@@ -320,7 +320,7 @@ export default function StudentStats() {
         {completedResults.length > 0 ? (
           <Card className="shadow-sm dark:shadow-none">
             <CardHeader>
-              <CardTitle>Son Quiz Sonuçları</CardTitle>
+              <CardTitle>Son Sınav Sonuçları</CardTitle>
               <CardDescription>En son tamamladığınız {Math.min(completedResults.length, 10)} quiz ve detayları</CardDescription>
             </CardHeader>
             <CardContent>
@@ -328,7 +328,7 @@ export default function StudentStats() {
                 <table className="w-full text-sm text-left">
                   <thead className="bg-muted/50 text-muted-foreground">
                     <tr>
-                      <th className="py-3 px-4 font-medium">Quiz Adı</th>
+                      <th className="py-3 px-4 font-medium">Sınav Adı</th>
                       <th className="py-3 px-4 font-medium">Ders Adı</th>
                       <th className="py-3 px-4 font-medium text-center">Puan</th>
                       <th className="py-3 px-4 font-medium">Durum</th>
@@ -349,7 +349,7 @@ export default function StudentStats() {
                         </td>
                         <td className="py-3 px-4 text-center">
                           <span className={`inline-flex items-center justify-center font-bold px-2 py-1 rounded-md ${(result.score || 0) >= 70 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400'}`}>
-                            {result.score}%
+                            %{result.score}
                           </span>
                         </td>
                         <td className="py-3 px-4">
@@ -379,7 +379,7 @@ export default function StudentStats() {
               </div>
               <h3 className="text-xl font-medium mb-2">Henüz Veri Yok</h3>
               <p className="text-muted-foreground max-w-md">
-                İstatistiklerinizin burada görünmesi için önce birkaç quizi tamamlamanız gerekiyor.
+                İstatistiklerinizin burada görünmesi için önce birkaç sınavı tamamlamanız gerekiyor.
               </p>
             </CardContent>
           </Card>

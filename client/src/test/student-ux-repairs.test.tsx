@@ -89,7 +89,7 @@ it('quiz answers expose selection and navigator exposes current answered questio
 });
 it.each(['student', 'teacher'])('completion modal correctly describes %s result persistence', async (role) => {
   fixture.role = role; mount(<Quiz />); await screen.findByText('Bir soru');
-  await userEvent.setup().click(screen.getByRole('button', { name: role === 'teacher' ? 'Önizlemeyi Bitir' : 'Quizi Bitir' }));
+  await userEvent.setup().click(screen.getByRole('button', { name: role === 'teacher' ? 'Önizlemeyi Bitir' : 'Sınavı Bitir' }));
   const modal = screen.getByRole('alertdialog');
   expect(modal).toHaveTextContent(role === 'teacher' ? /kaydedilmeyecek/ : /kaydedilecek/);
 });

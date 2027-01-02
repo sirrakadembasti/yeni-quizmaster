@@ -128,12 +128,12 @@ test.describe('Student exam depth audit with isolated temporary records', () => 
       expect(response.status()).toBe(200);
       const { resultId } = await response.json();
       await page.getByRole('button', { name: 'Sonraki', exact: true }).click();
-      await page.getByRole('button', { name: 'Quizi Bitir', exact: true }).click();
+      await page.getByRole('button', { name: 'Sınavı Bitir', exact: true }).click();
       await expect(page.getByRole('alertdialog')).toContainText('Sınavı Bitirmek İstiyor musunuz?');
       await page.getByRole('button', { name: 'Hayır, Devam Et', exact: true }).click();
       await expect(page.getByText('0 cevaplandı', { exact: true })).toBeVisible();
       await screenshot(page, 'unanswered-before-submit');
-      await page.getByRole('button', { name: 'Quizi Bitir', exact: true }).click();
+      await page.getByRole('button', { name: 'Sınavı Bitir', exact: true }).click();
       const submitted = page.waitForResponse(r => r.url().endsWith(`/student/quiz/${resultId}/submit`) && r.request().method() === 'POST');
       await page.getByRole('button', { name: 'Evet, Bitir', exact: true }).click();
       const submission = await submitted;

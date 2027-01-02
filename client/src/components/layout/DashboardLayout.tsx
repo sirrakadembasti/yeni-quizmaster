@@ -228,7 +228,7 @@ export function DashboardLayout({ children, hideNavigation = false }: DashboardL
   const notificationsMuted = notificationPreferences?.muted ?? false;
 
   const menuItems = [
-    { label: "Dashboard", href: role === 'student' ? "/student/dashboard" : role === 'parent' ? "/parent/dashboard" : "/", icon: LayoutDashboard },
+    { label: "Ana Sayfa", href: role === 'student' ? "/student/dashboard" : role === 'parent' ? "/parent/dashboard" : "/", icon: LayoutDashboard },
     ...(role === 'student' ? [
       { label: "Sınavlarım", href: "/student/quizzes", icon: FileText },
       { label: "Anketlerim", href: "/student/surveys", icon: ClipboardList },

@@ -120,7 +120,7 @@ export default function StudentQuiz() {
         const data: any = await quizApi.startQuiz(quizId);
 
         if (!data || !data.quiz) {
-          throw new Error('Quiz bilgisi alınamadı');
+          throw new Error('Sınav bilgisi alınamadı');
         }
 
         setQuiz(data.quiz);
@@ -179,7 +179,7 @@ export default function StudentQuiz() {
           hasUnsyncedRef.current = true;
           setSubmissionQueued(cached.pendingSubmit);
         } else {
-          setError(err instanceof Error ? err.message : 'Quiz başlatılamadı');
+          setError(err instanceof Error ? err.message : 'Sınav başlatılamadı');
         }
       } finally {
         setLoading(false);
@@ -189,7 +189,7 @@ export default function StudentQuiz() {
     if (quizId) {
       void initQuiz();
     } else {
-      setError('Quiz ID bulunamadı');
+      setError('Sınav kimliği bulunamadı');
       setLoading(false);
     }
   }, [quizId, role, user, isPreviewMode]);
@@ -349,7 +349,7 @@ export default function StudentQuiz() {
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Quiz yükleniyor...</p>
+            <p className="text-muted-foreground">Sınav yükleniyor...</p>
           </div>
         </div>
       </DashboardLayout>
@@ -371,7 +371,7 @@ export default function StudentQuiz() {
               <p className="text-sm text-muted-foreground mb-4">{error}</p>
               <div className="flex gap-2">
                 <Button onClick={() => setLocation(quizListPath)}>
-                  Quizlere Dön
+                  Sınavlara Dön
                 </Button>
                 <Button variant="outline" onClick={() => window.location.reload()}>
                   Yeniden Dene
@@ -391,7 +391,7 @@ export default function StudentQuiz() {
           <div className="text-center space-y-4 max-w-md">
             <CheckCircle2 className="h-12 w-12 text-emerald-500 mx-auto" />
             <h2 className="text-2xl font-bold">
-              {isPreviewMode ? 'Önizleme Tamamlandı!' : 'Quiz Tamamlandı!'}
+              {isPreviewMode ? 'Önizleme Tamamlandı!' : 'Sınav Tamamlandı!'}
             </h2>
             <p className="text-muted-foreground">
               {isPreviewMode 
@@ -400,7 +400,7 @@ export default function StudentQuiz() {
             </p>
             {isPreviewMode && (
               <Button onClick={() => setLocation(quizListPath)} className="mt-4">
-                Quizlere Dön
+                Sınavlara Dön
               </Button>
             )}
           </div>
@@ -419,23 +419,23 @@ export default function StudentQuiz() {
             <CardHeader>
               <CardTitle className={isNoQuestions ? "text-blue-900 flex items-center gap-2" : "text-amber-900 flex items-center gap-2"}>
                 <AlertCircle className="h-5 w-5" />
-                {isNoQuestions ? 'Quizde Soru Yok' : 'Quiz Bilgileri Yüklenemedi'}
+                {isNoQuestions ? 'Sınavda Soru Yok' : 'Sınav Bilgileri Yüklenemedi'}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className={isNoQuestions ? "text-sm text-blue-800" : "text-sm text-amber-800"}>
                 {!quiz 
-                  ? 'Quiz bilgileri alınamadı.' 
+                  ? 'Sınav bilgileri alınamadı.'
                   : isPreviewMode 
-                    ? 'Bu quizde henüz hiç soru bulunmuyor. Önizleme yapabilmek için lütfen quize soru ekleyin.'
-                    : 'Bu quizde henüz soru bulunmuyor.'}
+                    ? 'Bu sınavda henüz hiç soru bulunmuyor. Önizleme yapabilmek için lütfen sınava soru ekleyin.'
+                    : 'Bu sınavda henüz soru bulunmuyor.'}
               </p>
               <div className="flex gap-2">
                 <Button 
                   onClick={() => setLocation(quizListPath)}
                   className={isNoQuestions ? "bg-blue-600 hover:bg-blue-700" : "bg-amber-600 hover:bg-amber-700"}
                 >
-                  Quizlere Geri Dön
+                  Sınavlara Geri Dön
                 </Button>
                 {!isNoQuestions && (
                   <Button 
@@ -487,7 +487,7 @@ export default function StudentQuiz() {
               size="sm"
               onClick={() => setLocation(quizListPath)}
             >
-              Quizlere Dön
+              Sınavlara Dön
             </Button>
           </div>
         )}
@@ -620,7 +620,7 @@ export default function StudentQuiz() {
               size="lg"
               className={isPreviewMode ? 'bg-amber-600 hover:bg-amber-700' : 'bg-emerald-600 hover:bg-emerald-700'}
             >
-              {isPreviewMode ? 'Önizlemeyi Bitir' : 'Quizi Bitir'}
+              {isPreviewMode ? 'Önizlemeyi Bitir' : 'Sınavı Bitir'}
             </Button>
           ) : (
             <Button

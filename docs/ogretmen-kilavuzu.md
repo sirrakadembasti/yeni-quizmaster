@@ -104,7 +104,7 @@ Liste ve sınıf detayında **Excel** ve **Yazdır** seçenekleri; rapor başlı
 - Başlık, seçili filtreler, tablo başlığı, otomatik sütun genişliği ve filtre satırı Excel dosyasına eklenir.
 - Yazdırmada yan menü, üst menü, düğmeler ve filtre kontrolleri gizlenir.
 - Rapor tablolarındaki **İşlemler / Eylem** başlıkları ve bu sütunların hücreleri de baskıda gizlenir; sonuç ve kimlik bilgileri korunur.
-- Dashboard'da yazdırma yoktur; rapor ve detay sayfalarında bulunur.
+- Ana sayfada yazdırma yoktur; rapor ve detay sayfalarında bulunur.
 
 ## 10. Çevrimdışı sınav
 

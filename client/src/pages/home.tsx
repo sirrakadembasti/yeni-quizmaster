@@ -124,7 +124,7 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-6">
           <h2 className="text-3xl font-bold">Hemen Başlamaya Hazır mısınız?</h2>
           <p className="text-lg text-indigo-100">
-            Ücretsiz olarak kaydolun ve Quiz Master'ın tüm özelliklerinden yararlanın.
+            Ücretsiz olarak kaydolun ve QuizMaster'ın tüm özelliklerinden yararlanın.
           </p>
           <Button 
             size="lg"

@@ -348,7 +348,7 @@ export default function StudentResultsPage() {
             onClick={() => setLocation(studentId ? '/students' : '/student/dashboard')}
           >
             <ChevronLeft className="h-4 w-4" />
-            {studentId ? 'Öğrencilere Dön' : "Dashboard'a Dön"}
+            {studentId ? 'Öğrencilere Dön' : "Ana Sayfaya Dön"}
           </Button>
 
           <div className="flex flex-wrap justify-between items-end gap-3">
@@ -562,7 +562,7 @@ export default function StudentResultsPage() {
                   <table className="w-full">
                     <thead>
                       <tr className="border-b bg-muted/50 text-muted-foreground uppercase text-[11px] font-black tracking-widest">
-                        <th className="text-left py-5 px-8">Quiz & Ders</th>
+                        <th className="text-left py-5 px-8">Sınav & Ders</th>
                         <th className="text-center py-5 px-6">Tamamlama</th>
                         <th className="text-center py-5 px-6">Doğruluk</th>
                         <th className="text-center py-5 px-6">Süre</th>
