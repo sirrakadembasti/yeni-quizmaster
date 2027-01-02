@@ -72,3 +72,10 @@ it('keeps reports disabled and shows an identity error when the selected student
   expect(screen.getByRole('button', { name: 'Yazdır' })).toBeDisabled();
   expect(document.querySelector('.print-report-meta')).not.toHaveTextContent('Audit Admin');
 });
+
+it('dar ekranda başlık düğmeleri ve kayıt rozeti alt satıra geçebilir', async () => {
+  mount();
+  const badge = await screen.findByText('Toplam 1 Kayıt');
+  expect(badge.parentElement).toHaveClass('flex-wrap');
+  expect(badge.parentElement).toContainElement(screen.getByRole('button', { name: 'Yazdır' }));
+});

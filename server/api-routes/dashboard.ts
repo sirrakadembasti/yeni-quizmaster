@@ -23,7 +23,7 @@ router.get("/stats", requireAuth, requireRole(["teacher", "admin"]), async (req:
     res.json({ stats });
   } catch (error) {
     logger.error({ err: error }, "Teacher stats error");
-    res.status(500).json({ message: "Failed to fetch teacher stats" });
+    res.status(500).json({ message: "İstatistikler getirilemedi." });
   }
 });
 

@@ -111,7 +111,7 @@ const limiter = rateLimit({
   max: 1000, // authenticated user; IP fallback before login
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: "Too many requests, please try again later." },
+  message: { message: "Çok fazla istek gönderildi. Lütfen daha sonra yeniden deneyin." },
 });
 
 const authLimiter = rateLimit({
@@ -120,7 +120,7 @@ const authLimiter = rateLimit({
   max: 20, // per IP and login/reset identifier
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: "Too many login attempts, please try again later." },
+  message: { message: "Çok fazla giriş denemesi yapıldı. Lütfen daha sonra yeniden deneyin." },
 });
 
 

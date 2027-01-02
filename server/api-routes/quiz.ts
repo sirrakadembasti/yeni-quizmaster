@@ -189,7 +189,7 @@ router.patch("/:id", requireAuth, requireRole(["admin", "teacher"]), async (req:
     const existingQuiz = await storage.getQuiz(req.params.id);
     if (!existingQuiz || existingQuiz.contentType === "survey") return res.status(404).json({ message: "Sınav bulunamadı." });
     if (req.user!.role === "teacher" && existingQuiz.createdBy !== req.user!.id) {
-      return res.status(403).json({ message: "Bu icerigi duzenleme yetkiniz yok." });
+      return res.status(403).json({ message: "Bu içeriği düzenleme yetkiniz yok." });
     }
 
     if (patch.contentType && patch.contentType !== existingQuiz.contentType) {
@@ -199,14 +199,14 @@ router.patch("/:id", requireAuth, requireRole(["admin", "teacher"]), async (req:
       ]);
       if (existingQuiz.status !== "draft" || examResults.length > 0 || surveySubmissions.length > 0) {
         return res.status(409).json({
-          message: "Yayimlanmis veya yanit alinmis bir icerigin turu degistirilemez.",
+          message: "Yayımlanmış veya yanıt alınmış bir içeriğin türü değiştirilemez.",
         });
       }
     }
 
     const assignedClassIds = patch.assignedClassIds;
     if (assignedClassIds && !await canAssignClasses(req.user!.role, req.user!.id, assignedClassIds)) {
-      return res.status(403).json({ message: "Yalnizca yetkili oldugunuz siniflara atama yapabilirsiniz." });
+      return res.status(403).json({ message: "Yalnızca yetkili olduğunuz sınıflara atama yapabilirsiniz." });
     }
 
     if ((patch.status ?? existingQuiz.status) === "published") {

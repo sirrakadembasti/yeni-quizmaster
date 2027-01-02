@@ -57,7 +57,7 @@ router.get("/", requireAuth, requireRole(["admin", "teacher"]), async (req: Auth
       // Admins see everyone
       users = await storage.getAllUsers();
     } else if (userRole === 'teacher') {
-      // Tek sorgu: yaln?zca yetkili s?n?flardaki ??renciler ve oturum sahibi ??retmen.
+      // Tek sorgu: yalnızca yetkili sınıflardaki öğrenciler ve oturum sahibi öğretmen.
       users = [req.user!, ...await storage.getStudentsByTeacher(req.user!.id)];
     } else {
       users = [];

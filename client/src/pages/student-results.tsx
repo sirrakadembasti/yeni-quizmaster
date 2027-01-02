@@ -351,7 +351,7 @@ export default function StudentResultsPage() {
             {studentId ? 'Öğrencilere Dön' : "Dashboard'a Dön"}
           </Button>
 
-          <div className="flex justify-between items-end">
+          <div className="flex flex-wrap justify-between items-end gap-3">
             <div>
               <h1 className="text-3xl font-heading font-bold text-foreground tracking-tight">
                 {studentId ? 'Öğrenci Analizi' : 'Sınav Sonuçlarım'}

@@ -59,3 +59,17 @@ it('sekme arka planda kısılsa da sayaç duvar saatine göre ilerler', async ()
   });
   expect(screen.getByText(/^9:(2[89]|30)$/)).toBeInTheDocument();
 });
+
+it('süresiz sınavda sayaç kırmızı uyarı rengi almaz', async () => {
+  api.startQuiz.mockResolvedValue({ ...started(0), quiz: { title: 'Sınav' }, remainingSeconds: null });
+  render(<Quiz />);
+  await screen.findByText('Bir soru');
+  expect(screen.getByText('--:--')).not.toHaveClass('text-red-500');
+});
+
+it('son bir dakikada sayaç kırmızıdır', async () => {
+  api.startQuiz.mockResolvedValue(started(60));
+  render(<Quiz />);
+  await screen.findByText('Bir soru');
+  expect(screen.getByText('1:00')).toHaveClass('text-red-500');
+});

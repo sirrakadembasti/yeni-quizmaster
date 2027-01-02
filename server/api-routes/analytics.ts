@@ -16,7 +16,7 @@ const querySchema = z.object({
 router.get("/classes", requireAuth, requireRole(["admin", "teacher"]), async (req: AuthRequest, res: Response) => {
   try {
     const parsed = querySchema.safeParse(req.query);
-    if (!parsed.success) return res.status(400).json({ message: "Gecersiz filtre." });
+    if (!parsed.success) return res.status(400).json({ message: "Geçersiz filtre." });
 
     const now = new Date();
     const defaultStart = new Date(now);
@@ -24,12 +24,12 @@ router.get("/classes", requireAuth, requireRole(["admin", "teacher"]), async (re
     const startDate = parsed.data.startDate ? new Date(`${parsed.data.startDate}T00:00:00`) : defaultStart;
     const endDate = parsed.data.endDate ? new Date(`${parsed.data.endDate}T23:59:59.999`) : now;
     if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime()) || startDate > endDate) {
-      return res.status(400).json({ message: "Gecersiz tarih araligi." });
+      return res.status(400).json({ message: "Geçersiz tarih aralığı." });
     }
 
     const allowedIds = await getAuthorizedClassIds(req.user!.role, req.user!.id);
     if (parsed.data.classId && !allowedIds.has(parsed.data.classId)) {
-      return res.status(403).json({ message: "Bu sinifin istatistiklerine erisim yetkiniz yok." });
+      return res.status(403).json({ message: "Bu sınıfın istatistiklerine erişim yetkiniz yok." });
     }
 
     const classIds = parsed.data.classId ? [parsed.data.classId] : [...allowedIds];
@@ -44,7 +44,7 @@ router.get("/classes", requireAuth, requireRole(["admin", "teacher"]), async (re
     });
   } catch (error) {
     logger.error({ err: error }, "Class analytics error");
-    res.status(500).json({ message: "Sinif istatistikleri getirilemedi." });
+    res.status(500).json({ message: "Sınıf istatistikleri getirilemedi." });
   }
 });
 
