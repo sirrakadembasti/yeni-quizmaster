@@ -1,5 +1,6 @@
 import { questionImageUrlSchema } from "../utils/upload-paths";
 import { saveContentHandler } from './content-save';
+import { contentJsonBody } from '../middleware/json-body';
 import { archiveContentGuard } from '../middleware/archive-readonly';
 import { Router, type Response, type Request } from "express";
 import { storage } from "../storage";
@@ -15,7 +16,7 @@ import { hasInvalidQuestions } from "../utils/question-validation";
 
 const router: Router = Router();
 router.use('/:id', (req, res, next) => ['GET', 'HEAD', 'OPTIONS'].includes(req.method) ? next() : requireAuth(req, res, () => archiveContentGuard(req, res, next)));
-router.put('/:id/content', requireAuth, requireRole(['admin', 'teacher']), saveContentHandler('exam'));
+router.put('/:id/content', requireAuth, requireRole(['admin', 'teacher']), contentJsonBody, saveContentHandler('exam'));
 
 async function notifyAdminsAboutTeacherQuiz(
   actor: NonNullable<AuthRequest["user"]>,

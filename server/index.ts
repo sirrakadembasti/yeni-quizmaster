@@ -37,6 +37,7 @@ import { createDemoModeGuard } from './middleware/demo-guard';
 import { getSessionCookieName, isDemoInstanceEnabled } from './utils/demo-mode';
 import { captureTrustedRequestReceipt } from './utils/request-receipt';
 import { createRegisterLimiter } from './middleware/register-limiter';
+import { jsonBody } from './middleware/json-body';
 
 // DNS Fallback: Windows/MEB ağında getaddrinfo ENOTFOUND hatalarını önler
 setupDnsFallback();
@@ -126,7 +127,7 @@ const authLimiter = rateLimit({
 
 
 
-app.use(express.json());
+app.use(jsonBody);
 app.use(express.urlencoded({ extended: false }));
 if (deploymentConfig.basePath !== "/") {
   const basePrefix = deploymentConfig.basePath;

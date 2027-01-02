@@ -272,6 +272,8 @@ server {
 }
 ```
 
+`client_max_body_size` değerini düşürmeyin: uygulama görsel yüklemede dosya başına 5 MB, sınav/anket kaydında 1 MB, diğer JSON isteklerinde 100 KB kabul eder.
+
 ```bash
 sudo nginx -t
 sudo systemctl reload nginx
