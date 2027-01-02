@@ -3,7 +3,9 @@ import { logger } from "../utils/logger";
 
 export function apiErrorHandler(err: any, req: Request, res: Response, _next: NextFunction) {
   const status = err.status || err.statusCode || 500;
-  const message = status >= 500 ? "Dahili Sunucu Hatası" : (err.message || "Dahili Sunucu Hatası");
+  const message = err.type === "entity.too.large"
+    ? "Gönderilen içerik izin verilen boyuttan büyük. Kısaltıp ya da bölüp yeniden deneyin."
+    : status >= 500 ? "Dahili Sunucu Hatası" : (err.message || "Dahili Sunucu Hatası");
 
   logger.error({
     err,

@@ -11,7 +11,7 @@ Depo: QuizMaster (F:\projeler\new-quiz-master), Türkçe okul sınav platformu. 
 
 3) Açık işleri kendi cümlenle özetle ve bir sıra öner. İki grup var.
 
-   A) Kod işleri (ayrıntı, kanıt ve sıra docs/ensonyolharitam.md'de). G-1 (#99), G-2 (#100), G-3 (#102), G-4 (#103), H-1 (#104), H-2 (#105), H-8 (#106), H-5/H-6/H-7/H-9 (#107), V-2 (#108) ve V-3'ün kodu (#109; canlı göç bekliyor) bitti, yeniden yapma. Kalanlar:
+   A) Kod işleri (ayrıntı, kanıt ve sıra docs/ensonyolharitam.md'de). G-1 (#99), G-2 (#100), G-3 (#102), G-4 (#103), H-1 (#104), H-2 (#105), H-8 (#106), H-5/H-6/H-7/H-9 (#107), V-2 (#108), V-3'ün kodu (#109; canlı göç bekliyor) ve H-4 (#110) bitti, yeniden yapma. Kalanlar:
    - V-3: dizin göçünü (20270102120000_add_lookup_indexes) canlıya uygulamak için ayrıca iznimi iste.
    - Ardından belgenin 7. bölümündeki sıra. Testleri azaltma; 6. bölümdeki gerekçeyi oku.
    - Başladığın her maddeyi önce güncel kodda yeniden doğrula: satır numaraları kaymış olabilir. [H] etiketli maddeler hipotezdir, kanıtlamadan düzeltme yazma. Belgenin 9. bölümündeki alanlar incelenmedi, sorunsuz sayma.
