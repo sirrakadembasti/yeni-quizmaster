@@ -95,7 +95,7 @@ export default function ResetPasswordPage() {
       <div className="min-h-screen w-full flex items-center justify-center bg-background relative overflow-hidden">
         <Card className="w-full max-w-md mx-4 shadow-2xl border-border/50 backdrop-blur-sm bg-card/90">
           <CardHeader className="text-center space-y-2">
-            <div className="mx-auto h-12 w-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-2">
+            <div className="mx-auto h-12 w-12 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-700 mb-2">
               <CheckCircle2 className="h-8 w-8" />
             </div>
             <CardTitle className="text-2xl font-bold font-heading">Şifre Sıfırlandı</CardTitle>

@@ -511,7 +511,7 @@ export default function SettingsPage() {
                         )}>
                           <div className={cn(
                             "mt-1 p-2 rounded-lg",
-                            notification.type === 'success' ? "bg-emerald-100 text-emerald-600" :
+                            notification.type === 'success' ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30" :
                             notification.type === 'error' ? "bg-rose-100 text-rose-600" :
                             "bg-blue-100 text-blue-600"
                           )}>

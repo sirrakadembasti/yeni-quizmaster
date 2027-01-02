@@ -61,7 +61,7 @@ export function QuestionItem({ question, index, totalQuestions, contentType, onU
         <Collapsible open={isImageOpen} onOpenChange={setIsImageOpen} className="border-t pt-3">
           <CollapsibleTrigger asChild>
             <Button type="button" variant="ghost" className="flex w-full justify-between px-2">
-              <span className="flex items-center gap-2 text-muted-foreground"><ImageIcon className="h-4 w-4" />Soru Görseli (Opsiyonel){question.imageUrl && <span className="text-xs font-medium text-emerald-600">Görsel eklendi</span>}</span>
+              <span className="flex items-center gap-2 text-muted-foreground"><ImageIcon className="h-4 w-4" />Soru Görseli (Opsiyonel){question.imageUrl && <span className="text-xs font-medium text-emerald-700">Görsel eklendi</span>}</span>
               <ChevronDown className={`h-4 w-4 transition-transform ${isImageOpen ? 'rotate-180' : ''}`} />
             </Button>
           </CollapsibleTrigger>

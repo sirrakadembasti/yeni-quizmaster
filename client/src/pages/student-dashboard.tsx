@@ -173,7 +173,7 @@ export default function StudentDashboard() {
                 </div>
               </div>
               <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
-                <span className="font-medium text-emerald-500">Harika gidiyorsun!</span> Toplam katılım
+                <span className="font-medium text-emerald-700">Harika gidiyorsun!</span> Toplam katılım
               </div>
             </CardContent>
           </Card>
@@ -274,7 +274,7 @@ export default function StudentDashboard() {
                   return (
                     <Card key={result.id} className="hover:border-primary/30 transition-all hover:shadow-md group bg-card">
                       <CardContent className="p-3.5 flex items-center gap-4">
-                        <div className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 ${isSuccess ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-500'}`}>
+                        <div className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 ${isSuccess ? 'bg-emerald-500/10 text-emerald-700' : 'bg-rose-500/10 text-rose-500'}`}>
                           {isSuccess ? <Trophy className="h-6 w-6" /> : <Target className="h-6 w-6" />}
                         </div>
                         <div className="flex-1 min-w-0">
@@ -288,7 +288,7 @@ export default function StudentDashboard() {
                         <div className="flex items-center gap-3">
                           <div className="text-right">
                             <div className={`text-xl font-black tracking-tight ${
-                              score >= 70 ? 'text-emerald-500' : score >= 50 ? 'text-amber-500' : 'text-rose-500'
+                              score >= 70 ? 'text-emerald-700' : score >= 50 ? 'text-amber-700' : 'text-rose-700'
                             }`}>
                               {score.toFixed(0)}
                             </div>

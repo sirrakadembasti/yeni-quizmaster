@@ -172,8 +172,8 @@ export default function QuizResultDetail() {
                 </p>
               </div>
               <div className="bg-emerald-50 dark:bg-emerald-950/20 rounded-xl p-4 border border-emerald-100 dark:border-emerald-900/30 print:border-gray-300 shadow-sm dark:shadow-none">
-                <p className="text-xs text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider">Doğru</p>
-                <p className="text-3xl font-black mt-2 text-emerald-600">
+                <p className="text-xs text-emerald-700 dark:text-emerald-400 font-bold uppercase tracking-wider">Doğru</p>
+                <p className="text-3xl font-black mt-2 text-emerald-700">
                   {correctCount}
                 </p>
               </div>
@@ -267,7 +267,7 @@ export default function QuizResultDetail() {
                               </p>
                               <div className="flex gap-2 mt-1">
                                 {isCorrectAnswer && (
-                                  <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-600 bg-emerald-100 dark:bg-emerald-900/50 px-2 py-0.5 rounded">
+                                  <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-100 dark:bg-emerald-900/50 px-2 py-0.5 rounded">
                                     Doğru Cevap
                                   </span>
                                 )}

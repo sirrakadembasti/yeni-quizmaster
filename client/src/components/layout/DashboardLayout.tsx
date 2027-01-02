@@ -289,7 +289,7 @@ export function DashboardLayout({ children, hideNavigation = false }: DashboardL
               <FileText className="h-6 w-6 text-white" />
             </div>
             <span className="text-2xl font-black text-foreground tracking-tighter">
-              Quiz<span className="text-indigo-600">Master</span>
+              Quiz<span className="text-primary">Master</span>
             </span>
             </div>
             <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Menüyü kapat" onClick={() => setMobileNavigationOpen(false)}>
@@ -439,7 +439,7 @@ export function DashboardLayout({ children, hideNavigation = false }: DashboardL
                         <div className={cn(
                           "mt-1 p-2 rounded-lg",
                           n.type === 'announcement' ? "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400" :
-                          n.type === 'success' ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400" :
+                          n.type === 'success' ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400" :
                           "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400"
                         )}>
                           {n.type === 'announcement' ? <Megaphone className="h-4 w-4" /> :
@@ -507,7 +507,7 @@ export function DashboardLayout({ children, hideNavigation = false }: DashboardL
                 </div>
                 <div className="hidden sm:flex flex-col items-start">
                   <span className="text-xs font-black text-slate-700 dark:text-slate-200 leading-none">{user?.name}</span>
-                  <span className="text-[10px] font-bold text-indigo-500 uppercase tracking-widest mt-0.5">{role === 'admin' ? 'Yönetici' : role === 'teacher' ? 'Öğretmen' : role === 'parent' ? 'Veli' : 'Öğrenci'}</span>
+                  <span className="text-[10px] font-bold text-primary uppercase tracking-widest mt-0.5">{role === 'admin' ? 'Yönetici' : role === 'teacher' ? 'Öğretmen' : role === 'parent' ? 'Veli' : 'Öğrenci'}</span>
                 </div>
                 <ChevronDown className="h-3.5 w-3.5 text-slate-400 ml-1" />
               </Button>

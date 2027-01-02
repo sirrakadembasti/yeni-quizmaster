@@ -268,7 +268,7 @@ export default function StudentQuizzesPage() {
                         <TableCell className="text-center tabular-nums">{quiz.timeLimit ? `${quiz.timeLimit} dk` : "Süresiz"}</TableCell>
                         <TableCell>
                           {status === "completed"
-                            ? <div><Badge variant="outline" className="text-emerald-600">Tamamlandı</Badge><p className="mt-1 text-sm font-bold text-emerald-600">{typeof result?.score === 'number' ? `%${result.score.toFixed(1)}` : 'Puan çevrimiçi görüntülenebilir'}</p></div>
+                            ? <div><Badge variant="outline" className="text-emerald-700">Tamamlandı</Badge><p className="mt-1 text-sm font-bold text-emerald-700">{typeof result?.score === 'number' ? `%${result.score.toFixed(1)}` : 'Puan çevrimiçi görüntülenebilir'}</p></div>
                             : <Badge variant="secondary">{status === 'pendingSubmit' ? 'Teslim Bekliyor' : status === 'inProgress' ? 'Devam Ediyor' : 'Yapılacak'}</Badge>}
                         </TableCell>
                         <TableCell className="text-right">

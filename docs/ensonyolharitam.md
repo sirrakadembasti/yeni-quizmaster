@@ -1,6 +1,6 @@
 # Son yol haritam (2 Ocak 2027 incelemesi)
 
-Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir bulgu listesidir, onay değildir:** kullanıcı "başla" demeden başlanmaz. Biten maddeler "bitti (#PR)" diye işaretlenir; şimdiye kadar G-1, G-2, G-3, G-4, H-1, H-2, H-4–H-9, V-2 ve V-4 bitti, V-3'ün kodu bitti. İncelenen sürüm: `main` `331f428`.
+Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir bulgu listesidir, onay değildir:** kullanıcı "başla" demeden başlanmaz. Biten maddeler "bitti (#PR)" diye işaretlenir; şimdiye kadar G-1, G-2, G-3, G-4, H-1, H-2, H-4–H-9, V-2, V-4 ve T-1–T-4 bitti, V-3'ün kodu bitti. İncelenen sürüm: `main` `331f428`.
 
 **Kanıt etiketleri:** **[D]** yalıtılmış kopyada denendi ya da ölçüldü · **[K]** kod okundu, çalıştırılmadı · **[H]** hipotez, önce doğrulanmalı.
 
@@ -60,12 +60,12 @@ Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir b
 
 | No | Öncelik | Bulgu | Öneri |
 |---|---|---|---|
-| T-1 | P2 | Soluk metin kontrastı sınırın hemen altında: 4,3-4,4 (WCAG AA 4,5). Neredeyse her sayfada, tek değişkenden [D] | `index.css` `--muted-foreground` parlaklığını %46,9'dan yaklaşık %43'e indir, yeniden ölç |
-| T-2 | P2 | Yeşil metinler 2,5; koyu temada "Master" logosu 2,5 ve "Tümünü Gör" 2,8 [D] | Açıkta `emerald-700`, koyuda `primary` değişkeni |
-| T-3 | P2 | Başlıksız kartlarda içerik üst kenara yapışık [D]. `index.css:213` `!important` ile üst boşluğu sıfırlıyor | Üst boşluğu yalnız başlıktan sonra gelen içerikte sıfırla |
-| T-4 | P2 | Yakınlaştırma kısıtlı (`index.html:5`, `maximum-scale=1`); sınav oluşturmadaki sınıf kutularının erişilebilir adı yok [D] | Kısıtı kaldır; kutuları `label`/`aria-label` ile bağla |
+| T-1 | P2 | **Bitti (#112).** Soluk metin kontrastı sınırın hemen altında: 4,3-4,4 (WCAG AA 4,5). Neredeyse her sayfada, tek değişkenden [D] | `index.css` `--muted-foreground` parlaklığını %46,9'dan yaklaşık %43'e indir, yeniden ölç |
+| T-2 | P2 | **Bitti (#112).** Yeşil metinler 2,5; koyu temada "Master" logosu 2,5 ve "Tümünü Gör" 2,8 [D] | Açıkta `emerald-700`, koyuda `primary` değişkeni |
+| T-3 | P2 | **Bitti (#112).** Başlıksız kartlarda içerik üst kenara yapışık [D]. `index.css:213` `!important` ile üst boşluğu sıfırlıyor | Üst boşluğu yalnız başlıktan sonra gelen içerikte sıfırla |
+| T-4 | P2 | **Bitti (#112);** kutuların adı güncel kodda zaten vardı, testle sabitlendi. Yakınlaştırma kısıtlı (`index.html:5`, `maximum-scale=1`); sınav oluşturmadaki sınıf kutularının erişilebilir adı yok [D] | Kısıtı kaldır; kutuları `label`/`aria-label` ile bağla |
 | T-5 | P2 | Dil ve biçim karışık: "Dashboard", "Quiz" ve "Sınav"; `80%` ve `%80`; `02 Jan 2027` ve `02.01.2027` [D] | "Ana Sayfa", "Sınav", `%80`; tek tarih/yüzde yardımcısı |
-| T-6 | P3 | 15 renk ailesi, 147 yerde 8-11 px yazı [D] | Renkleri anlamlı değişkenlere topla, en küçük yazı 12 px; dokunulan sayfada yap |
+| T-6 | P3 | 15 renk ailesi, 147 yerde 8-11 px yazı [D]. Yönetici panelindeki `slate-400` küçük yazılar 2,4-2,6 kontrastta [D] | Renkleri anlamlı değişkenlere topla, en küçük yazı 12 px; dokunulan sayfada yap |
 | T-7 | P3 | Yönetici menüsü 768 px yükseklikte sığmıyor [D] | "Sınav", "Kişiler", "Sistem" diye grupla (ürün kararı) |
 
 **Mimari ve API** [K]
@@ -111,7 +111,7 @@ Her satır ayrı dal ve PR; önce kırmızı test.
 6. V-3: kod bitti (#109); canlı göç için ayrıca izin
 7. ~~H-8~~ bitti (#106)
 8. ~~H-4 ve V-4~~ bitti (#110, #111)
-9. T-1 ile T-5 arası: kontrast, kart boşluğu, dil
+9. ~~T-1–T-4~~ bitti (#112); T-5: dil ve biçim
 10. M-1, V-6, V-7, V-8; sonra kalanlar
 
 V-1 kod değil, kurulum kararıdır; hedef donanımdaki yük provasından **önce** verilmeli.
