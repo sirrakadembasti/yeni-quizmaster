@@ -66,6 +66,9 @@ const demoLoginSchema = z.object({
   roleKey: z.enum(["demo-admin", "demo-ogretmen", "demo-ogrenci", "demo-veli"]),
 });
 
+// Hesap bulunamadığında karşılaştırılan, hiçbir hesaba ait olmayan özet (kayıt ve kullanıcı rotalarındaki maliyetle: 10).
+const PLACEHOLDER_PASSWORD_HASH = "$2b$10$NN8.E2RBvR7f5BDzMgyUQOy.FV1MIJdEK.0y8sg8avcVLuCYEaL/e";
+
 // ==================== AUTH ROUTES ====================
 
 router.get("/demo-info", (_req: Request, res: Response) => {
@@ -216,12 +219,9 @@ router.post("/login", async (req: Request, res: Response) => {
     }
 
     const user = await storage.getUserByEmail(normalizeEmail(email));
-    if (!user || (user as any).isActive === false) {
-      return res.status(401).json({ message: "Geçersiz e-posta veya şifre." });
-    }
-    
-    const isPasswordMatch = await bcrypt.compare(password, user.password);
-    if (!isPasswordMatch) {
+    // Parola her durumda doğrulanır; yanıt süresi hesabın varlığını ele vermesin.
+    const isPasswordMatch = await bcrypt.compare(password, user?.password ?? PLACEHOLDER_PASSWORD_HASH);
+    if (!user || (user as any).isActive === false || !isPasswordMatch) {
       return res.status(401).json({ message: "Geçersiz e-posta veya şifre." });
     }
     

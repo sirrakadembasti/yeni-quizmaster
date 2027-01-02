@@ -78,7 +78,7 @@ Yük provası (yalnız kullanıcı isterse; makineyi yükler): `npm run build --
 
 ## Açık işler (kısa özet; güncel ve ayrıntılı liste devir notunda)
 
-**2 Ocak 2027 incelemesinin bulguları** (güvenlik, hata, performans, tasarım, test) ve önerilen sıra: [`docs/ensonyolharitam.md`](docs/ensonyolharitam.md). G-1 (#99), G-2 (#100) ve G-3 (#102) bitti; kalanlar onay bekler. Aşağıdakiler kullanıcı kararı, donanım ya da zaman bekler. Kullanıcı istemeden hiçbirini başlatma, önce sor:
+**2 Ocak 2027 incelemesinin bulguları** (güvenlik, hata, performans, tasarım, test) ve önerilen sıra: [`docs/ensonyolharitam.md`](docs/ensonyolharitam.md). G-1 (#99), G-2 (#100), G-3 (#102) ve G-4 (#103) bitti; kalanlar onay bekler. Aşağıdakiler kullanıcı kararı, donanım ya da zaman bekler. Kullanıcı istemeden hiçbirini başlatma, önce sor:
 
 1. **NAS:** gelince `.env`'deki `BACKUP_OFFSITE_DIR` satırını değiştir (geçici hedef `C:\quizmaster-yedek` **kalıyor**; `E:` projeyle aynı fiziksel diskte, bu yüzden reddedildi). Yolu kullanıcı verir, tahmin etme.
 2. **Kayıt modu kararı:** okul ağı dışına açmadan önce kullanıcı `server/.env`'e `REGISTRATION_MODE=closed` ya da `approval` yazar ve bir test hesabıyla dener (kod hazır, #91/#92; canlıda uçtan uca denenmedi).
