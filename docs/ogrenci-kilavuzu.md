@@ -95,7 +95,7 @@ Aynı süresiz sınavı yeniden çevrimdışı hazırlamak, gönderilmemiş yere
 - Doğru cevaplar çevrimdışı pakette bulunmaz.
 - Tarayıcı verisini temizlemek, gizli pencere veya başka cihaz kullanmak cevapları kaybettirebilir.
 - Süreli sınav çevrimdışı hazırlanamaz veya başlatılamaz.
-- Bağlantı geri geldiğinde aynı sınavı yeniden açarsanız gönderilmemiş yerel cevaplar korunur ve sunucuya aktarılır. Tam teslim kuyruğu da bağlantı geldiğinde gönderilir. Sonucu gördüğünüzden emin olmadan tarayıcı verisini temizlemeyin. [Onarım doğrulaması](denetim-raporlari/ogrenci-denetim-raporu.md).
+- Sınav açıkken bağlantı geri gelirse gönderilmemiş cevaplar kendiliğinden sunucuya aktarılır; "sunucuya henüz aktarılamadı" uyarısı kalırsa **Yeniden Dene** düğmesine basın. Sayfayı kapattıysanız bağlantı varken aynı sınavı yeniden açın. Tam teslim kuyruğu da bağlantı geldiğinde gönderilir. Sonucu gördüğünüzden emin olmadan tarayıcı verisini temizlemeyin. [Onarım doğrulaması](denetim-raporlari/ogrenci-denetim-raporu.md).
 - Çevrimiçi başlayan süreli sınavda bağlantı kesilirse sunucu süresi işlemeye devam eder.
 
 ## 10. Hesap güvenliği

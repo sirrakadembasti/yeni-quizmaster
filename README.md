@@ -448,7 +448,7 @@ Arayüzde bir alanın gizlenmesi tek güvenlik katmanı değildir; aynı erişim
 - Yalnız süresiz, yayınlanmış ve öğrenci sınıfına atanmış sınavlar çevrimdışı hazırlanabilir.
 - Çevrimdışı pakette cevap anahtarı bulunmaz.
 - Cevaplar kullanıcı+sınav bazında aynı tarayıcıda saklanır.
-- Bağlantı geldiğinde teslim sunucuya aktarılır ve kesin puan sunucuda hesaplanır.
+- Sınav sayfası açıkken bağlantı gelirse bekleyen cevaplar ve teslim sunucuya aktarılır; kesin puan sunucuda hesaplanır.
 - Süreli sınav çevrimdışı başlatılamaz; çevrimiçi başladıktan sonra bağlantı kesilirse sunucudaki süre sınırı geçerliliğini korur.
 
 ## Excel ve yazdırma
