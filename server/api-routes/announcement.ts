@@ -118,16 +118,14 @@ router.post("/", requireAuth, requireRole(["admin", "teacher"]), async (req: Aut
         targetClassId,
       }));
 
+      const message = content.length > NOTIFICATION_MESSAGE_LIMIT ? `${content.slice(0, NOTIFICATION_MESSAGE_LIMIT - 1)}…` : content;
+      const notifications = await storage.createNotifications(
+        recipients.map(user => ({ userId: user.id, title, message, type: "announcement" }))
+      );
       const io = getIO();
-      await Promise.all(recipients.map(async user => {
-        const notification = await storage.createNotification({
-          userId: user.id,
-          title,
-          message: content.length > NOTIFICATION_MESSAGE_LIMIT ? `${content.slice(0, NOTIFICATION_MESSAGE_LIMIT - 1)}…` : content,
-          type: "announcement"
-        });
-        io.to(`user_${user.id}`).emit("notification", notification);
-      }));
+      for (const notification of notifications) {
+        io.to(`user_${notification.userId}`).emit("notification", notification);
+      }
     } catch (notificationError) {
       logger.error({ err: notificationError }, "[Announcement] Anlık bildirimler gönderilemedi.");
     }
