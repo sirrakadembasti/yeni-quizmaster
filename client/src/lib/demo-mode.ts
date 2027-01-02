@@ -57,11 +57,10 @@ export const DEFAULT_DEMO_SHOWCASE_ACCOUNTS: readonly DemoShowcaseAccount[] = [
   },
 ] as const;
 
-declare global {
-  interface Window {
-    __APP_BASE_PATH__?: string;
-    __APP_DEMO_MODE__?: boolean;
-  }
+// Sunucu çalışma zamanı değerlerini index.html'e <meta> olarak yazar (server/static.ts).
+function readRuntimeMeta(name: string): string | undefined {
+  if (typeof document === "undefined") return undefined;
+  return document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)?.content;
 }
 
 export function getAccountDemoPassword(account: Partial<DemoShowcaseAccount>): string {
@@ -69,9 +68,8 @@ export function getAccountDemoPassword(account: Partial<DemoShowcaseAccount>): s
 }
 
 export function getAppBasePath(): string {
-  if (typeof window !== "undefined" && typeof window.__APP_BASE_PATH__ === "string") {
-    return window.__APP_BASE_PATH__.replace(/\/$/, "");
-  }
+  const runtimeBase = readRuntimeMeta("app-base-path");
+  if (runtimeBase !== undefined) return runtimeBase.replace(/\/$/, "");
   const envBase = import.meta.env.BASE_URL || "/";
   return envBase === "/" ? "" : envBase.replace(/\/$/, "");
 }
@@ -139,7 +137,7 @@ export function withAppBasePath(url: string): string {
 }
 
 export function isClientDemoMode(): boolean {
-  if (typeof window !== "undefined" && window.__APP_DEMO_MODE__ === true) {
+  if (readRuntimeMeta("app-demo-mode") === "true") {
     return true;
   }
   if (getAppBasePath() === "/demo") {

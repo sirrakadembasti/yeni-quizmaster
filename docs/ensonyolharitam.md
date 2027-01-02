@@ -1,6 +1,6 @@
 # Son yol haritam (2 Ocak 2027 incelemesi)
 
-Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir bulgu listesidir, onay değildir:** kullanıcı "başla" demeden başlanmaz. Biten maddeler "bitti (#PR)" diye işaretlenir; şimdiye kadar G-1, G-2, G-3 ve G-4 bitti. İncelenen sürüm: `main` `331f428`.
+Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir bulgu listesidir, onay değildir:** kullanıcı "başla" demeden başlanmaz. Biten maddeler "bitti (#PR)" diye işaretlenir; şimdiye kadar G-1, G-2, G-3, G-4 ve H-2 bitti. İncelenen sürüm: `main` `331f428`.
 
 **Kanıt etiketleri:** **[D]** yalıtılmış kopyada denendi ya da ölçüldü · **[K]** kod okundu, çalıştırılmadı · **[H]** hipotez, önce doğrulanmalı.
 
@@ -29,7 +29,7 @@ Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir b
 | No | Bulgu | Kanıt | Öneri |
 |---|---|---|---|
 | H-1 | **Üretimde yazı tipi yüklenmiyor.** CSP (`script-src 'self'`) `index.html` içindeki satır içi betiği engelliyor; gövde Inter yerine sistemin yedek yazı tipiyle çiziliyor | [D] üretim ayarıyla tarayıcıda CSP hatası; `client/index.html:16`, `server/utils/http-security.ts` | Inter ve Outfit'i `client/public` altında kendimiz sunalım (dış istek kalmaz, çevrimdışı da çalışır), satır içi betiği kaldıralım. CSP'yi `unsafe-inline` ile **gevşetme** |
-| H-2 | **`/demo` kopyası API'yi yanlış adresten çağırıyor:** `/demo/api/…` yerine `/api/…`. Nginx arkasında bu istekler ana uygulamaya gider. Nedeni aynı CSP: `window.__APP_BASE_PATH__` betiği engelleniyor | [D] standart derleme ve `APP_BASE_PATH=/demo`; `server/static.ts:9`. Nginx ile denenmedi | Değerleri betik yerine `<meta>` etiketiyle aktar ya da betiğe nonce/hash ver. `VITE_BASE_PATH=/demo/` ile derlemenin geçici çözüm olup olmadığı [H] |
+| H-2 | **Bitti (#105).** Alt yol ve demo kipi betik yerine `<meta>` ile aktarılıyor; standart derlemede de `/demo/api/…` çağrılıyor, CSP değişmedi. Kalan: soru görselleri `/demo` altında da `/uploads/…` adresinden isteniyor (`student-quiz.tsx`, `parent-results.tsx`, `image-upload.tsx`) [K] | [D] `demo-mode.test.ts(x)`, üretim derlemesi. Gerçek API ve Nginx ile denenmedi | Sunucudan istemciye değer aktarırken satır içi betik kullanma |
 | H-3 | Normal kurulumda "Canlı Demo" düğmeleri görünüyor, ama sunucu demo hesaplarını 403 ile reddediyor | [D] `home.tsx:61`, `auth.tsx:516` | Yalnız sunucu demo kipindeyse ya da demo adresi ayarlıysa göster |
 | H-4 | 100 KB'yi aşan sınav kaydı **413** ve İngilizce "request entity too large" ile düşüyor. Tahmini sınır, orta uzunlukta metinle 140 soru civarı | [D] 90 KB geçti, 110 KB 413; `server/index.ts:129` | Yalnız içerik kaydetme yoluna ölçülü bir sınır (ör. 1 MB) ver, 413 için Türkçe ileti yaz |
 | H-5 | Bozuk ileti: `"S?nav bulunamad?."` | [K] `server/api-routes/result.ts:47`; `user.ts:60`'taki yorum da bozuk | Düzelt |
@@ -105,7 +105,7 @@ Her satır ayrı dal ve PR; önce kırmızı test.
 
 1. ~~G-1 ve G-2~~ bitti (#99, #100)
 2. ~~G-3 ve G-4~~ bitti (#102, #103)
-3. H-1 ve H-2: CSP, yazı tipi, demo adresi
+3. ~~H-2~~ bitti (#105); H-1: CSP ve yazı tipi
 4. H-5, H-6, H-7, H-9: küçük metin ve mobil düzeltmeleri
 5. V-2: toplu duyuru bildirimi
 6. V-3: dizinler (canlı göç için ayrıca izin)

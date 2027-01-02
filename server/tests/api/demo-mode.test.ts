@@ -231,12 +231,14 @@ describe("Demo Mode & Showcase Accounts", () => {
     expect(mockStorage.createLog).toHaveBeenCalledWith("user-1", "LOGIN", expect.any(String));
   });
 
-  it("rewrites index.html asset paths and injects runtime globals for /demo subpath", () => {
+  it("rewrites index.html asset paths and passes runtime values without inline scripts for /demo subpath", () => {
     const sampleHtml = `<!doctype html><html><head><link rel="stylesheet" href="/assets/index.css"></head><body><script type="module" src="/assets/index.js"></script></body></html>`;
     const rendered = renderIndexHtmlForBasePath(sampleHtml, "/demo", true);
 
-    expect(rendered).toContain('window.__APP_BASE_PATH__="/demo"');
-    expect(rendered).toContain("window.__APP_DEMO_MODE__=true");
+    expect(rendered).toContain('<meta name="app-base-path" content="/demo">');
+    expect(rendered).toContain('<meta name="app-demo-mode" content="true">');
+    // Üretimdeki CSP (script-src 'self') satır içi betiği çalıştırmaz.
+    expect(rendered).not.toMatch(/<script(?![^>]*\bsrc=)/);
     expect(rendered).toContain('href="/demo/assets/index.css"');
     expect(rendered).toContain('src="/demo/assets/index.js"');
   });
