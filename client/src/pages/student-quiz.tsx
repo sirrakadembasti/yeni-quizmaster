@@ -71,6 +71,39 @@ export default function StudentQuiz() {
     answerSaveQueue.current = request;
     return request;
   };
+  // Sunucuya ulaşmamış cevap kalmış olabilir; sonraki başarılı kayıt onları da gönderir.
+  const hasUnsyncedRef = useRef(false);
+  const showSaved = () => {
+    setSaveStatus('saved');
+    // 2 sn sonra göstergeyi gizle; bu arada oluşan hatayı silme
+    setTimeout(() => setSaveStatus(status => status === 'saved' ? 'idle' : status), 2000);
+  };
+  const syncPendingAnswers = async (attemptId: string) => {
+    if (!user) return;
+    const initial = getOfflineSession(user.id, quizId);
+    if (initial?.pendingSubmit) return; // Teslim kuyruğu bütün cevapları gönderir.
+    const pendingIds = Object.keys(initial?.pendingAnswers || {});
+    hasUnsyncedRef.current = false;
+    try {
+      if (pendingIds.length > 0) setSaveStatus('saving');
+      for (const questionId of pendingIds) {
+        // Beklerken cevap değişmiş olabilir: eski değeri değil, kayıttaki güncel değeri gönder.
+        const session = getOfflineSession(user.id, quizId);
+        if (session?.resultId !== attemptId || session.pendingSubmit) return setSaveStatus('idle');
+        const answer = session.pendingAnswers?.[questionId];
+        if (answer === undefined) continue;
+        await saveAnswer(attemptId, questionId, answer);
+        acknowledgeOfflineAnswer(user.id, quizId, attemptId, questionId, answer, session.answerRevisions?.[questionId]);
+      }
+      if (hasUnsyncedRef.current) return; // Bu sırada başka bir cevap kaydedilemedi; uyarısı kalsın.
+      setOfflineMode(false);
+      if (pendingIds.length > 0) showSaved();
+    } catch (err) {
+      hasUnsyncedRef.current = true;
+      setOfflineMode(isRetryableError(err));
+      setSaveStatus('error');
+    }
+  };
 
   // Start quiz on mount
   useEffect(() => {
@@ -125,18 +158,7 @@ export default function StudentQuiz() {
           setAnswers(session.answers);
           setSubmissionQueued(session.pendingSubmit);
           saveOfflineSession(session);
-          if (!session.pendingSubmit) {
-            for (const [questionId, answer] of Object.entries(session.pendingAnswers || {})) {
-              try {
-                await saveAnswer(data.resultId, questionId, answer);
-                acknowledgeOfflineAnswer(user.id, quizId, data.resultId, questionId, answer, session.answerRevisions?.[questionId]);
-              } catch (saveError) {
-                setOfflineMode(isRetryableError(saveError));
-                setSaveStatus('error');
-                break; // Preserve unsent answers for retry or final submission.
-              }
-            }
-          }
+          await syncPendingAnswers(data.resultId);
         }
       } catch (err) {
         const cached = user ? getOfflineSession(user.id, quizId) : null;
@@ -154,6 +176,7 @@ export default function StudentQuiz() {
           setTimeLeft(seconds);
           deadlineRef.current = typeof seconds === 'number' ? Date.now() + seconds * 1000 : null;
           setOfflineMode(true);
+          hasUnsyncedRef.current = true;
           setSubmissionQueued(cached.pendingSubmit);
         } else {
           setError(err instanceof Error ? err.message : 'Quiz başlatılamadı');
@@ -201,6 +224,7 @@ export default function StudentQuiz() {
     if (isPreviewMode) return;
     const revision = user ? updateOfflineAnswers(user.id, quizId, nextAnswers)?.[questionId] : undefined;
     if (!navigator.onLine) {
+      hasUnsyncedRef.current = true;
       setOfflineMode(true);
       setSaveStatus('saved');
       return;
@@ -211,28 +235,29 @@ export default function StudentQuiz() {
       await saveAnswer(resultId!, questionId, option);
       if (user) acknowledgeOfflineAnswer(user.id, quizId, resultId!, questionId, option, revision);
       setOfflineMode(false);
-      setSaveStatus('saved');
-      // 2 sn sonra göstergeyi gizle
-      setTimeout(() => setSaveStatus('idle'), 2000);
+      showSaved();
+      if (hasUnsyncedRef.current) await syncPendingAnswers(resultId!);
     } catch (err) {
+      hasUnsyncedRef.current = true;
       setOfflineMode(isRetryableError(err));
       setSaveStatus('error');
     }
   };
 
-  // Hata durumunda "Yeniden Dene": mevcut sorunun cevabını sunucuya tekrar gönder
+  // Hata durumunda "Yeniden Dene": mevcut sorunun cevabını, ardından bekleyen diğerlerini gönder
   const retryLastSave = async () => {
     const currentQuestion = questions[currentQuestionIndex];
     const currentAnswer = answers[currentQuestion?.id];
-    if (!currentQuestion || !currentAnswer || !resultId) return;
+    if (!currentQuestion || !resultId) return;
+    if (!currentAnswer) return syncPendingAnswers(resultId);
     const revision = user ? getOfflineSession(user.id, quizId)?.answerRevisions?.[currentQuestion.id] : undefined;
     setSaveStatus('saving');
     try {
       await saveAnswer(resultId, currentQuestion.id, currentAnswer);
       if (user) acknowledgeOfflineAnswer(user.id, quizId, resultId, currentQuestion.id, currentAnswer, revision);
       setOfflineMode(false);
-      setSaveStatus('saved');
-      setTimeout(() => setSaveStatus('idle'), 2000);
+      showSaved();
+      await syncPendingAnswers(resultId);
     } catch {
       setSaveStatus('error');
     }
@@ -279,6 +304,15 @@ export default function StudentQuiz() {
       submittingRef.current = false;
     }
   };
+
+  // Bağlantı gelince bekleyen cevapları teslim beklemeden gönder
+  useEffect(() => {
+    if (submissionQueued || submitted || !resultId || !user || isPreviewMode) return;
+
+    const onOnline = () => { void syncPendingAnswers(resultId); };
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [submissionQueued, submitted, resultId, user, quizId, isPreviewMode]);
 
   useEffect(() => {
     if (!submissionQueued || !resultId || !user || isPreviewMode) return;

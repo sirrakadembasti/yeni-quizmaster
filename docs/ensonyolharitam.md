@@ -1,6 +1,6 @@
 # Son yol haritam (2 Ocak 2027 incelemesi)
 
-Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir bulgu listesidir, onay değildir:** kullanıcı "başla" demeden başlanmaz. Biten maddeler "bitti (#PR)" diye işaretlenir; şimdiye kadar G-1, G-2, G-3, G-4, H-1 ve H-2 bitti. İncelenen sürüm: `main` `331f428`.
+Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir bulgu listesidir, onay değildir:** kullanıcı "başla" demeden başlanmaz. Biten maddeler "bitti (#PR)" diye işaretlenir; şimdiye kadar G-1, G-2, G-3, G-4, H-1, H-2 ve H-8 bitti. İncelenen sürüm: `main` `331f428`.
 
 **Kanıt etiketleri:** **[D]** yalıtılmış kopyada denendi ya da ölçüldü · **[K]** kod okundu, çalıştırılmadı · **[H]** hipotez, önce doğrulanmalı.
 
@@ -35,7 +35,7 @@ Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir b
 | H-5 | Bozuk ileti: `"S?nav bulunamad?."` | [K] `server/api-routes/result.ts:47`; `user.ts:60`'taki yorum da bozuk | Düzelt |
 | H-6 | Türkçe karaktersiz ve İngilizce iletiler | [K] `quiz.ts:192,202,209`; `dashboard.ts:26`; `index.ts:114,123` | Türkçeleştir |
 | H-7 | Süresiz sınavda sayaç kırmızı `--:--` görünüyor (`null <= 60` doğru sayılır) | [K] `student-quiz.tsx:467` | `timeLeft !== null` koşulu ekle |
-| H-8 | Çevrimdışıyken verilen cevaplar, bağlantı gelince **kendiliğinden** gönderilmiyor; ancak teslimde ya da sayfa yenilenince gidiyor. Öğrenci teslim etmeden ayrılır ve süre dolarsa bu cevaplar sunucuda eksik kalabilir | [K] `student-quiz.tsx`: `online` dinleyicisi yalnız `submissionQueued` iken kurulu | Bağlantı gelince `pendingAnswers`'ı sırayla gönder; önce kırmızı test |
+| H-8 | **Bitti (#106).** Bağlantı gelince bekleyen cevaplar teslim ya da yenileme beklemeden sırayla gönderiliyor; kesintiden sonraki ilk başarılı kayıt ve **Yeniden Dene** de bekleyenlerin tümünü gönderiyor | [D] `student-quiz-reconnect.test.tsx`. Gerçek tarayıcı ve sunucuyla denenmedi | Bağlantı gelip sunucu yanıt vermezse zamanlayıcıyla yeniden denenmez; öğrenci uyarı ve **Yeniden Dene** görür |
 | H-9 | Mobilde (375 px) düğmeler taşıp kesiliyor | [D] yönetici ana sayfası "Öğretmenleri Yönet" (`dashboard.tsx:131`), öğrenci sonuçları "Yazdır" ve kayıt rozeti (`student-results.tsx:365`) | `flex-wrap` |
 | H-10 | Sınav yönetiminde öğretmen adı, liste yüklenene kadar "Bilinmeyen" yazıyor | [D] `admin-quizzes.tsx:158` | Yüklenirken iskelet göster ya da adı API ile dön |
 | H-11 | `PUT /api/parents/guardian/:id/students` bütün yakınlıkları "Diğer" yapıyor (Anne → Diğer) | [D] `storage.ts:645`. **Arayüz bu ucu çağırmıyor**, etkisi şimdilik yalnız API'de | Var olan bağı koru ya da kullanılmayan ucu kaldır |
@@ -109,7 +109,7 @@ Her satır ayrı dal ve PR; önce kırmızı test.
 4. H-5, H-6, H-7, H-9: küçük metin ve mobil düzeltmeleri
 5. V-2: toplu duyuru bildirimi
 6. V-3: dizinler (canlı göç için ayrıca izin)
-7. H-8: çevrimdışı cevapların kendiliğinden gönderilmesi
+7. ~~H-8~~ bitti (#106)
 8. V-4 ve H-4: sıkıştırma, önbellek, gövde sınırı
 9. T-1 ile T-5 arası: kontrast, kart boşluğu, dil
 10. M-1, V-6, V-7, V-8; sonra kalanlar
