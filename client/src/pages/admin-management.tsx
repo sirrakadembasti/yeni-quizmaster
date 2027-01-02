@@ -646,7 +646,7 @@ const deleteClassMutation = useMutation({
                               u.role === 'admin' ? "bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 border-red-100 dark:border-red-900/50" :
                               u.role === 'teacher' ? "bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-900/50" :
                               u.role === 'parent' ? "bg-violet-50 dark:bg-violet-950/30 text-violet-600 dark:text-violet-400 border-violet-100 dark:border-violet-900/50" :
-                              "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/50"
+                              "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/50"
                             )}>
                               {u.role === 'admin' ? 'Yönetici' : u.role === 'teacher' ? 'Öğretmen' : u.role === 'parent' ? 'Veli' : 'Öğrenci'}
                             </Badge>
@@ -802,7 +802,7 @@ const deleteClassMutation = useMutation({
                                   <span className={cn(
                                     "text-[9px] font-black uppercase tracking-tighter",
                                     log.user?.role === 'admin' ? "text-red-500" :
-                                    log.user?.role === 'teacher' ? "text-amber-500" : "text-emerald-500"
+                                    log.user?.role === 'teacher' ? "text-amber-700" : "text-emerald-700"
                                   )}>
                                     {log.user?.role}
                                   </span>
@@ -813,7 +813,7 @@ const deleteClassMutation = useMutation({
                               <Badge className={cn(
                                 "rounded-lg font-black text-[9px] px-2 py-0.5 border-none shadow-none uppercase tracking-widest",
                                 log.action.includes('delete') ? "bg-red-100 text-red-600 dark:bg-red-950/30 dark:text-red-400" :
-                                log.action.includes('create') || log.action.includes('add') ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400" :
+                                log.action.includes('create') || log.action.includes('add') ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400" :
                                 log.action.includes('update') ? "bg-indigo-100 text-indigo-600 dark:bg-indigo-950/30 dark:text-indigo-400" :
                                 "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
                               )}>
@@ -897,12 +897,12 @@ const deleteClassMutation = useMutation({
                     </div>
                   </div>
                   <div className="bg-card border border-border rounded-2xl p-2.5 sm:p-3 flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                    <div className="h-10 w-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-emerald-700 dark:text-emerald-400">
                       <CheckCircle2 className="h-5 w-5" />
                     </div>
                     <div>
                       <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Başarılı (İletilen)</p>
-                      <p className="text-xl font-black text-emerald-600 dark:text-emerald-400">{emailCounts.sent}</p>
+                      <p className="text-xl font-black text-emerald-700 dark:text-emerald-400">{emailCounts.sent}</p>
                     </div>
                   </div>
                   <div className="bg-card border border-border rounded-2xl p-2.5 sm:p-3 flex items-center gap-3">
@@ -1173,7 +1173,7 @@ const deleteClassMutation = useMutation({
                   <span className="font-bold text-muted-foreground block text-[10px] uppercase">Durum:</span>
                   <span className={cn(
                     "font-bold uppercase",
-                    selectedEmail.status === 'sent' ? "text-emerald-600" :
+                    selectedEmail.status === 'sent' ? "text-emerald-700" :
                     selectedEmail.status === 'pending' ? "text-amber-600" : "text-red-600"
                   )}>
                     {selectedEmail.status}

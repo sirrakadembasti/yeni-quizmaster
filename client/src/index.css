@@ -124,7 +124,7 @@
 
   /* Slate 100 Muted */
   --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
+  --muted-foreground: 215.4 16.3% 43%;
 
   /* Indigo 50 Accent */
   --accent: 249 72% 95%;
@@ -242,6 +242,11 @@
 
 .dashboard-page [data-slot="card-content"] {
   padding: 0 0.75rem 0.5rem 0.75rem !important;
+}
+
+/* Başlıksız kartta içerik üst kenara yapışmasın; p-0 tablo saran kartlardır. */
+.dashboard-page [data-slot="card-content"]:first-child:not(.p-0) {
+  padding-top: 0.5rem !important;
 }
 
 .dashboard-page [data-slot="card-footer"] {

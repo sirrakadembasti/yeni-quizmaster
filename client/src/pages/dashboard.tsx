@@ -337,7 +337,7 @@ export default function DashboardPage() {
             <Button 
               variant="ghost" 
               onClick={() => setLocation(getLogLink())}
-              className="text-indigo-600 hover:text-indigo-700 font-bold gap-2 rounded-xl group"
+              className="text-primary hover:text-primary font-bold gap-2 rounded-xl group"
             >
               Tümünü Gör <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Button>

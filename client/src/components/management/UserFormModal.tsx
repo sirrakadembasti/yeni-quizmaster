@@ -371,7 +371,7 @@ export function UserFormModal({
                           onCheckedChange={() => toggleClass(cls.id)}
                           className="rounded-md border-slate-300 data-[state=checked]:bg-emerald-600"
                         />
-                        <label htmlFor={`${formId}-cls-${cls.id}`} className="text-xs font-bold leading-none cursor-pointer group-hover:text-emerald-600 transition-colors">
+                        <label htmlFor={`${formId}-cls-${cls.id}`} className="text-xs font-bold leading-none cursor-pointer group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                           {cls.name}
                         </label>
                       </div>

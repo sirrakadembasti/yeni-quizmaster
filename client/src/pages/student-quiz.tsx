@@ -532,7 +532,7 @@ export default function StudentQuiz() {
           </div>
         )}
         {saveStatus === 'saved' && (
-          <div className="flex items-center gap-2 text-xs text-emerald-600 px-1">
+          <div className="flex items-center gap-2 text-xs text-emerald-700 px-1">
             <CheckCircle2 className="h-3 w-3" />
             Cevap kaydedildi
           </div>

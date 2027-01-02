@@ -166,12 +166,12 @@ export default function ClassStatisticsPage() {
           </Card>
           <Card>
             <CardContent className="p-3.5 flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400">
+              <div className="p-2 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
                 <TrendingUp className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs text-muted-foreground font-medium">Katılım Oranı</p>
-                <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400">%{totals.avgParticipation}</p>
+                <p className="text-xl font-bold text-emerald-700 dark:text-emerald-400">%{totals.avgParticipation}</p>
               </div>
             </CardContent>
           </Card>
