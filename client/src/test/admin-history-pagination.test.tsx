@@ -45,3 +45,9 @@ it('dashboard labels the combined exam/material/survey count as total content', 
   const label = await screen.findByText('Toplam İçerik');
   expect(within(label.closest('[data-slot="card"]') || label.parentElement!.parentElement!).getByText('3')).toBeInTheDocument();
 });
+
+it('dar ekranda yönetici kısayol düğmeleri alt satıra geçebilir', async () => {
+  render(<QueryClientProvider client={client}><DashboardPage /></QueryClientProvider>);
+  const button = await screen.findByRole('button', { name: 'Öğretmenleri Yönet' });
+  expect(button.parentElement).toHaveClass('flex-wrap');
+});

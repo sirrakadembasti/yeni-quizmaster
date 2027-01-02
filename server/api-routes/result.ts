@@ -44,7 +44,7 @@ router.get("/quiz/:quizId", requireAuth, requireRole(["admin", "teacher"]), asyn
   try {
     const quiz = await storage.getQuiz(req.params.quizId);
     
-    if (!quiz) return res.status(404).json({ message: "S?nav bulunamad?." });
+    if (!quiz) return res.status(404).json({ message: "Sınav bulunamadı." });
     // Authorization Check: Teacher must be creator. Admin can see all.
     if (req.user!.role === "teacher" && quiz?.createdBy !== req.user!.id) {
       return res.status(403).json({ message: "Bu sınavın sonuçlarını görme yetkiniz yok." });

@@ -128,7 +128,7 @@ export default function DashboardPage() {
                 </Badge>
               </div>
             </div>
-            <div className="flex gap-3 shrink-0 print:hidden">
+            <div className="flex flex-wrap gap-3 shrink-0 print:hidden">
               {isAdmin ? (
                 <>
                   <Button onClick={() => setLocation("/management")} variant="outline" className="rounded-xl font-semibold gap-2">

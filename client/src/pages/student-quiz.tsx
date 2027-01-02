@@ -498,7 +498,7 @@ export default function StudentQuiz() {
             <h1 className="text-3xl font-bold text-foreground">{quiz.title}</h1>
             <p className="text-muted-foreground mt-1">{quiz.description}</p>
           </div>
-          <div className={`text-2xl font-bold ${timeLeft! <= 60 ? 'text-red-500' : 'text-foreground'}`}>
+          <div className={`text-2xl font-bold ${timeLeft !== null && timeLeft <= 60 ? 'text-red-500' : 'text-foreground'}`}>
             {timeLeft !== null ? formatTime(timeLeft) : '--:--'}
           </div>
         </div>
