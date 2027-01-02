@@ -7,7 +7,8 @@ vi.mock('../../storage', () => {
   const fns: Record<string, any> = {};
   return { storage: new Proxy(fns, { get: (target, key: string | symbol) => (typeof key === 'symbol' || key === 'then' ? undefined : (target[key] ??= vi.fn())) }) };
 });
-vi.mock('../../socket', () => ({ getIO: () => ({ to: () => ({ emit: () => undefined }) }) }));
+const live = vi.hoisted(() => ({ emit: vi.fn() }));
+vi.mock('../../socket', () => ({ getIO: () => ({ to: (room: string) => ({ emit: (...args: unknown[]) => live.emit(room, ...args) }) }) }));
 vi.mock('../../utils/class-authorization', () => ({ canAssignClasses: vi.fn(async () => true) }));
 
 import { storage } from '../../storage';
@@ -76,11 +77,43 @@ describe('S-07: duyuru oluşturma doğrulaması', () => {
 
   it('bildirim iletisi 500 karaktere kısaltılır', async () => {
     s.getAllUsers.mockResolvedValue([{ id: 'u1', role: 'student', isActive: true, classId: null }]);
-    s.createNotification.mockImplementation(async (d: any) => d);
+    s.createNotifications.mockImplementation(async (rows: any[]) => rows);
     const res = await post({ title: 'Başlık', content: 'y'.repeat(4000), targetRole: 'all' });
     expect(res.status).toBe(201);
-    expect(s.createNotification).toHaveBeenCalled();
-    expect(s.createNotification.mock.calls[0][0].message.length).toBeLessThanOrEqual(500);
+    expect(s.createNotifications).toHaveBeenCalled();
+    expect(s.createNotifications.mock.calls[0][0][0].message.length).toBeLessThanOrEqual(500);
+  });
+});
+
+describe('V-2: duyuru bildirimleri toplu yazılır', () => {
+  const post = () => request(app('admin-1')).post('/api/announcements').send({ title: 'Başlık', content: 'İçerik', targetRole: 'student' }).timeout(5000);
+  const students = Array.from({ length: 300 }, (_, i) => ({ id: `u${i}`, role: 'student', isActive: true, classId: null }));
+  beforeEach(() => {
+    s.getAllUsers.mockResolvedValue([...students, { id: 't', role: 'teacher', isActive: true }]);
+    s.createNotification.mockImplementation(async (d: any) => d);
+  });
+
+  it('300 alıcı için tek yazım yapar ve kayıttan sonra herkese canlı iletir', async () => {
+    let liveBeforeSave = -1;
+    s.createNotifications.mockImplementation(async (rows: any[]) => {
+      liveBeforeSave = live.emit.mock.calls.length;
+      return rows.map(row => ({ id: `n-${row.userId}`, ...row }));
+    });
+    expect((await post()).status).toBe(201);
+    expect(s.createNotification).not.toHaveBeenCalled();
+    expect(s.createNotifications).toHaveBeenCalledTimes(1);
+    expect(s.createNotifications.mock.calls[0][0].map((row: any) => row.userId)).toEqual(students.map(user => user.id));
+    expect(s.createNotifications.mock.calls[0][0][0]).toEqual({ userId: 'u0', title: 'Başlık', message: 'İçerik', type: 'announcement' });
+    expect(liveBeforeSave).toBe(0);
+    expect(live.emit).toHaveBeenCalledTimes(300);
+    expect(live.emit).toHaveBeenCalledWith('user_u7', 'notification', expect.objectContaining({ id: 'n-u7', userId: 'u7' }));
+  });
+
+  it('bildirim kaydı başarısızsa duyuru yine 201 döner, canlı ileti gitmez', async () => {
+    s.createNotifications.mockRejectedValue(new Error('yazılamadı'));
+    expect((await post()).status).toBe(201);
+    expect(s.createNotifications).toHaveBeenCalledTimes(1);
+    expect(live.emit).not.toHaveBeenCalled();
   });
 });
 

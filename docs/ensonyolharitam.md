@@ -1,6 +1,6 @@
 # Son yol haritam (2 Ocak 2027 incelemesi)
 
-Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir bulgu listesidir, onay değildir:** kullanıcı "başla" demeden başlanmaz. Biten maddeler "bitti (#PR)" diye işaretlenir; şimdiye kadar G-1, G-2, G-3, G-4, H-1, H-2 ve H-5–H-9 bitti. İncelenen sürüm: `main` `331f428`.
+Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir bulgu listesidir, onay değildir:** kullanıcı "başla" demeden başlanmaz. Biten maddeler "bitti (#PR)" diye işaretlenir; şimdiye kadar G-1, G-2, G-3, G-4, H-1, H-2, H-5–H-9 ve V-2 bitti. İncelenen sürüm: `main` `331f428`.
 
 **Kanıt etiketleri:** **[D]** yalıtılmış kopyada denendi ya da ölçüldü · **[K]** kod okundu, çalıştırılmadı · **[H]** hipotez, önce doğrulanmalı.
 
@@ -45,7 +45,7 @@ Mimari, performans, tasarım, API ve test incelemesinin sonucu. **Bu belge bir b
 | No | Öncelik | Bulgu ve ölçüm | Öneri |
 |---|---|---|---|
 | V-1 | **P1** | Tek kayıt (WAL, `synchronous=FULL`): `F:` HDD p50 **109 ms**, p95 225 ms; `C:` SSD p50 **0,8 ms**, p95 1,8 ms [D]. Sıralı 80 kayıt: HDD 9,9 sn, SSD 0,09 sn. 11 Aralık yük provasının yavaşlığını büyük olasılıkla bu açıklıyor [H] | Veritabanını SSD'de tut. Bu makinede `C:`'ye taşınırsa `C:\quizmaster-yedek` aynı diskte kalır, yedek hedefi de değişmeli. `synchronous=NORMAL` HDD'de 0,09 ms verdi ama elektrik kesintisinde son cevaplar kaybolabilir: **kullanıcı kararı**, önerilmez |
-| V-2 | **P1** | Duyuru bildirimi alıcı başına ayrı kayıt açıyor ve yanıt bunu bekliyor. HDD'de 300 alıcı **97,7 sn**, hazır toplu işlevle **0,59 sn**; SSD'de 1000 alıcı 3,0 → 0,35 sn [D] | `announcement.ts:123` içinde `storage.createNotifications` kullan; canlı bildirimi kayıttan sonra yayınla |
+| V-2 | **P1** | **Bitti (#108).** Duyuru bildirimi alıcı başına ayrı kayıt açıyor ve yanıt bunu bekliyordu; şimdi tek işlemde yazılıyor. HDD'de 300 alıcı **97,7 sn**, hazır toplu işlevle **0,59 sn**; SSD'de 1000 alıcı 3,0 → 0,35 sn [D] | `announcement.ts:123` içinde `storage.createNotifications` kullan; canlı bildirimi kayıttan sonra yayınla |
 | V-3 | **P1** | `Question.quizId` dizinsiz. 20.000 soruda sınavın sorularını okumak 8,66 → **0,12 ms** [D]; başlatma, teslim ve sonuç ayrıntısı bunu kullanıyor | `@@index([quizId, order])`. Aynı göçte `Quiz(createdBy, createdAt)` (0,74 → 0,18 ms), `Quiz(categoryId)` (0,62 → 0,05), `ClassTeacherCourse(teacherId)` (0,08 → 0,02). Canlı göç kullanıcı izni ister |
 | V-4 | **P1** | Sıkıştırma ve kalıcı önbellek yok: ilk açılış yaklaşık **1.055 KB**, gzip ile 294 KB olurdu; `/assets` `max-age=0` [D] | Tercihen Nginx'te gzip/brotli ve kılavuza örnek; Nginx yoksa `compression`. Özetli `/assets` için `immutable, max-age=1y`; `index.html` ve `sw.js` için `no-cache` |
 | V-5 | P2 | `bcryptjs`: bir giriş 244 ms işlemci. 30 eşzamanlı giriş 6,5 sn sürdü ve sunucuyu en çok **3,1 sn** duraklattı [D] | Parola doğrulamayı iş parçacığına al ya da yerel `bcrypt`'e geç (kurulum zincirini etkiler, CI ×3 ile dene). Özet maliyetini düşürme |
@@ -107,7 +107,7 @@ Her satır ayrı dal ve PR; önce kırmızı test.
 2. ~~G-3 ve G-4~~ bitti (#102, #103)
 3. ~~H-1 ve H-2~~ bitti (#104, #105)
 4. ~~H-5, H-6, H-7, H-9~~ bitti (#107)
-5. V-2: toplu duyuru bildirimi
+5. ~~V-2~~ bitti (#108)
 6. V-3: dizinler (canlı göç için ayrıca izin)
 7. ~~H-8~~ bitti (#106)
 8. V-4 ve H-4: sıkıştırma, önbellek, gövde sınırı
