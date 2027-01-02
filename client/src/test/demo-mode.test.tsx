@@ -26,17 +26,15 @@ vi.mock("sonner", () => ({
 describe("Client Demo Mode Helpers & Read-Only Toast", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    delete window.__APP_BASE_PATH__;
-    delete window.__APP_DEMO_MODE__;
+    document.head.innerHTML = "";
     window.history.pushState(null, "", "/");
   });
 
-  it("prefixes /api and /uploads with /demo when __APP_BASE_PATH__ is /demo", () => {
+  it("prefixes /api and /uploads with /demo when the server sends the /demo base path", () => {
     expect(getAppBasePath()).toBe("");
     expect(withAppBasePath("/api/quizzes")).toBe("/api/quizzes");
 
-    window.__APP_BASE_PATH__ = "/demo";
-    window.__APP_DEMO_MODE__ = true;
+    document.head.innerHTML = '<meta name="app-base-path" content="/demo"><meta name="app-demo-mode" content="true">';
 
     expect(getAppBasePath()).toBe("/demo");
     expect(isClientDemoMode()).toBe(true);

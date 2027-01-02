@@ -6,10 +6,11 @@ import { isDemoInstanceEnabled } from "./utils/demo-mode";
 
 export function renderIndexHtmlForBasePath(rawHtml: string, basePath = "/", demoMode = false): string {
   const normalizedBase = basePath === "/" ? "" : basePath.replace(/\/$/, "");
-  const runtimeScript = `<script>window.__APP_BASE_PATH__=${JSON.stringify(normalizedBase)};window.__APP_DEMO_MODE__=${JSON.stringify(Boolean(demoMode))};</script>`;
+  // CSP satır içi betiği engeller; değerler istemciye <meta> ile aktarılır (client/src/lib/demo-mode.ts okur).
+  const runtimeMeta = `<meta name="app-base-path" content="${normalizedBase}"><meta name="app-demo-mode" content="${demoMode}">`;
   let html = rawHtml.includes("</head>")
-    ? rawHtml.replace("</head>", `  ${runtimeScript}\n  </head>`)
-    : `${runtimeScript}\n${rawHtml}`;
+    ? rawHtml.replace("</head>", `  ${runtimeMeta}\n  </head>`)
+    : `${runtimeMeta}\n${rawHtml}`;
 
   if (normalizedBase) {
     html = html
