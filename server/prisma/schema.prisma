@@ -162,6 +162,7 @@ model ClassTeacherCourse {
   assignedAt DateTime @default(now())
 
   @@unique([classId, teacherId, categoryId])
+  @@index([teacherId])
 }
 
 model Category {
@@ -211,6 +212,8 @@ model Quiz {
 
   @@index([status, createdAt])
   @@index([contentType, status, createdAt])
+  @@index([createdBy, createdAt])
+  @@index([categoryId])
 }
 
 model Question {
@@ -226,6 +229,8 @@ model Question {
   order         Int
   createdAt     DateTime       @default(now())
   surveyAnswers SurveyAnswer[]
+
+  @@index([quizId, order])
 }
 
 model StudentResult {
